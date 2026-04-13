@@ -6,13 +6,13 @@ const ALL_MOVIES = [
   {
     id: 1,
     title: "Nocturne in Gold",
-    genre: "Drama · IMAX",
+    genre: "Drama - IMAX",
     rating: "UA",
     duration: "2h 28m",
-    poster: "/images/mv-poster-01.jpg",
+    poster: "https://images.unsplash.com/photo-1739433437912-cca661ba902f?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y2luZW1hJTIwdGhlYXRyZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["10:30 AM", "1:45 PM", "7:00 PM", "10:15 PM"],
     synopsis:
-      "A reclusive composer returns to Vienna as her past collides with the present—shot on 65mm with a score recorded live at Magneto Hall.",
+      "A reclusive composer returns to Vienna as her past collides with the present. Shot on 65mm with a score recorded live for the big screen.",
     category: "family",
   },
   {
@@ -21,22 +21,22 @@ const ALL_MOVIES = [
     genre: "Thriller",
     rating: "A",
     duration: "1h 58m",
-    poster: "/images/mv-poster-02.jpg",
+    poster: "https://images.unsplash.com/photo-1561722798-9a732d141027?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2luZW1hJTIwdGhlYXRyZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["11:00 AM", "4:20 PM", "9:30 PM"],
     synopsis:
-      "One screening. One locked auditorium. Critics vanish one by one in this claustrophobic arthouse hit from last year’s Venice slate.",
+      "One screening. One locked auditorium. Critics disappear one by one in this claustrophobic mystery built for late-night audiences.",
     category: "thriller",
   },
   {
     id: 3,
     title: "Starline Express",
-    genre: "Animated · 4DX",
+    genre: "Animated - 4DX",
     rating: "UA 13+",
     duration: "2h 12m",
-    poster: "/images/mv-poster-03.jpg",
+    poster: "https://images.unsplash.com/photo-1724019501697-10f6cd95f63a?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGNpbmVtYSUyMHRoZWF0cmV8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["12:15 PM", "3:30 PM", "6:45 PM", "9:50 PM"],
     synopsis:
-      "Hand-painted vistas, practical miniatures, and a synth-heavy soundtrack—feel every turn in our flagship 4DX auditorium.",
+      "Hand-painted vistas, practical miniatures, and a synth-heavy soundtrack made for motion seats and weekend family shows.",
     category: "animated",
   },
   {
@@ -45,22 +45,22 @@ const ALL_MOVIES = [
     genre: "Romance",
     rating: "U",
     duration: "1h 44m",
-    poster: "/images/mv-poster-04.jpg",
+    poster: "https://images.unsplash.com/photo-1635400138431-0bbde4d01484?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGNpbmVtYSUyMHRoZWF0cmV8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["10:00 AM", "5:00 PM"],
     synopsis:
-      "Sun-drenched coastlines and whispered promises—an intimate story told in long, luminous frames and natural light.",
+      "Sun-drenched coastlines and quiet conversations. An intimate story told in long, luminous frames and warm colour.",
     category: "family",
   },
   {
     id: 5,
     title: "Midnight Circuit",
-    genre: "Action · Dolby Atmos",
+    genre: "Action - Dolby Atmos",
     rating: "UA",
     duration: "2h 06m",
-    poster: "/images/mv-poster-05.jpg",
+    poster: "https://images.unsplash.com/photo-1764581659095-ad0447049ce0?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2luZW1hJTIwdGhlYXRyZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["1:00 PM", "4:15 PM", "8:00 PM", "11:30 PM"],
     synopsis:
-      "Neon chases through three continents; bass you feel in your chest—reference-grade Atmos mix approved by the director.",
+      "Neon chases through three continents. The sound design is tuned for bass you feel in your chest and sharp, clean dialogue.",
     category: "thriller",
   },
   {
@@ -69,46 +69,46 @@ const ALL_MOVIES = [
     genre: "Mystery",
     rating: "UA 7+",
     duration: "1h 52m",
-    poster: "/images/mv-poster-06.jpg",
+    poster: "https://images.unsplash.com/photo-1766267190666-5d49e5a9c2a7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2luZW1hJTIwdGhlYXRyZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["11:45 AM", "2:30 PM", "7:30 PM"],
     synopsis:
-      "A small town, a missing diary, and timelines that refuse to line up—crafted for viewers who love a second watch.",
+      "A small town, a missing diary, and timelines that refuse to line up. Crafted for viewers who love a second watch.",
     category: "thriller",
   },
   {
     id: 7,
     title: "Lumina & the Sky Workshop",
-    genre: "Animated · Dolby Vision",
+    genre: "Animated - Dolby Vision",
     rating: "U",
     duration: "1h 39m",
-    poster: "/images/movie-poster-1.jpg",
+    poster: "https://images.unsplash.com/photo-1733763078163-5d032b0e272e?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y2luZW1hJTIwdGhlYXRyZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["10:15 AM", "12:45 PM", "3:10 PM", "6:00 PM"],
     synopsis:
-      "A young inventor repairs constellions above the city—colour graded for laser projection with a live orchestra weekend.",
+      "A young inventor repairs constellations above the city. Colour graded for laser projection with a live orchestra weekend.",
     category: "animated",
   },
   {
     id: 8,
     title: "Paper Wings over Monsoon City",
-    genre: "Animated · IMAX Family",
+    genre: "Animated - IMAX Family",
     rating: "U",
     duration: "1h 48m",
-    poster: "/images/mv-poster-07.jpg",
+    poster: "https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=1920&q=80",
     times: ["9:45 AM", "12:20 PM", "3:40 PM", "6:15 PM"],
     synopsis:
-      "Folded-paper heroes glide through monsoon skies—hand-drawn rain, percussion from live tabla sessions, and a score mixed for our smallest guests.",
+      "Folded-paper heroes glide through monsoon skies. Hand-drawn rain, percussion, and a score mixed for younger guests.",
     category: "animated",
   },
   {
     id: 9,
     title: "The Lighthouse Keepers",
-    genre: "Family · Adventure",
+    genre: "Family - Adventure",
     rating: "U",
     duration: "1h 56m",
-    poster: "/images/mv-poster-08.jpg",
+    poster: "https://images.unsplash.com/photo-1719753457285-d61d11305aff?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNpbmVtYSUyMHRoZWF0cmV8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
     times: ["10:00 AM", "1:30 PM", "4:45 PM"],
     synopsis:
-      "Three siblings restore a coastal light together—gentle humour, practical effects, and a Sunday-morning tone built for grandparents and kids side by side.",
+      "Three siblings restore a coastal light together. Gentle humour, practical effects, and a Sunday-morning tone for every age.",
     category: "family",
   },
 ];
@@ -118,7 +118,7 @@ const MOVIE_CATEGORY_SECTIONS = [
     slug: "thriller",
     eyebrow: "Pulse & tension",
     title: "Thriller",
-    lead: "Late shows, velvet seats, and mixes that let silence do the talking—programmed for viewers who love the long exhale.",
+    lead: "Late shows, velvet seats, and mixes that let silence do the talking. Programmed for viewers who love the long exhale.",
     useBand: true,
     movieIds: [2, 5, 6],
   },
@@ -126,7 +126,7 @@ const MOVIE_CATEGORY_SECTIONS = [
     slug: "animated",
     eyebrow: "Colour & motion",
     title: "Animated",
-    lead: "Family premieres and collector editions—laser stacks tuned for ink lines, gradients, and wide colour volume.",
+    lead: "Family premieres and collector editions. Laser stacks tuned for ink lines, gradients, and wide colour volume.",
     useBand: false,
     movieIds: [3, 7, 8],
   },
@@ -134,7 +134,7 @@ const MOVIE_CATEGORY_SECTIONS = [
     slug: "family",
     eyebrow: "All together",
     title: "Family",
-    lead: "Matinees, softer levels in the front rows, and intermission treats from the Magneto confectionery—easy on younger ears.",
+    lead: "Matinees, softer levels in the front rows, and intermission treats from the Magneto confectionery.",
     useBand: true,
     movieIds: [1, 4, 9],
   },
@@ -213,7 +213,7 @@ export default function MoviesPage() {
         <div className="movies-hero-grain" aria-hidden="true" />
         <div className="movies-hero-inner">
           <div className="movies-hero-top">
-            <span className="movies-hero-eyebrow">Magneto Cinemas · Level 4</span>
+            <span className="movies-hero-eyebrow">Magneto Cinemas - Level 4</span>
             <div className="movies-hero-badges" aria-label="Screen formats">
               <span className="movies-hero-badge">IMAX</span>
               <span className="movies-hero-badge">4DX</span>
@@ -224,7 +224,7 @@ export default function MoviesPage() {
             Where every frame feels <em>monumental</em>
           </h1>
           <p className="movies-hero-lead">
-            Laser projection, powered recliners, and concierge-calibre service—screening international releases day-and-date with London, Dubai, and Singapore.
+            Laser projection, powered recliners, and concierge-calibre service screening international releases day-and-date with major global cities.
           </p>
           <div className="movies-hero-actions">
             <a href="#now-showing" className="movies-hero-btn primary">
@@ -278,7 +278,7 @@ export default function MoviesPage() {
                 </svg>
               </span>
               <h3>Immersive sound</h3>
-              <p>Object-based Atmos arrays with isolated sub-bass—dialogue stays crisp even in the front row.</p>
+              <p>Object-based Atmos arrays with isolated sub-bass. Dialogue stays crisp even in the front row.</p>
             </li>
             <li>
               <span className="movies-exp-icon" aria-hidden="true">
@@ -287,7 +287,7 @@ export default function MoviesPage() {
                 </svg>
               </span>
               <h3>Hospitality</h3>
-              <p>In-seat dining, sommelier wine pairings, and velvet-lined lounges for intermission escapes.</p>
+              <p>In-seat dining, wine pairings, and velvet-lined lounges for intermission escapes.</p>
             </li>
           </ul>
         </div>
@@ -297,8 +297,8 @@ export default function MoviesPage() {
         <div className="movies-container">
           <header className="movies-section-head movies-io">
             <span className="movies-kicker">Spotlight</span>
-            <h2>Director’s pick — this week only</h2>
-            <p>A limited run with programme notes from our head programmer—paired with a signature cocktail at the lounge.</p>
+            <h2>Director&apos;s pick - this week only</h2>
+            <p>A limited run with programme notes from our head programmer and a signature cocktail at the lounge.</p>
           </header>
 
           <article className="movies-spotlight movies-io" id={`movie-${spotlight.id}`}>
@@ -313,7 +313,7 @@ export default function MoviesPage() {
               <p className="movies-spotlight-meta">
                 <span>{spotlight.duration}</span>
                 <span className="movies-spotlight-dot" aria-hidden="true" />
-                <span>Magneto Hall · Screen 1</span>
+                <span>Magneto Hall - Screen 1</span>
               </p>
               <p className="movies-spotlight-synopsis">{spotlight.synopsis}</p>
               <div className="movies-spotlight-times" aria-label="Showtimes">
@@ -365,20 +365,20 @@ export default function MoviesPage() {
             <p className="movies-marquee-text">
               <span className="movies-marquee-group">
                 <span>Magneto Premiere Club</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">-</span>
                 <span>Complimentary upgrades on Tuesdays</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">-</span>
                 <span>Priority IMAX access</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">-</span>
                 <span>Partner dining credits</span>
               </span>
               <span className="movies-marquee-group" aria-hidden="true">
                 <span>Magneto Premiere Club</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">-</span>
                 <span>Complimentary upgrades on Tuesdays</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">-</span>
                 <span>Priority IMAX access</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">-</span>
                 <span>Partner dining credits</span>
               </span>
             </p>
@@ -390,7 +390,7 @@ export default function MoviesPage() {
             <div className="movies-bottom-cta-copy">
               <span className="movies-kicker-dark">Concierge</span>
               <h2>Corporate screenings &amp; school groups</h2>
-              <p>Block bookings, branded foyers, and catering packages—our events team handles technical checks and guest flow.</p>
+              <p>Block bookings, branded foyers, and catering packages. Our events team handles technical checks and guest flow.</p>
             </div>
             <a href="/contact" className="movies-btn-primary movies-btn-primary--wide">
               Plan an event

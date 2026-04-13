@@ -15,7 +15,7 @@ export default function HeroImageSlider() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % heroImages.length);
-    }, 2600);
+    }, 2000);
 
     return () => window.clearTimeout(timer);
   }, [activeIndex]);

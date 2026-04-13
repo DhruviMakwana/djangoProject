@@ -2,6 +2,44 @@ import './page.css';
 import DiningCarousel from '../components/DiningCarousel';
 import HeroImageSlider from '../components/HeroImageSlider';
 
+const NEWSLETTER_ITEMS = [
+  {
+    label: 'Coming soon: rooftop cinema',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7.5v9l8-4.5-8-4.5Z" fill="currentColor" />
+        <path d="M4.5 5.5h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Zm.8 2v9h13.4v-9H5.3Z" fill="currentColor" opacity="0.55" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Designer pop-ups',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 3.5l1.9 4 4.4.6-3.2 3.1.8 4.3L12 13.4 8.1 15.5l.8-4.3-3.2-3.1 4.4-.6L12 3.5Z" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Live weekend performances',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 18.5a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" fill="currentColor" />
+        <path d="M15 16.9V6h2v8.9a2.25 2.25 0 1 1-2-1.99Z" fill="currentColor" opacity="0.7" />
+        <path d="M17 6.5 12 7.7v4.4l5-1.2V6.5Z" fill="currentColor" opacity="0.45" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Festival dining edits',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 4.2 13.8 9l5 .3-3.9 3.1 1.3 4.9L12 14.6l-4.2 2.7 1.3-4.9-3.9-3.1 5-.3L12 4.2Z" fill="currentColor" />
+      </svg>
+    ),
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -220,7 +258,7 @@ export default function Home() {
 
           <div className="mall-experience-card">
             <div className="exp-card-image">
-              <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop" alt="Entertainment" />
+              <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1920&q=80" alt="Entertainment" />
               <div className="exp-overlay"></div>
             </div>
             <div className="exp-content">
@@ -233,10 +271,83 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FEATURED VIDEO */}
+      <section className="video-showcase-section">
+        <div className="video-showcase-copy">
+          <span className="section-tag">Visual Journal</span>
+          <h2 className="section-title">Watch Magneto <span>In Motion</span></h2>
+          <p className="video-showcase-text">
+            A cinematic preview of the atmosphere, arrival experience, and curated energy that defines the Magneto Mall story.
+          </p>
+          <div className="video-pills" aria-label="Video highlights">
+            <span>Architecture tours</span>
+            <span>Lifestyle moments</span>
+            <span>Retail energy</span>
+          </div>
+        </div>
+
+        <div className="video-frame-shell">
+          <iframe
+            src="https://www.youtube.com/embed/eEiHKZC78wU"
+            title="Magneto Mall video preview"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
+      </section>
+
       {/* <hr className="section-divider" aria-hidden="true" /> */}
 
       {/* FOOD & DINING SPLIT SECTION */}
       <DiningCarousel />
+
+      {/* EMAIL SUBSCRIPTION */}
+      <section className="newsletter-section">
+        <div className="newsletter-card">
+          <div className="newsletter-copy">
+            <span className="section-tag">Stay Connected</span>
+            <h2 className="newsletter-title">Join the Magneto mailing list</h2>
+            <p>
+              Get first access to new store arrivals, dining launches, mall events, and limited-time offers.
+            </p>
+          </div>
+
+          <form className="newsletter-form">
+            <label className="sr-only" htmlFor="newsletter-email">Email address</label>
+            <input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              placeholder="Enter your email address"
+              autoComplete="email"
+            />
+            <button type="button">Subscribe</button>
+          </form>
+        </div>
+
+        <div className="newsletter-marquee" aria-label="Upcoming Magneto experiences">
+          <div className="newsletter-marquee-track">
+            {NEWSLETTER_ITEMS.map((item, index) => (
+              <span key={`${item.label}-${index}`} className="newsletter-marquee-item">
+                <span className="newsletter-marquee-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+              </span>
+            ))}
+            {NEWSLETTER_ITEMS.map((item, index) => (
+              <span key={`${item.label}-repeat-${index}`} className="newsletter-marquee-item" aria-hidden="true">
+                <span className="newsletter-marquee-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span>{item.label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

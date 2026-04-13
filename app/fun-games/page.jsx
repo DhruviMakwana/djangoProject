@@ -4,71 +4,71 @@ import { useEffect } from "react";
 
 const FEATURES = [
   {
-    title: "Arcade constellation",
-    tag: "Level 3 · East gallery",
-    text: "Rhythm cabinets, retro walls, and ticket redemption curated like a design exhibition—host escorts for birthday lanes.",
-    image: "/images/fun-games-arcade.jpg",
+    title: "Arcade arena",
+    tag: "Level 3 - East gallery",
+    text: "Classic cabinets, rhythm games, and ticket redemption built for quick drop-ins, group play, and birthday wins.",
+    image: "https://images.unsplash.com/photo-1736864186914-a79cb4c2a587?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
-    title: "VR & simulation bay",
+    title: "VR mission bay",
     tag: "Timed sessions",
-    text: "Zero-latency headsets, motion platforms, and a concierge desk that stages corporate team rounds in 30-minute blocks.",
-    image: "/images/fun-games-vr.jpg",
+    text: "Headsets, motion platforms, and guided missions for friends, families, and team challenges in short rounds.",
+    image: "https://images.unsplash.com/photo-1715279240000-9a50953e327d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
-    title: "Junior discovery lab",
+    title: "Junior discovery zone",
     tag: "Family mornings",
-    text: "Soft-play ateliers, tactile science tables, and quiet pods for carers—sanitised on a published clock.",
-    image: "/images/fun-games-kids.jpg",
+    text: "Soft-play corners, tactile games, and a calmer setup for younger guests and their carers.",
+    image: "https://images.unsplash.com/photo-1759038085938-83b376bbf7d7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
     title: "Boutique bowling",
-    tag: "Evenings · 21+ lanes",
-    text: "Lane-side dining, craft taps, and a vinyl soundtrack—shoe lounge with heated benches and monogrammed socks on request.",
-    image: "/images/fun-games-bowling.jpg",
+    tag: "Evenings - 21+ lanes",
+    text: "Lane-side dining, music, and a lounge feel that makes league nights and parties feel easy to host.",
+    image: "https://images.unsplash.com/photo-1650314200456-a19942fd1c19?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
-    title: "Laser arena · Prism Run",
+    title: "Laser maze",
     tag: "Bookable squads",
-    text: "Multi-level maze, smoke-safe haze, and referees who coach first-timers—corporate leagues and school groups welcome.",
-    image: "/images/fun-attr-laser.jpg",
+    text: "Multi-level action, timed runs, and staff who keep teams moving without losing the fun.",
+    image: "https://images.unsplash.com/photo-1738357955275-f6cbbce0c886?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
     title: "Esports lounge",
     tag: "Stream-ready booths",
-    text: "Low-latency rigs, shoutcaster desk, and replay walls for watch parties—F&amp;B from Level 2 delivered to the booth.",
-    image: "/images/fun-attr-esports.jpg",
+    text: "Low-latency rigs, shoutcaster desks, and replay walls for watch parties and casual tournaments.",
+    image: "https://images.unsplash.com/photo-1759301495186-d3787210df5b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
-    title: "Prize & redemption gallery",
+    title: "Prize vault",
     tag: "Ticket to treasure",
-    text: "Limited-run collabs with mall retailers—rare vinyl, designer plush, and seasonal pop-ups beside the classic wall.",
-    image: "/images/fun-attr-redemption.jpg",
+    text: "Redemption shelves, seasonal prizes, and a final stop that keeps kids and adults coming back for one more game.",
+    image: "https://images.unsplash.com/photo-1766844649151-f671c0ec206d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
 ];
 
 const STATS = [
+  { value: "7", label: "Game zones" },
   { value: "18+", label: "Attractions & lanes" },
   { value: "7 days", label: "Timed entry & hosts" },
-  { value: "Mall F&B", label: "Delivery to your game" },
-  { value: "Private", label: "Cabanas & buyouts" },
+  { value: "Private", label: "Parties & buyouts" },
 ];
 
 const PASSES = [
   {
     tag: "Most popular",
     title: "Family afternoon",
-    text: "Four hours, two attractions, juice refills, and a dedicated host for queue management during peak windows.",
+    text: "Four hours, two attractions, juice refills, and a dedicated host for queue management during busy windows.",
   },
   {
     tag: "Corporate",
     title: "Team circuit",
-    text: "Bowling draft, VR relay, laser relay leg, and a debrief lounge with tasting bites—AV stages welcome loops and branded scoreboards.",
+    text: "Bowling, VR, laser runs, and a lounge debrief with snack platters for company outings and client events.",
   },
   {
     tag: "Teen nights",
     title: "Friday arcade pass",
-    text: "Extended hours, DJ in the concourse, and moderated esports brackets—parent SMS check-in at arrival and pickup.",
+    text: "Extended hours, esports brackets, and parent check-in at arrival and pickup for a smooth group night.",
   },
 ];
 
@@ -101,11 +101,10 @@ export default function FunGamesPage() {
         <div className="fun-hero-bg" aria-hidden="true" />
         <div className="fun-hero-scrim" aria-hidden="true" />
         <div className="fun-hero-inner">
-          <span className="fun-kicker">Play · Compete · Celebrate</span>
+          <span className="fun-kicker">Play - Compete - Celebrate</span>
           <h1 className="fun-hero-title">Fun &amp; Games</h1>
           <p className="fun-hero-lead">
-            A dedicated entertainment deck inside Magneto—arcades, VR, bowling, and ticketed arenas with mall-wide F&amp;B, timed entries, and hosts who
-            keep the floor feeling premium, not crowded.
+            A dedicated entertainment deck inside Magneto with arcades, VR, bowling, laser games, and esports for families, friends, and parties.
           </p>
           <div className="fun-hero-actions">
             <a href="/contact" className="fun-btn fun-btn--primary">
@@ -131,13 +130,20 @@ export default function FunGamesPage() {
 
       <section className="fun-strip-banner fun-io" aria-labelledby="fun-strip-heading">
         <div className="fun-strip-banner__inner">
-          <div className="fun-strip-banner__bg" aria-hidden="true" />
+          <div
+            className="fun-strip-banner__bg"
+            aria-hidden="true"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1650314200456-a19942fd1c19?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000')",
+            }}
+          />
           <div className="fun-strip-banner__scrim" aria-hidden="true" />
           <div className="fun-strip-banner__copy">
             <span className="fun-kicker">Inside the mall</span>
             <h2 id="fun-strip-heading">Same roof as retail &amp; dining</h2>
             <p>
-              Enter from the Grand Plaza escalators or the east parking bridge—strollers, shopping bags, and birthday cakes move on separate lanes so
+              Enter from the Grand Plaza escalators or the east parking bridge. Strollers, shopping bags, and birthday cakes move on separate lanes so
               families never feel rushed.
             </p>
           </div>
@@ -150,7 +156,7 @@ export default function FunGamesPage() {
             <span className="fun-kicker">Experiences</span>
             <h2 id="fun-exp-heading">Attractions you can mix in one visit</h2>
             <p>
-              Every experience below has its own trained team, sound cap, and cleaning cadence—swap wristbands at the central desk and keep one tab for
+              Every experience below has its own trained team, sound cap, and cleaning cadence. Swap wristbands at the central desk and keep one tab for
               the group.
             </p>
           </header>
@@ -175,17 +181,17 @@ export default function FunGamesPage() {
         <div className="fun-container">
           <div className="fun-story-split fun-io">
             <div className="fun-story-media">
-              <img src="/images/fun-party-host.jpg" alt="Private party hosting space at Magneto" width={1200} height={700} loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1715279240000-9a50953e327d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Fun and Games entertainment deck at Magneto" width={1200} height={700} loading="lazy" />
             </div>
             <div className="fun-story-body">
               <span className="fun-kicker">Hosted celebrations</span>
               <h2 id="fun-host-heading">Parties with a floor manager, not a clipboard</h2>
               <p>
-                Birthdays, team wins, and product launches get a single Magneto play producer—timeline, catering handoffs, photography angles, and
+                Birthdays, team wins, and product launches get a single Magneto play producer. Timeline, catering handoffs, photography angles, and
                 security briefs are rehearsed before guests arrive.
               </p>
               <p>
-                Add-ons include character meet-and-greets, custom redemption prizes, and after-hours bowling with a private DJ feed.
+                Add-ons include prize upgrades, custom redemption bundles, and after-hours bowling with a private DJ feed.
               </p>
             </div>
           </div>
@@ -198,7 +204,7 @@ export default function FunGamesPage() {
             <span className="fun-kicker">Passes</span>
             <h2 id="fun-pass-heading">Magneto Play Circle</h2>
             <p>
-              Reloadable wristbands, sibling bundles, and school-holiday passports—credits work across arcade, VR, bowling, laser, and redemption with one
+              Reloadable wristbands, sibling bundles, and school-holiday passports. Credits work across arcade, VR, bowling, laser, and redemption with one
               statement.
             </p>
           </header>
@@ -218,7 +224,7 @@ export default function FunGamesPage() {
         <div className="fun-container fun-cta-inner fun-io">
           <div>
             <h2>School groups &amp; summer camps</h2>
-            <p>Chaperone ratios, wristband colours, and staggered arena entries—we coordinate with mall security and your bus bay so arrival feels calm.</p>
+            <p>Chaperone ratios, wristband colours, and staggered arena entries. We coordinate with mall security and your bus bay so arrival feels calm.</p>
           </div>
           <a href="/contact" className="fun-btn fun-btn--primary">
             Enquire now

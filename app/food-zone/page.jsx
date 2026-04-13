@@ -192,11 +192,7 @@ export default function FoodZone() {
           </div>
         </div>
 
-        {/* Scroll hint */}
-        <div className="fz-scroll-hint">
-          <span>Scroll</span>
-          <div className="fz-scroll-line" />
-        </div>
+        
       </section>
 
       {/* BODY */}

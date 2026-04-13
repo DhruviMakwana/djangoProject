@@ -161,7 +161,7 @@ h6 {
   padding-right: var(--movies-pad-x);
 }
 
-/* —— Hero —— */
+/* ï¿½ï¿½ Hero ï¿½ï¿½ */
 .movies-hero {
   position: relative;
   min-height: min(88vh, 820px);
@@ -174,7 +174,7 @@ h6 {
 .movies-hero-bg {
   position: absolute;
   inset: 0;
-  background: url("/images/movies-hero-theatre.jpg") center / cover no-repeat;
+background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg") center / cover no-repeat;
   transform: scale(1.04);
   transition: transform 12s ease-out;
   filter: saturate(1.12) contrast(1.05);
@@ -207,7 +207,7 @@ h6 {
   z-index: 0;
   opacity: 0.07;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("https://images.unsplash.com/photo-1608889175119-6d6c5f0a2d8c?auto=format&fit=crop&w=1920&q=80");
   mix-blend-mode: overlay;
 }
 
@@ -376,7 +376,7 @@ h6 {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* —— Experience strip —— */
+/* ï¿½ï¿½ Experience strip ï¿½ï¿½ */
 .movies-experience {
   padding: clamp(2.5rem, 5vw, 4rem) 0;
   background: linear-gradient(180deg, #ffffff 0%, #fff5f0 45%, #fdfcfa 100%);
@@ -479,7 +479,7 @@ h6 {
   margin: 0;
 }
 
-/* —— Programme (light) —— */
+/* ï¿½ï¿½ Programme (light) ï¿½ï¿½ */
 .movies-body {
   background: linear-gradient(180deg, #ffffff 0%, #fff8f4 35%, #faf8f5 100%);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -529,7 +529,7 @@ h6 {
   margin-bottom: 10px;
 }
 
-/* —— Category rails —— */
+/* ï¿½ï¿½ Category rails ï¿½ï¿½ */
 .movies-category-section {
   padding: clamp(2rem, 4vw, 3rem) 0 clamp(1.25rem, 3vw, 2rem);
   scroll-margin-top: 96px;
@@ -1208,7 +1208,7 @@ h6 {
   padding: 0 var(--events-pad-x);
 }
 
-/* —— Hero (festival) —— */
+/* ï¿½ï¿½ Hero (festival) ï¿½ï¿½ */
 .events-hero {
   position: relative;
   min-height: min(72vh, 680px);
@@ -1367,7 +1367,7 @@ h6 {
   color: #e8d5a3;
 }
 
-/* —— Highlight banners —— */
+/* ï¿½ï¿½ Highlight banners ï¿½ï¿½ */
 .events-highlights {
   padding: clamp(2rem, 4vw, 3rem) 0;
   background: linear-gradient(180deg, #f7f4ef 0%, #fdfcfa 100%);
@@ -1480,7 +1480,7 @@ h6 {
   color: #f5e6c8;
 }
 
-/* —— Body + featured —— */
+/* ï¿½ï¿½ Body + featured ï¿½ï¿½ */
 .events-body {
   padding: var(--events-section-y) 0 calc(var(--events-section-y) + 28px);
   background: linear-gradient(180deg, #ffffff 0%, #fdfcfa 55%, #ffffff 100%);
@@ -1716,7 +1716,7 @@ h6 {
   background: rgba(157, 124, 42, 0.06);
 }
 
-/* —— Upcoming grid —— */
+/* ï¿½ï¿½ Upcoming grid ï¿½ï¿½ */
 .events-scroll-wrap {
   margin: 0 calc(-1 * var(--events-pad-x));
   padding: 4px var(--events-pad-x) 8px;
@@ -1913,7 +1913,7 @@ h6 {
   gap: 12px;
 }
 
-/* —— Marquee —— */
+/* ï¿½ï¿½ Marquee ï¿½ï¿½ */
 .events-marquee {
   margin: clamp(2rem, 4vw, 2.75rem) 0;
   padding: 16px 0;
@@ -2084,7 +2084,7 @@ h6 {
   border: 0;
 }
 
-/* —— Hero —— */
+/* ï¿½ï¿½ Hero ï¿½ï¿½ */
 .about-hero {
   position: relative;
   min-height: min(78vh, 720px);
@@ -2237,7 +2237,7 @@ h6 {
   color: #e8d5a3;
 }
 
-/* —— Slider —— */
+/* ï¿½ï¿½ Slider ï¿½ï¿½ */
 .about-slider-section {
   padding: clamp(1.25rem, 3vw, 2rem) 0 var(--about-section-y);
   background: linear-gradient(180deg, #f7f4ef 0%, #fdfcfa 100%);
@@ -2347,7 +2347,7 @@ h6 {
   transform: scale(1.2);
 }
 
-/* —— Metrics —— */
+/* ï¿½ï¿½ Metrics ï¿½ï¿½ */
 .about-metrics {
   padding: var(--about-section-y) 0;
   border-top: 1px solid rgba(74, 46, 27, 0.06);
@@ -2411,7 +2411,7 @@ h6 {
   color: var(--color-text-muted);
 }
 
-/* —— Sections & split —— */
+/* ï¿½ï¿½ Sections & split ï¿½ï¿½ */
 .about-section {
   padding: var(--about-section-y) 0;
 }
@@ -2514,7 +2514,7 @@ h6 {
   transform: scale(1.03);
 }
 
-/* —— Full-width strip —— */
+/* ï¿½ï¿½ Full-width strip ï¿½ï¿½ */
 .about-strip {
   position: relative;
   min-height: min(52vh, 520px);
@@ -2566,7 +2566,7 @@ h6 {
   color: rgba(255, 255, 255, 0.88);
 }
 
-/* —— Block head —— */
+/* ï¿½ï¿½ Block head ï¿½ï¿½ */
 .about-block-head {
   text-align: center;
   max-width: 40rem;
@@ -2609,7 +2609,7 @@ h6 {
   color: var(--color-text-muted);
 }
 
-/* —— Pillars —— */
+/* ï¿½ï¿½ Pillars ï¿½ï¿½ */
 .about-pillars {
   list-style: none;
   margin: 0;
@@ -2706,7 +2706,7 @@ h6 {
   color: var(--color-text-muted);
 }
 
-/* —— Mosaic gallery —— */
+/* ï¿½ï¿½ Mosaic gallery ï¿½ï¿½ */
 .about-mosaic {
   display: grid;
   gap: 14px;
@@ -2748,7 +2748,7 @@ h6 {
   filter: brightness(1.02) saturate(1.05);
 }
 
-/* —— CTA —— */
+/* ï¿½ï¿½ CTA ï¿½ï¿½ */
 .about-cta {
   padding: clamp(2.5rem, 5vw, 3.5rem) 0 calc(var(--about-section-y) + 1.5rem);
   background: linear-gradient(180deg, #ffffff 0%, #f7f4ef 100%);
@@ -2935,7 +2935,7 @@ h6 {
   padding-right: var(--club-pad-x);
 }
 
-/* —— Hero —— */
+/* ï¿½ï¿½ Hero ï¿½ï¿½ */
 .club-hero {
   position: relative;
   width: 100%;
@@ -2951,7 +2951,7 @@ h6 {
 .club-hero-bg {
   position: absolute;
   inset: 0;
-  background: url("/images/club-hero.jpg") center / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1752651949977-52488222eeef?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000") center / cover no-repeat;
   transform: scale(1.04);
   transition: transform 12s ease-out;
   filter: brightness(0.92) saturate(1.05);
@@ -3136,7 +3136,7 @@ h6 {
   background: #fff;
 }
 
-/* —— Marquee —— */
+/* ï¿½ï¿½ Marquee ï¿½ï¿½ */
 .club-marquee {
   width: 100%;
   padding: 14px 0;
@@ -3203,7 +3203,7 @@ h6 {
   }
 }
 
-/* —— Section heads —— */
+/* ï¿½ï¿½ Section heads ï¿½ï¿½ */
 .club-kicker {
   display: block;
   font-size: 11px;
@@ -3240,7 +3240,7 @@ h6 {
   color: var(--color-text-muted);
 }
 
-/* —— Featured —— */
+/* ï¿½ï¿½ Featured ï¿½ï¿½ */
 .club-featured-wrap {
   width: 100%;
   padding: clamp(2.5rem, 5vw, 4rem) 0;
@@ -3351,7 +3351,7 @@ h6 {
   text-shadow: none;
 }
 
-/* —— Highlights —— */
+/* ï¿½ï¿½ Highlights ï¿½ï¿½ */
 .club-highlights {
   width: 100%;
   padding: clamp(2.5rem, 5vw, 3.5rem) 0;
@@ -3429,7 +3429,7 @@ h6 {
   color: var(--color-text-muted);
 }
 
-/* —— Venue sections —— */
+/* ï¿½ï¿½ Venue sections ï¿½ï¿½ */
 .club-venues {
   width: 100%;
   display: block;
@@ -3599,7 +3599,7 @@ h6 {
   box-shadow: 0 8px 28px rgba(157, 124, 42, 0.45);
 }
 
-/* —— CTA —— */
+/* ï¿½ï¿½ CTA ï¿½ï¿½ */
 .club-cta {
   width: 100%;
   padding: clamp(2.5rem, 5vw, 3.5rem) 0 calc(2.5rem + 20px);
@@ -3645,7 +3645,7 @@ h6 {
   font-size: 1rem;
 }
 
-/* Subtle scroll polish — content stays visible (no blank layout before JS) */
+/* Subtle scroll polish ï¿½ content stays visible (no blank layout before JS) */
 .club-io {
   opacity: 1;
   transform: translateY(0);
@@ -3767,7 +3767,7 @@ h6 {
 .fun-hero-bg {
   position: absolute;
   inset: 0;
-  background: url("/images/fun-banner-mall-games.jpg") center / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1736864186914-a79cb4c2a587?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000") center / cover no-repeat;
   transform: scale(1.03);
   transition: transform 11s ease-out;
 }
@@ -3930,7 +3930,7 @@ h6 {
 .fun-strip-banner__bg {
   position: absolute;
   inset: 0;
-  background: url("/images/fun-mall-concourse.jpg") center / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1759301495186-d3787210df5b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000") center / cover no-repeat;
   transform: scale(1.02);
   transition: transform 10s ease-out;
 }
@@ -4280,7 +4280,7 @@ h6 {
 .offices-hero-bg {
   position: absolute;
   inset: 0;
-  background: url("/images/offices-banner-professional.jpg") center / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1752651949977-52488222eeef?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000") center / cover no-repeat;
   transform: scale(1.03);
   transition: transform 12s ease-out;
 }

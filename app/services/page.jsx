@@ -4,6 +4,8 @@ export default function Services() {
   return (
     <main className="services-page">
       <section className="services-hero">
+        <div className="services-hero-bg" aria-hidden="true" />
+        <div className="services-hero-scrim" aria-hidden="true" />
         <h1>Bespoke Luxury <br /> Services</h1>
         <p>Elevating your shopping journey with personalized care and seamless convenience. Discover the pinnacle of hospitality at Magneto Mall.</p>
       </section>
@@ -36,7 +38,7 @@ export default function Services() {
         </div>
 
         {/* Hands-free Shopping */}
-        <div className="service-card">
+        {/* <div className="service-card">
           <div className="service-icon-box">
             <svg viewBox="0 0 24 24" stroke="currentColor" fill="none">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785 0.5.5 0 00.312.83 8.356 8.356 0 003.501-1.103 0.759 0.759 0 01.512-.045c1.42.368 2.91.562 4.439.562z" />
@@ -44,9 +46,9 @@ export default function Services() {
           </div>
           <div className="service-info">
             <h3>Porter Service</h3>
-            <p>Our "Hands-free Shopping" service allows you to continue exploring while we collect and store your bags securely.</p>
+            <p>Our &quot;Hands-free Shopping&quot; service allows you to continue exploring while we collect and store your bags securely.</p>
           </div>
-        </div>
+        </div> */}
 
         {/* Plaza Suites */}
         <div className="service-card">
@@ -62,7 +64,7 @@ export default function Services() {
         </div>
 
         {/* Buggy Service */}
-        <div className="service-card">
+        {/* <div className="service-card">
           <div className="service-icon-box">
             <svg viewBox="0 0 24 24" stroke="currentColor" fill="none">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12.75 15l3-3m0 0l-3-3m3 3h-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -72,7 +74,7 @@ export default function Services() {
             <h3>Electric Buggies</h3>
             <p>Effortless transit across our grand plazas. Our luxury electric buggies are available for quick and comfortable movement.</p>
           </div>
-        </div>
+        </div> */}
 
         {/* Wi-Fi */}
         <div className="service-card">

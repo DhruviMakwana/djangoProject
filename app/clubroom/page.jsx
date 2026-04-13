@@ -2,47 +2,47 @@
 
 import { useEffect } from "react";
 
-const MARQUEE_ITEMS = ["Bottle service", "Guest list", "VIP skyboxes", "Late kitchen", "Craft cocktails", "Sound by night"];
+const MARQUEE_ITEMS = ["Resident DJ sets", "Bottle service", "Private booths", "Champagne lounge", "Late kitchen", "Guest list"];
 
 const FEATURED = [
   {
     id: "dj",
     title: "Resident DJ nights",
-    tag: "Thu – Sat · Late",
-    desc: "House, disco edits, and global club cuts on a Funktion-One stack—tables release at midnight for the dance floor.",
-    image: "/images/club-feat-dj.jpg",
+    tag: "Thu-Sat - Late",
+    desc: "House, disco, and club edits on a tuned sound system with table service that keeps the energy moving all night.",
+    image: "https://images.unsplash.com/photo-1768981076552-a2c33cec3564?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
     id: "live",
-    title: "Live & unplugged",
-    tag: "Sundays · 8 PM",
-    desc: "Intimate sets, horns, and vocalists in low light—cocktail service pauses only between encores.",
-    image: "/images/club-feat-live.jpg",
+    title: "Live lounge sessions",
+    tag: "Sundays - 8 PM",
+    desc: "Curated live sets, vocal performances, and low-light cocktails for guests who want the room to feel intimate.",
+    image: "https://images.unsplash.com/photo-1766844649151-f671c0ec206d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
     id: "party",
-    title: "Signature white parties",
+    title: "Signature theme nights",
     tag: "Seasonal",
-    desc: "Confetti cannons, LED rigging, and bottle parades—guest list and dress code announced two weeks ahead.",
-    image: "/images/club-feat-party.jpg",
+    desc: "Dress codes, artist-led programming, and special event production built for launch nights and high-energy weekends.",
+    image: "https://images.unsplash.com/photo-1770541025973-dfc3c4c23fad?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
 ];
 
 const HIGHLIGHTS = [
   {
-    title: "Premium pours",
-    text: "Champagne, rare agave, and cellar wines poured table-side—ice programs tuned for clarity and slow dilution.",
-    image: "/images/club-hl-drinks.jpg",
+    title: "Signature pours",
+    text: "Champagne, rare spirits, and classic cocktails served table-side with a bar team that knows the room.",
+    image: "https://images.unsplash.com/photo-1750124933194-e021f47b5f8b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
-    title: "Nocturnal ambience",
-    text: "Velvet, brass, mirror, and controlled haze—lighting scenes shift every twenty minutes without stealing the room.",
-    image: "/images/club-hl-ambience.jpg",
+    title: "Late-night ambience",
+    text: "Moody lighting, velvet finishes, and a visual identity that feels polished without overpowering the music.",
+    image: "https://images.unsplash.com/photo-1764581659095-ad0447049ce0?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
   {
-    title: "Booths & skyboxes",
-    text: "Semi-private lounges with dedicated hosts, sightlines to the stage, and acoustic treatment you can feel, not hear.",
-    image: "/images/club-hl-seat.jpg",
+    title: "Booths and private corners",
+    text: "Semi-private seating, clear views of the stage, and hosts who keep service smooth from first pour to last call.",
+    image: "https://images.unsplash.com/photo-1745052825406-06c1a649978c?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
 ];
 
@@ -50,48 +50,47 @@ const VENUE_SECTIONS = [
   {
     id: "bars",
     kicker: "Bars",
-    title: "High-energy pours",
-    lead: "Late-night bars with craft cocktails, sparklers, and bartenders who choreograph the room.",
+    title: "Bar concepts with character",
+    lead: "Multiple bar moods across the Club Room, from high-energy cocktails to quieter places to start the night.",
     items: [
       {
         id: "b1",
-        name: "Velvet & Quartz",
-        vibe: "Electro-luxe · cocktail lab",
-        desc: "Neon under quartz bars, rotating gin matrix, and a back-bar library of small-batch bitters.",
-        image: "/images/club-ven-01.jpg",
+        name: "Velvet Bar",
+        vibe: "Cocktail lounge - main floor",
+        desc: "Craft cocktails, polished service, and a warm seating mix that works for arrivals and first rounds.",
+        image: "https://images.unsplash.com/photo-1724451344847-a66bb8a5ad70?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
       },
       {
         id: "b2",
-        name: "Neon Courtyard",
-        vibe: "Open-air · DJ adjacent",
-        desc: "Terrace spritz menu, mist fans, and a direct line of sight to the main stage—smoke-friendly zones after eleven.",
-        image: "/images/club-ven-05.jpg",
+        name: "Courtyard Terrace",
+        vibe: "Open air - DJ adjacent",
+        desc: "An outdoor spill-out space for pre-drinks, small groups, and the kind of table service that keeps people lingering.",
+        image: "https://images.unsplash.com/photo-1635592230877-8f2d03b8907b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
       },
     ],
   },
   {
     id: "wine",
     kicker: "Wine",
-    title: "Cellars after dark",
-    lead: "Sommelier-led flights, magnums on ice, and low-tempo soundtracks for conversation.",
+    title: "Wine-led evenings",
+    lead: "A calmer corner of the venue for premium bottles, conversation, and more personal service.",
     items: [
       {
         id: "w1",
-        name: "Magneto Reserve",
+        name: "Reserve Room",
         vibe: "Old World focus",
-        desc: "Burgundy and Piedmont verticals, coravin by the glass, and cheese service until last seating.",
-        image: "/images/club-ven-02.jpg",
+        desc: "A wine-forward setting for Burgundy, Piedmont, and by-the-glass pours selected by the sommelier team.",
+        image: "https://images.unsplash.com/photo-1766267190666-5d49e5a9c2a7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
       },
       {
         id: "w2",
-        name: "Cellar Key",
-        vibe: "Natural & orange",
-        desc: "Low-intervention wall, vinyl-only playlist, and a midnight snack menu from the bakery below.",
-        image: "/images/club-ven-06.jpg",
+        name: "Cellar Lounge",
+        vibe: "Natural wines and late snacks",
+        desc: "Low-intervention bottles, softer music, and a tucked-away feel for guests who want a slower pace.",
+        image: "https://images.unsplash.com/photo-1739433437912-cca661ba902f?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
       },
     ],
   },
-  
 ];
 
 export default function ClubroomPage() {
@@ -127,15 +126,15 @@ export default function ClubroomPage() {
         <div className="club-hero-gridlines" aria-hidden="true" />
         <div className="club-hero-inner">
           <div className="club-hero-pills">
-            <span className="club-hero-pill">Level 5 · After dark</span>
+            <span className="club-hero-pill">Level 5 - After dark</span>
             <span className="club-hero-dot" aria-hidden="true" />
-            <span className="club-hero-pill club-hero-pill--dim">Dress smart · 21+</span>
+            <span className="club-hero-pill club-hero-pill--dim">Dress smart - 21+</span>
           </div>
           <h1 className="club-hero-title">
             Magneto <span className="club-hero-glow">Club Room</span>
           </h1>
           <p className="club-hero-lead">
-            Bars, wine rooms, a main-floor club, and velvet lounges—one nightlife district with separate doors, shared guest list, and concierge until the last cab line clears.
+            A nightlife destination with bars, wine rooms, private booths, and a main-floor club designed for late dinners, DJ nights, and bottle service.
           </p>
           <div className="club-hero-actions">
             <a href="/contact" className="club-btn club-btn--gold">
@@ -170,7 +169,7 @@ export default function ClubroomPage() {
           <header className="club-section-head club-io">
             <span className="club-kicker">Featured nights</span>
             <h2 id="club-featured-heading">Experiences that own the weekend</h2>
-            <p className="club-section-lead">Curated programming with production, hospitality, and sound treated like a touring show—not an add-on.</p>
+            <p className="club-section-lead">Programming, service, and sound are treated like part of the venue experience, not a side note.</p>
           </header>
           <ul className="club-featured-grid">
             {FEATURED.map((f) => (
@@ -184,7 +183,7 @@ export default function ClubroomPage() {
                   <h3>{f.title}</h3>
                   <p>{f.desc}</p>
                   <a href="/contact" className="club-feature-cta">
-                    Enquire →
+                    Enquire -&gt;
                   </a>
                 </div>
               </li>
@@ -198,7 +197,7 @@ export default function ClubroomPage() {
           <header className="club-section-head club-section-head--tight club-io">
             <span className="club-kicker">The standard</span>
             <h2>Drinks, ambience, seating</h2>
-            <p className="club-section-lead">Three reasons guests extend their nights—and return with a new crowd the week after.</p>
+            <p className="club-section-lead">Three reasons guests stay longer, book again, and bring a bigger group next time.</p>
           </header>
           <ul className="club-highlight-grid">
             {HIGHLIGHTS.map((h) => (
@@ -216,7 +215,7 @@ export default function ClubroomPage() {
         </div>
       </section>
 
-      <div className="club-venues"> 
+      <div className="club-venues">
         {VENUE_SECTIONS.map((sec) => (
           <section key={sec.id} className="club-venue-section" aria-labelledby={`club-${sec.id}-heading`}>
             <div className="club-container">
@@ -252,7 +251,7 @@ export default function ClubroomPage() {
         <div className="club-container club-cta-inner">
           <div className="club-cta-copy">
             <h2>Buyouts &amp; brand nights</h2>
-            <p>Full-floor takeovers, product launches, and artist after-parties—production, security, and F&amp;B routed through one Magneto nightlife desk.</p>
+            <p>Full-floor takeovers, launch parties, and artist after-events with production, security, and hospitality managed through one Magneto desk.</p>
           </div>
           <a href="/contact" className="club-btn club-btn--gold">
             Plan an event
