@@ -308,9 +308,10 @@ export default function Home() {
         <div className="newsletter-card">
           <div className="newsletter-copy">
             <span className="section-tag">Stay Connected</span>
-            <h2 className="newsletter-title">Join the Magneto mailing list</h2>
+            <h2 className="newsletter-title">Don’t miss a moment.</h2>
             <p>
-              Get first access to new store arrivals, dining launches, mall events, and limited-time offers.
+              Get updates on live events, seasonal celebrations, and exclusive experiences at Magneto Mall.
+
             </p>
           </div>
 

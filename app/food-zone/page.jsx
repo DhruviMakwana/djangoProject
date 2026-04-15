@@ -97,7 +97,7 @@ const restaurants = [
     openTime: "5:00 PM – 12:30 AM",
     isOpen: false,
     desc: "Over 40 craft brews on tap alongside gastropub classics in a warm, convivial environment made for great evenings.",
-    image: "https://images.unsplash.com/photo-1532634896-9f2a02dabe4e?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=70",
   },
   {
     id: 9,

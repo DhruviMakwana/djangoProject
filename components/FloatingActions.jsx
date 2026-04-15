@@ -130,6 +130,19 @@ export default function FloatingActions() {
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
           </svg>
         </a>
+        <a
+          href="https://www.google.com/maps" // 👉 replace with your actual Google Maps review link
+          target="_blank"
+          rel="noopener noreferrer"
+          className="float-social-item rate"
+          aria-label="Rate Us"
+          data-label="Rate Us"
+        >
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+        </a>
+
       </div>
     </>
   );

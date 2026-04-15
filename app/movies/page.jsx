@@ -21,7 +21,7 @@ const ALL_MOVIES = [
     genre: "Thriller",
     rating: "A",
     duration: "1h 58m",
-    poster: "https://images.unsplash.com/photo-1561722798-9a732d141027?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2luZW1hJTIwdGhlYXRyZXxlbnwwfHwwfHx8MA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+    poster: "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1600&q=70",
     times: ["11:00 AM", "4:20 PM", "9:30 PM"],
     synopsis:
       "One screening. One locked auditorium. Critics disappear one by one in this claustrophobic mystery built for late-night audiences.",

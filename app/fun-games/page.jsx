@@ -7,7 +7,7 @@ const FEATURES = [
     title: "Arcade arena",
     tag: "Level 3 - East gallery",
     text: "Classic cabinets, rhythm games, and ticket redemption built for quick drop-ins, group play, and birthday wins.",
-    image: "https://images.unsplash.com/photo-1736864186914-a79cb4c2a587?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=70",
   },
   {
     title: "VR mission bay",
@@ -31,7 +31,7 @@ const FEATURES = [
     title: "Laser maze",
     tag: "Bookable squads",
     text: "Multi-level action, timed runs, and staff who keep teams moving without losing the fun.",
-    image: "https://images.unsplash.com/photo-1738357955275-f6cbbce0c886?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+    image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1600&q=70",
   },
   {
     title: "Esports lounge",
