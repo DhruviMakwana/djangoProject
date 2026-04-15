@@ -8,8 +8,8 @@ export default function Loading() {
           <Image
             src="/download.gif"
             alt="Magneto Mall"
-            width={220}
-            height={220}
+            width={120}
+            height={180}
             unoptimized
             priority
             className="page-loader__logo"

@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
       <body className={`${karla.className} ${playfair.variable}`}>
         <LoaderSplash />
         <Header />
-        {children}
+        <div className="site-page-shell">{children}</div>
         <FloatingActions />
         <MallMapFloating />
         <Footer />

@@ -39,12 +39,12 @@ const FEATURES = [
     text: "Low-latency rigs, shoutcaster desks, and replay walls for watch parties and casual tournaments.",
     image: "https://images.unsplash.com/photo-1759301495186-d3787210df5b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
   },
-  {
-    title: "Prize vault",
-    tag: "Ticket to treasure",
-    text: "Redemption shelves, seasonal prizes, and a final stop that keeps kids and adults coming back for one more game.",
-    image: "https://images.unsplash.com/photo-1766844649151-f671c0ec206d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
-  },
+  // {
+  //   title: "Prize vault",
+  //   tag: "Ticket to treasure",
+  //   text: "Redemption shelves, seasonal prizes, and a final stop that keeps kids and adults coming back for one more game.",
+  //   image: "https://images.unsplash.com/photo-1766844649151-f671c0ec206d?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+  // },
 ];
 
 const STATS = [
@@ -135,7 +135,7 @@ export default function FunGamesPage() {
             aria-hidden="true"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1650314200456-a19942fd1c19?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000')",
+                "url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=90&w=3000')",
             }}
           />
           <div className="fun-strip-banner__scrim" aria-hidden="true" />

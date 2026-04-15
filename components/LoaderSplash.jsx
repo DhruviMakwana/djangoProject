@@ -9,7 +9,7 @@ export default function LoaderSplash() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 100);
+    }, 30);
 
     return () => window.clearTimeout(timer);
   }, []);

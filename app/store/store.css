@@ -433,7 +433,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--color-text);
   cursor: pointer;
@@ -598,7 +598,7 @@
   top: 16px;
   left: 16px;
   z-index: 3;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -614,10 +614,10 @@
 /* Floor badge top-right */
 .st-card-floor {
   position: absolute;
-  top: 16px;
+  top: 20px;
   right: 16px;
   z-index: 3;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
