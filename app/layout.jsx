@@ -3,6 +3,7 @@ import { Karla, Playfair_Display } from "next/font/google";
 import Header from "../components/header";
 import Footer from "../components/footer";
 import FloatingActions from "../components/FloatingActions";
+import MallMapFloating from "../components/MallMapFloating";
 import LoaderSplash from "../components/LoaderSplash";
 
 const karla = Karla({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <FloatingActions />
+        <MallMapFloating />
         <Footer />
       </body>
     </html>
