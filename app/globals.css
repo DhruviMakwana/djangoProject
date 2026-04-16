@@ -49,6 +49,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair), serif;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
 .site-page-shell {
   padding-top: var(--site-page-gap-top);
   padding-bottom: var(--site-page-gap-bottom);
@@ -3041,6 +3052,8 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  display: grid;
+  gap: 0.2rem;
 }
 
 .club-hero-pills {
@@ -3079,14 +3092,14 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .club-hero-title {
-  font-family: var(--font-playfair), serif;
-  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-size: clamp(3rem, 6.5vw, 5rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-  color: var(--color-title-text) !important;
-  margin-bottom: 18px;
-  text-shadow: 0 2px 28px rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: #fffaf2 !important;
+  margin-bottom: 16px;
+  max-width: 11ch;
+  text-shadow: 0 12px 34px rgba(12, 10, 8, 0.35);
 }
 
 .club-hero-glow {
@@ -3096,11 +3109,12 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .club-hero-lead {
-  max-width: 38rem;
-  font-size: 1.08rem;
-  line-height: 1.72;
-  color: black !important;
-  margin-bottom: 28px;
+  max-width: 36rem;
+  font-size: 1.12rem;
+  line-height: 1.76;
+  color: rgba(255, 250, 242, 0.88) !important;
+  margin-bottom: 26px;
+  text-shadow: 0 8px 24px rgba(12, 10, 8, 0.24);
 }
 
 .club-hero-actions {
@@ -3136,16 +3150,17 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .club-btn--outline {
-  color: var(--color-title-text);
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(157, 124, 42, 0.28);
+  color: #fffaf2;
+  background: rgba(12, 10, 8, 0.24);
+  border: 1px solid rgba(255, 236, 205, 0.28);
+  backdrop-filter: blur(10px);
 }
 
 .club-btn--outline:hover {
   border-color: var(--club-gold);
-  color: var(--color-gold-hover);
-  box-shadow: 0 10px 32px rgba(157, 124, 42, 0.15);
-  background: #fff;
+  color: #ffe8a8;
+  box-shadow: 0 10px 32px rgba(157, 124, 42, 0.2);
+  background: rgba(12, 10, 8, 0.34);
 }
 
 /* �� Marquee �� */
@@ -3218,12 +3233,15 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 /* �� Section heads �� */
 .club-kicker {
   display: block;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 5px;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--club-gold);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--club-gold);
 }
 
 .club-section-head {
@@ -3793,13 +3811,10 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 .fun-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 253, 250, 0.6) 0%,   /* left strong */
-    rgba(255, 253, 250, 0.35) 25%, /* medium */
-    rgba(255, 253, 250, 0.12) 45%, /* light */
-    rgba(255, 253, 250, 0) 65%     /* fully clear */
-  );
+  background:
+    radial-gradient(ellipse 88% 70% at 24% 36%, rgba(42, 10, 20, 0.08) 0%, rgba(42, 10, 20, 0.25) 44%, rgba(42, 10, 20, 0.82) 100%),
+    linear-gradient(115deg, rgba(42, 10, 20, 0.24) 0%, rgba(92, 15, 34, 0.14) 34%, rgba(232, 197, 71, 0.08) 100%),
+    linear-gradient(90deg, rgba(255, 253, 250, 0.12) 0%, rgba(255, 253, 250, 0.04) 40%, rgba(255, 253, 250, 0) 72%);
   pointer-events: none;
 }
 
@@ -3809,35 +3824,47 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  display: grid;
+  gap: 0.15rem;
 }
 
 .fun-kicker {
   display: block;
-  font-size: 13px;
+  width: fit-content;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--color-gold);
-  margin-bottom: 12px;
+  color: white !important;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-gold);
 }
 
 .fun-hero-title {
   font-family: var(--font-playfair), serif;
-  font-size: clamp(2.35rem, 5vw, 3.75rem);
+  font-size: clamp(3rem, 6.4vw, 5rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--color-title-text) !important;
-  margin: 0 0 14px;
-  max-width: 16ch;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  color: #fffaf2 !important;
+  margin: 0 0 16px;
+  max-width: 11ch;
+  text-shadow: 0 10px 36px rgba(42, 10, 20, 0.42);
+}
+
+.fun-hero-title-accent {
+  color: var(--color-gold);
+  display: inline-block;
 }
 
 .fun-hero-lead {
-  max-width: 36rem;
-  font-size: 1.06rem;
-  line-height: 1.7;
-  color: var(--color-text-muted);
-  margin: 0 0 22px;
+  max-width: 34rem;
+  font-size: 1.13rem;
+  line-height: 1.78;
+  color: rgba(255, 250, 242, 0.9) !important;
+  margin: 0 0 26px;
+  text-shadow: 0 8px 24px rgba(42, 10, 20, 0.26);
 }
 
 .fun-hero-actions {
@@ -3861,25 +3888,28 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .fun-btn--primary {
-  background: var(--color-gold);
+  background: linear-gradient(135deg, #e8c547 0%, var(--color-gold) 100%);
   color: #2a0a14;
   border: none;
+  box-shadow: 0 14px 34px rgba(157, 124, 42, 0.26);
 }
 
 .fun-btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(157, 124, 42, 0.35);
+  box-shadow: 0 18px 42px rgba(157, 124, 42, 0.36);
 }
 
 .fun-btn--ghost {
-  background: rgba(255, 255, 255, 0.75);
-  color: var(--color-title-text);
-  border: 1px solid rgba(157, 124, 42, 0.25);
+  background: rgba(42, 10, 20, 0.28);
+  color: #fffaf2;
+  border: 1px solid rgba(255, 234, 200, 0.28);
+  backdrop-filter: blur(10px);
 }
 
 .fun-btn--ghost:hover {
-  border-color: var(--color-gold);
-  background: #fff;
+  border-color: rgba(232, 197, 71, 0.75);
+  background: rgba(42, 10, 20, 0.42);
+  color: #ffe8a8;
 }
 
 .fun-section {
@@ -4332,35 +4362,40 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  display: grid;
+  gap: 0.2rem;
 }
 
 .offices-kicker {
   display: block;
-  font-size: 20px;
+  width: fit-content;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--color-gold);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-gold);
 }
 
 .offices-hero-title {
-  font-family: var(--font-playfair), serif;
-  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-size: clamp(3rem, 6vw, 4.8rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
   color: var(--color-title-text) !important;
-  margin: 0 0 12px;
-  max-width: 18ch;
+  margin: 0 0 16px;
+  max-width: 12ch;
+  text-shadow: 0 6px 30px rgba(255, 255, 255, 0.8);
 }
 
 .offices-hero-lead {
-  max-width: 34rem;
-  font-size: 1.05rem;
-  line-height: 1.68;
+  max-width: 36rem;
+  font-size: 1.1rem;
+  line-height: 1.74;
   color: var(--color-text-muted);
-  margin: 0 0 20px;
+  margin: 0 0 24px;
 }
 
 .offices-hero-actions {
@@ -4395,8 +4430,8 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .offices-btn--ghost {
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(157, 124, 42, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(157, 124, 42, 0.18);
   color: var(--color-title-text);
 }
 

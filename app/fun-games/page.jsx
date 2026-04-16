@@ -102,9 +102,12 @@ export default function FunGamesPage() {
         <div className="fun-hero-scrim" aria-hidden="true" />
         <div className="fun-hero-inner">
           <span className="fun-kicker">Play - Compete - Celebrate</span>
-          <h1 className="fun-hero-title">Fun &amp; Games</h1>
+          <h1 className="fun-hero-title">
+            Fun &amp; <span className="fun-hero-title-accent">Games</span>
+          </h1>
           <p className="fun-hero-lead">
-            A dedicated entertainment deck inside Magneto with arcades, VR, bowling, laser games, and esports for families, friends, and parties.
+            A high-energy entertainment deck inside Magneto with arcades, VR missions, boutique bowling, laser games, and esports for families, friends,
+            and parties.
           </p>
           <div className="fun-hero-actions">
             <a href="/contact" className="fun-btn fun-btn--primary">
