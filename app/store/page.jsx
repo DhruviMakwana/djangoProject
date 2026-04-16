@@ -113,6 +113,17 @@ const brands = [
       "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=900",
     size: "normal",
   },
+  {
+  id: 14,
+  name: "MICHAEL KORS",
+  tagline: "Jet-set luxury lifestyle",
+  category: "Fashion",
+  floor: "Level 1",
+  image:
+    "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&q=90&w=900",
+  size: "normal",
+}
+
 ];
 
 const categories = ["All", "Fashion", "Footwear", "Watches", "Jewellery"];

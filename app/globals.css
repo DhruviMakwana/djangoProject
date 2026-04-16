@@ -489,7 +489,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 /* �� Programme (light) �� */
 .movies-body {
   background: linear-gradient(180deg, #ffffff 0%, #fff8f4 35%, #faf8f5 100%);
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 2vw, 1rem);
 }
 
 .movies-section-head {
@@ -2757,7 +2757,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 
 /* �� CTA �� */
 .about-cta {
-  padding: clamp(2.5rem, 5vw, 3.5rem) 0 calc(var(--about-section-y) + 1.5rem);
+  padding: clamp(2.5rem, 5vw, 2.5rem) 3rem calc(var(--about-section-y) + 1.5rem);
   background: linear-gradient(180deg, #ffffff 0%, #f7f4ef 100%);
 }
 
@@ -2936,10 +2936,10 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 .club-container {
   width: 100%;
   max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--club-pad-x);
-  padding-right: var(--club-pad-x);
+  margin-left: 20px;
+  margin-right: 20px;
+  /* padding-left: var(--club-pad-x);
+  padding-right: var(--club-pad-x); */
 }
 
 /* �� Hero �� */
@@ -3449,7 +3449,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 
 .club-venue-section {
   width: 100%;
-  padding: clamp(1.25rem, 4.5vw, 3.25rem) 0;
+  padding: clamp(1.25rem, 2.5vw, 3.5rem) 0;
   border-top: 1px solid rgba(74, 46, 27, 0.06);
 }
 
@@ -3779,10 +3779,12 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 .fun-hero-bg {
   position: absolute;
   inset: 0;
-  background: url("https://images.unsplash.com/photo-1736864186914-a79cb4c2a587?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000") center / cover no-repeat;
+  background: url("https://images.pexels.com/photos/32623461/pexels-photo-32623461.jpeg") center / cover no-repeat;
   transform: scale(1.03);
   transition: transform 11s ease-out;
+  filter: brightness(0.7) contrast(1.1);
 }
+
 
 .fun-hero:hover .fun-hero-bg {
   transform: scale(1.06);
@@ -3791,9 +3793,13 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 .fun-hero-scrim {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(125deg, rgba(255, 253, 250, 0.9) 0%, rgba(253, 248, 242, 0.55) 45%, rgba(232, 213, 163, 0.18) 100%),
-    linear-gradient(0deg, rgba(250, 248, 245, 0.95) 0%, transparent 55%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 253, 250, 0.6) 0%,   /* left strong */
+    rgba(255, 253, 250, 0.35) 25%, /* medium */
+    rgba(255, 253, 250, 0.12) 45%, /* light */
+    rgba(255, 253, 250, 0) 65%     /* fully clear */
+  );
   pointer-events: none;
 }
 
@@ -3877,7 +3883,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .fun-section {
-  padding: clamp(2.25rem, 4.5vw, 3.25rem) 0;
+  padding: clamp(2.25rem, 2.5vw, 3.25rem) 0;
 }
 
 .fun-stats-strip {
@@ -4309,8 +4315,14 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(120deg, rgba(255, 253, 250, 0.92) 0%, rgba(250, 246, 240, 0.5) 48%, rgba(157, 124, 42, 0.12) 100%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(250, 248, 245, 0.92) 100%);
+  linear-gradient(
+    90deg,
+    rgba(255, 253, 250, 0.75) 0%,   /* strong left */
+    rgba(255, 253, 250, 0.45) 25%,  /* medium */
+    rgba(255, 253, 250, 0.15) 45%,  /* light */
+    rgba(255, 253, 250, 0.0) 65%    /* fully transparent */
+  );
+
   pointer-events: none;
 }
 
@@ -4445,7 +4457,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .offices-section {
-  padding: clamp(2.25rem, 4.5vw, 3.25rem) 0;
+  padding: clamp(2.25rem, 4.5vw, 1.25rem) 0;
 }
 
 .offices-split {
@@ -4641,7 +4653,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .offices-cta {
-  padding: clamp(2rem, 4vw, 2.75rem) 0 calc(2.5rem + 20px);
+  padding: clamp(2rem, 4vw, 2.75rem) 3.1rem calc(2.5rem + 20px);
 }
 
 .offices-cta-box {

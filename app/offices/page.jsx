@@ -6,7 +6,7 @@ const SUITES = [
   {
     title: "Headquarters suites",
     text: "Corner glass, acoustic ceilings, and furnished pantries for teams that want a polished corporate address.",
-    image: "https://images.unsplash.com/photo-1748050870153-0b026bd58236?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000",
+    image: "https://images.pexels.com/photos/5444194/pexels-photo-5444194.jpeg",
   },
   {
     title: "Project studios",
@@ -136,7 +136,7 @@ export default function OfficesPage() {
             <figure className="offices-split-figure">
               <div className="offices-split-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1770425616829-61d6912705ad?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000"
+                  src="https://images.pexels.com/photos/35203647/pexels-photo-35203647.jpeg"
                   alt="Modern office workspace with desks and natural light"
                   loading="lazy"
                   width={900}
