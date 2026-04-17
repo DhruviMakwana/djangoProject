@@ -296,6 +296,11 @@
 .float-social-item.twitter:hover { background: #000; }
 .float-social-item.twitter:hover svg { fill: #fff; transform: scale(1.2); }
 
+/* Rate Us */
+.float-social-item.rate svg { fill: var(--color-gold); }
+.float-social-item.rate:hover { background: var(--color-gold); }
+.float-social-item.rate:hover svg { fill: #fff; transform: scale(1.2); }
+
 /* Tooltip label */
 .float-social-item::after {
   content: attr(data-label);

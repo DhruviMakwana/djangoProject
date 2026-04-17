@@ -6,8 +6,11 @@ export default function Services() {
       <section className="services-hero">
         <div className="services-hero-bg" aria-hidden="true" />
         <div className="services-hero-scrim" aria-hidden="true" />
-        <h1>Bespoke Luxury <br /> Services</h1>
-        <p>Elevating your shopping journey with personalized care and seamless convenience. Discover the pinnacle of hospitality at Magneto Mall.</p>
+        <div className="services-hero-inner">
+          <span className="services-tag">Signature Amenities</span>
+          <h1>Bespoke Luxury <br /> <span>Services</span></h1>
+          <p>Elevating your shopping journey with personalized care and seamless convenience. Discover the pinnacle of hospitality at Magneto Mall.</p>
+        </div>
       </section>
 
       <section className="services-grid">

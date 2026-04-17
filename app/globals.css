@@ -12,6 +12,7 @@
   --color-pearl: #18181b;
   /* Switched to a dark contrasting color in light mode */
   --color-title-text: #4a2e1b;
+
   /* Chocolate/Coffee Dark Brown */
   --color-theatre-red: #9b1c3a;
   --color-theatre-red-deep: #5c0f22;
@@ -19,21 +20,9 @@
   --color-theatre-cream: #fff8f4;
   --color-theatre-velvet: #2a0a14;
   --section-space-y: clamp(1.75rem, 4vw, 2.75rem);
-  --section-pad-x: 60px;
+  --section-pad-x: 40px;
   --site-page-gap-top: clamp(1rem, 2vw, 1.5rem);
   --site-page-gap-bottom: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-@media (max-width: 1100px) {
-  :root {
-    --section-pad-x: 40px;
-  }
-}
-
-@media (max-width: 968px) {
-  :root {
-    --section-pad-x: 30px;
-  }
 }
 
 * {
@@ -192,7 +181,7 @@ h6 {
 .movies-hero-bg {
   position: absolute;
   inset: 0;
-background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg") center / cover no-repeat;
+  background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg") center / cover no-repeat;
   transform: scale(1.04);
   transition: transform 12s ease-out;
   filter: saturate(1.12) contrast(1.05);
@@ -208,13 +197,11 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   z-index: 0;
   background:
     radial-gradient(ellipse 90% 70% at 50% 38%, transparent 0%, rgba(92, 15, 34, 0.45) 100%),
-    linear-gradient(
-      115deg,
+    linear-gradient(115deg,
       rgba(91, 12, 28, 0.92) 0%,
       rgba(155, 28, 58, 0.72) 35%,
       rgba(74, 46, 27, 0.35) 68%,
-      rgba(232, 197, 71, 0.14) 100%
-    ),
+      rgba(232, 197, 71, 0.14) 100%),
     linear-gradient(180deg, rgba(42, 10, 20, 0.25) 0%, rgba(44, 8, 18, 0.88) 100%);
   pointer-events: none;
 }
@@ -1832,12 +1819,10 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 .events-page .event-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(12, 10, 8, 0.96) 0%,
-    rgba(12, 10, 8, 0.35) 45%,
-    rgba(12, 10, 8, 0.1) 100%
-  );
+  background: linear-gradient(to top,
+      rgba(12, 10, 8, 0.96) 0%,
+      rgba(12, 10, 8, 0.35) 45%,
+      rgba(12, 10, 8, 0.1) 100%);
   pointer-events: none;
 }
 
@@ -2862,6 +2847,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .about-hero-bg,
   .about-strip-bg {
     transition: none;
@@ -2947,13 +2933,12 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 .club-container {
   width: 100%;
   max-width: 1400px;
-  margin-left: 20px;
-  margin-right: 20px;
-  /* padding-left: var(--club-pad-x);
-  padding-right: var(--club-pad-x); */
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
-/* �� Hero �� */
+/*  Hero  */
 .club-hero {
   position: relative;
   width: 100%;
@@ -2961,7 +2946,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 160px var(--club-pad-x) clamp(48px, 7vw, 80px);
+  padding: 160px 40px clamp(48px, 7vw, 80px);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -2983,14 +2968,17 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   position: absolute;
   inset: 0;
   z-index: 0;
-  background:
-  linear-gradient(
-    90deg,
-    rgba(255, 253, 250, 0.75) 0%,   /* strong left */
-    rgba(255, 253, 250, 0.45) 25%,  /* medium */
-    rgba(255, 253, 250, 0.15) 45%,  /* light */
-    rgba(255, 253, 250, 0.0) 65%    /* fully transparent */
-  );
+  /* background:
+    linear-gradient(90deg,
+      rgba(255, 253, 250, 0.75) 0%,
+      /* strong left */
+  /* rgba(255, 253, 250, 0.45) 25%, */
+  /* medium */
+  /* rgba(255, 253, 250, 0.15) 45%, */
+  /* light */
+  /* rgba(255, 253, 250, 0.0) 65% */
+  /* fully transparent */
+  /* ); */
   pointer-events: none;
 }
 
@@ -3022,6 +3010,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 @keyframes clubNeonPulse {
+
   0%,
   100% {
     opacity: 0.28;
@@ -3163,7 +3152,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   background: rgba(12, 10, 8, 0.34);
 }
 
-/* �� Marquee �� */
+/*  Marquee  */
 .club-marquee {
   width: 100%;
   padding: 14px 0;
@@ -3230,7 +3219,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   }
 }
 
-/* �� Section heads �� */
+/*  Section heads  */
 .club-kicker {
   display: block;
   width: fit-content;
@@ -3245,9 +3234,9 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .club-section-head {
-  text-align: center;
+  text-align: left;
   max-width: 40rem;
-  margin: 0 auto 2.25rem;
+  margin: 0 0 2.25rem;
   scroll-margin-top: 96px;
 }
 
@@ -3835,7 +3824,7 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: white !important;
+  color: var(--color-gold);
   margin-bottom: 14px;
   padding-left: 14px;
   border-left: 2px solid var(--color-gold);
@@ -4119,9 +4108,9 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
 }
 
 .fun-section-head {
-  text-align: center;
+  text-align: left;
   max-width: 40rem;
-  margin: 0 auto 2rem;
+  margin: 0 0 2rem;
 }
 
 .fun-section-head h2 {
@@ -4345,13 +4334,16 @@ background: url("https://image.tmdb.org/t/p/original/9xjZS2rlVxm8SFx8kPC3aIGCOYQ
   position: absolute;
   inset: 0;
   background:
-  linear-gradient(
-    90deg,
-    rgba(255, 253, 250, 0.75) 0%,   /* strong left */
-    rgba(255, 253, 250, 0.45) 25%,  /* medium */
-    rgba(255, 253, 250, 0.15) 45%,  /* light */
-    rgba(255, 253, 250, 0.0) 65%    /* fully transparent */
-  );
+    linear-gradient(90deg,
+      rgba(255, 253, 250, 0.75) 0%,
+      /* strong left */
+      rgba(255, 253, 250, 0.45) 25%,
+      /* medium */
+      rgba(255, 253, 250, 0.15) 45%,
+      /* light */
+      rgba(255, 253, 250, 0.0) 65%
+      /* fully transparent */
+    );
 
   pointer-events: none;
 }
