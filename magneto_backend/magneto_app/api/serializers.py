@@ -1,0 +1,597 @@
+from rest_framework import serializers
+from magneto_app.models import (
+    User,
+    HeroSectionHome,
+    IconicBoutiqueSection,
+    IconicBoutiqueBrand,
+    ExtraordinarySection,
+    ExtraordinaryExperience,
+    VideoShowcaseSection,
+    DiningSection,
+    DiningSpot,
+    NewsletterSection,
+    NewsletterMarqueeItem,
+    NewsletterSubscriber,
+    EventHero,
+    EventHighlight,
+    FeaturedEvent,
+    UpcomingEvent,
+    ServiceHero,
+    ServiceItem,
+    AboutHero,
+    AboutMetric,
+    AboutSplitSection,
+    AboutStrip,
+    AboutPillar,
+    AboutGalleryImage,
+    AboutCta,
+    ClubroomHero,
+    ClubroomMarqueeItem,
+    ClubroomFeaturedHeader,
+    ClubroomFeaturedNight,
+    ClubroomHighlightsHeader,
+    ClubroomHighlight,
+    ClubroomVenueSection,
+    ClubroomVenueItem,
+    ClubroomCta,
+    OfficesHero,
+    OfficesStat,
+    OfficesSplitSection,
+    OfficesOperationsHeader,
+    OfficesService,
+    OfficesInventoryHeader,
+    OfficesSuite,
+    OfficesCta,
+    StoreHero,
+    StoreBrand,
+    FoodZoneHero,
+    FoodZoneRestaurant,
+    FunGamesHero,
+    FunGamesStat,
+    FunGamesBanner,
+    FunGamesFeature,
+    FunGamesStory,
+    FunGamesPass,
+    FunGamesCta,
+    MovieHero,
+    MovieExperience,
+    Movie,
+    MovieCategorySection,
+    MovieMarquee,
+    MovieCta,
+    ContactInquiry,
+    ContactHero,
+    ContactMarqueeItem,
+    ContactStat,
+    ContactReachInfo,
+    ContactDepartment,
+    ContactBottomCta,
+    PrivacyPolicy
+)
+
+
+class HeroSectionHomeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HeroSectionHome
+        fields = '__all__'
+
+
+class IconicBoutiqueSectionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = IconicBoutiqueSection
+        fields = '__all__'
+
+
+class IconicBoutiqueBrandSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = IconicBoutiqueBrand
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class ExtraordinarySectionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ExtraordinarySection
+        fields = '__all__'
+
+
+class ExtraordinaryExperienceSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ExtraordinaryExperience
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class VideoShowcaseSectionSerializer(serializers.ModelSerializer):
+    pills_list = serializers.SerializerMethodField()
+
+    class Meta:
+        model = VideoShowcaseSection
+        fields = '__all__'
+
+    def get_pills_list(self, obj):
+        if obj.pills:
+            return [p.strip() for p in obj.pills.split(',') if p.strip()]
+        return []
+
+
+class DiningSectionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DiningSection
+        fields = '__all__'
+
+
+class DiningSpotSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = DiningSpot
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class NewsletterSectionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = NewsletterSection
+        fields = '__all__'
+
+
+class NewsletterMarqueeItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = NewsletterMarqueeItem
+        fields = '__all__'
+
+
+class NewsletterSubscriberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = NewsletterSubscriber
+        fields = ['email', 'subscribed_at']
+
+
+class EventHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EventHero
+        fields = '__all__'
+
+
+class EventHighlightSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = EventHighlight
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class FeaturedEventSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FeaturedEvent
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class UpcomingEventSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = UpcomingEvent
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class ServiceHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ServiceHero
+        fields = '__all__'
+
+
+class ServiceItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ServiceItem
+        fields = '__all__'
+
+
+class AboutHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AboutHero
+        fields = '__all__'
+
+
+class AboutMetricSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AboutMetric
+        fields = '__all__'
+
+
+class AboutSplitSectionSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = AboutSplitSection
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class AboutStripSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AboutStrip
+        fields = '__all__'
+
+
+class AboutPillarSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = AboutPillar
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class AboutGalleryImageSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = AboutGalleryImage
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class AboutCtaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AboutCta
+        fields = '__all__'
+
+
+# Clubroom Page Serializers
+class ClubroomHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClubroomHero
+        fields = '__all__'
+
+
+class ClubroomMarqueeItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClubroomMarqueeItem
+        fields = '__all__'
+
+
+class ClubroomFeaturedHeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClubroomFeaturedHeader
+        fields = '__all__'
+
+
+class ClubroomFeaturedNightSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ClubroomFeaturedNight
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class ClubroomHighlightsHeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClubroomHighlightsHeader
+        fields = '__all__'
+
+
+class ClubroomHighlightSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ClubroomHighlight
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class ClubroomVenueItemSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ClubroomVenueItem
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class ClubroomVenueSectionSerializer(serializers.ModelSerializer):
+    items = ClubroomVenueItemSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = ClubroomVenueSection
+        fields = '__all__'
+
+
+class ClubroomCtaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClubroomCta
+        fields = '__all__'
+
+
+# Offices Page Serializers
+class OfficesHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OfficesHero
+        fields = '__all__'
+
+
+class OfficesStatSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OfficesStat
+        fields = '__all__'
+
+
+class OfficesSplitSectionSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OfficesSplitSection
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class OfficesOperationsHeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OfficesOperationsHeader
+        fields = '__all__'
+
+
+class OfficesServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OfficesService
+        fields = '__all__'
+
+
+class OfficesInventoryHeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OfficesInventoryHeader
+        fields = '__all__'
+
+
+class OfficesSuiteSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OfficesSuite
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class OfficesCtaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OfficesCta
+        fields = '__all__'
+
+
+# Store Page Serializers
+class StoreHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StoreHero
+        fields = '__all__'
+
+
+class StoreBrandSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = StoreBrand
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+# Food Zone Page Serializers
+class FoodZoneHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FoodZoneHero
+        fields = '__all__'
+
+
+class FoodZoneRestaurantSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FoodZoneRestaurant
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+# Fun & Games Page Serializers
+class FunGamesHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FunGamesHero
+        fields = '__all__'
+
+
+class FunGamesStatSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FunGamesStat
+        fields = '__all__'
+
+
+class FunGamesBannerSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FunGamesBanner
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class FunGamesFeatureSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FunGamesFeature
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class FunGamesStorySerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FunGamesStory
+        fields = '__all__'
+
+    def get_img_url(self, obj):
+        return obj.image_url
+
+
+class FunGamesPassSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FunGamesPass
+        fields = '__all__'
+
+
+class FunGamesCtaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FunGamesCta
+        fields = '__all__'
+
+
+# Movies Page Serializers
+class MovieHeroSerializer(serializers.ModelSerializer):
+    formats_list = serializers.SerializerMethodField()
+
+    class Meta:
+        model = MovieHero
+        fields = '__all__'
+
+    def get_formats_list(self, obj):
+        if obj.formats:
+            return [f.strip() for f in obj.formats.split(',') if f.strip()]
+        return []
+
+
+class MovieExperienceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MovieExperience
+        fields = '__all__'
+
+
+class MovieSerializer(serializers.ModelSerializer):
+    poster = serializers.SerializerMethodField()
+    times_list = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Movie
+        fields = '__all__'
+
+    def get_poster(self, obj):
+        return obj.poster_url
+
+    def get_times_list(self, obj):
+        if obj.times:
+            return [t.strip() for t in obj.times.split(',') if t.strip()]
+        return []
+
+
+class MovieCategorySectionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MovieCategorySection
+        fields = '__all__'
+
+
+class MovieMarqueeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MovieMarquee
+        fields = '__all__'
+
+
+class MovieCtaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MovieCta
+        fields = '__all__'
+
+
+class ContactInquirySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactInquiry
+        fields = '__all__'
+
+
+class ContactHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactHero
+        fields = '__all__'
+
+
+class ContactMarqueeItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactMarqueeItem
+        fields = '__all__'
+
+
+class ContactStatSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactStat
+        fields = '__all__'
+
+
+class ContactReachInfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactReachInfo
+        fields = '__all__'
+
+
+class ContactDepartmentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactDepartment
+        fields = '__all__'
+
+
+class ContactBottomCtaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactBottomCta
+        fields = '__all__'
+
+
+class PrivacyPolicySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PrivacyPolicy
+        fields = '__all__'
+
+
+

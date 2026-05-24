@@ -1,354 +1,432 @@
+"use client";
+
+import React from 'react';
 import './page.css';
 import DiningCarousel from '../components/DiningCarousel';
 import HeroImageSlider from '../components/HeroImageSlider';
-
-const NEWSLETTER_ITEMS = [
-  {
-    label: 'Coming soon: rooftop cinema',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M9 7.5v9l8-4.5-8-4.5Z" fill="currentColor" />
-        <path d="M4.5 5.5h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Zm.8 2v9h13.4v-9H5.3Z" fill="currentColor" opacity="0.55" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Designer pop-ups',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M12 3.5l1.9 4 4.4.6-3.2 3.1.8 4.3L12 13.4 8.1 15.5l.8-4.3-3.2-3.1 4.4-.6L12 3.5Z" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Live weekend performances',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M9 18.5a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" fill="currentColor" />
-        <path d="M15 16.9V6h2v8.9a2.25 2.25 0 1 1-2-1.99Z" fill="currentColor" opacity="0.7" />
-        <path d="M17 6.5 12 7.7v4.4l5-1.2V6.5Z" fill="currentColor" opacity="0.45" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Festival dining edits',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M12 4.2 13.8 9l5 .3-3.9 3.1 1.3 4.9L12 14.6l-4.2 2.7 1.3-4.9-3.9-3.1 5-.3L12 4.2Z" fill="currentColor" />
-      </svg>
-    ),
-  },
-];
+import { useHomeData } from './useHomeData';
 
 export default function Home() {
+  const {
+    isLoading,
+    email,
+    setEmail,
+    subStatus,
+    handleSubscribe,
+    heroSection,
+    heroImages,
+    iconicSection,
+    iconicBrands,
+    extraSection,
+    extraExperiences,
+    videoSection,
+    videoPills,
+    diningSection,
+    diningSpots,
+    newsSection,
+    newsItems,
+    upcomingEvents,
+    activeEventIndex,
+    setActiveEventIndex,
+    activeBrandIndex,
+    setActiveBrandIndex,
+    theme,
+    toggleTheme
+  } = useHomeData();
+
+  if (isLoading) {
+    return (
+      <div className="loading-screen" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a', color: '#d4af37' }}>
+        <div style={{ fontSize: '1.25rem', fontWeight: '300', letterSpacing: '2px', textTransform: 'uppercase' }}>Loading Magneto Experience...</div>
+      </div>
+    );
+  }
+
   return (
-    <main>
-      {/* IMPROVED SPLIT HERO SECTION */}
-      <section className="hero-split">
-        <div className="hero-split-content">
-          <div className="hero-text-side">
-            <span className="hero-tagline">Curated Luxury</span>
-            <h1 className="hero-title">The Magneto <br /> Experience</h1>
-            <p className="hero-subtitle">Discover a world where architectural grandeur meets exclusive designer collections. Your journey into high-end retail excellence starts here.</p>
-            <div className="hero-actions">
-              <a href="#" className="hero-btn primary">Explore Collections</a>
-              <a href="#" className="hero-btn secondary">Book Concierge</a>
+    <main className={`home-main ${theme}-mode`}>
+      {/* THEME TOGGLE BUTTON */}
+      <div className="theme-toggle-wrapper">
+        <button 
+          className="theme-toggle-btn" 
+          onClick={toggleTheme} 
+          aria-label="Toggle dark/light theme"
+        >
+          {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
+        </button>
+      </div>
+
+      {/* 1. HERO SPLIT SECTION */}
+      {heroSection && (
+        <section className="hero-split">
+          <div className="hero-split-content">
+            <div className="hero-text-side">
+              <span className="hero-tagline">{heroSection.tagline || "Curated Luxury"}</span>
+              <h1 
+                className="hero-title"
+                dangerouslySetInnerHTML={{ __html: heroSection.title || "The Magneto <br /> Experience" }}
+              />
+              <p className="hero-subtitle">
+                {heroSection.subtitle || "Discover a world where architectural grandeur meets exclusive designer collections. Your journey into high-end retail excellence starts here."}
+              </p>
+              <div className="hero-actions">
+                {heroSection.btn1_text && (
+                  <a href={heroSection.btn1_link || "#"} className="hero-btn primary">
+                    {heroSection.btn1_text}
+                  </a>
+                )}
+                {heroSection.btn2_text && (
+                  <a href={heroSection.btn2_link || "#"} className="hero-btn secondary">
+                    {heroSection.btn2_text}
+                  </a>
+                )}
+              </div>
+            </div>
+            <div className="hero-image-side">
+              <HeroImageSlider images={heroImages} stats={heroSection} />
             </div>
           </div>
-          <div className="hero-image-side">
-            <HeroImageSlider />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* <hr className="section-divider" aria-hidden="true" /> */}
-
-      {/* LUXURY BRANDS CAROUSEL */}
-      <section className="brands-carousel-section">
-        <div className="brands-header">
-          <span className="brands-tag">The Collection</span>
-          <h2 className="brands-title">Iconic <span>Boutiques</span></h2>
-          <p className="brands-subtitle">Experience the pinnacle of craftsmanship, heritage, and design.</p>
-          <div className="iconic-underline"></div>
-        </div>
-
-        <div className="carousel-container">
-          <div className="carousel-track">
-            {/* Set 1 */}
-            <div className="brand-card-split">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800" alt="Rolex" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Swiss Luxury</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Times New Roman', serif" }}>ROLEX</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Mastering the art of watchmaking since 1905.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800" alt="Rado" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Master of Materials</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "Arial, sans-serif", letterSpacing: '4px' }}>RADO</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Creating watches of everlasting beauty since 1917.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800" alt="Prada" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Milano 1913</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Trebuchet MS', sans-serif", fontWeight: 900 }}>PRADA</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Defining modern luxury through bold innovation.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?auto=format&fit=crop&q=80&w=800" alt="Gucci" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Italian Heritage</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Times New Roman', serif", letterSpacing: '6px' }}>GUCCI</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">The perfect fusion of tradition and contemporary style.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=800" alt="Cartier" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Jeweller of Kings</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Georgia', serif", fontStyle: 'italic', letterSpacing: '2px' }}>Cartier</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Timeless elegance, crafted for the extraordinary.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Set 2 (Duplicate for seamless loop) */}
-            <div className="brand-card-split" aria-hidden="true">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=800" alt="Rolex" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Swiss Luxury</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Times New Roman', serif" }}>ROLEX</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Mastering the art of watchmaking since 1905.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split" aria-hidden="true">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=800" alt="Rado" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Master of Materials</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "Arial, sans-serif", letterSpacing: '4px' }}>RADO</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Creating watches of everlasting beauty since 1917.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split" aria-hidden="true">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800" alt="Prada" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Milano 1913</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Trebuchet MS', sans-serif", fontWeight: 900 }}>PRADA</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Defining modern luxury through bold innovation.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split" aria-hidden="true">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?auto=format&fit=crop&q=80&w=800" alt="Gucci" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Italian Heritage</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Times New Roman', serif", letterSpacing: '6px' }}>GUCCI</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">The perfect fusion of tradition and contemporary style.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="brand-card-split" aria-hidden="true">
-              <div className="brand-visual">
-                <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=800" alt="Cartier" className="brand-img" />
-              </div>
-              <div className="brand-info">
-                <div className="brand-info-inner">
-                  <span className="brand-cat">Jeweller of Kings</span>
-                  <h4 className="brand-name-split" style={{ fontFamily: "'Georgia', serif", fontStyle: 'italic', letterSpacing: '2px' }}>Cartier</h4>
-                  <div className="brand-divider"></div>
-                  <p className="brand-short-desc">Timeless elegance, crafted for the extraordinary.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* <hr className="section-divider" aria-hidden="true" /> */}
-
-      {/* FEATURED EXPERIENCES */}
-      <section className="featured-section">
-        <div className="section-header-centered">
-          <span className="section-tag">Premium Services</span>
-          <h2 className="section-title">Discover The <span>Extraordinary</span></h2>
-          <div className="title-underline"></div>
-        </div>
-
-        <div className="experience-grid">
-          <div className="mall-experience-card">
-            <div className="exp-card-image">
-              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop" alt="Luxury Brands" />
-              <div className="exp-overlay"></div>
-            </div>
-            <div className="exp-content">
-              <div className="exp-icon">🛍️</div>
-              <h3 className="exp-title">Luxury Brands</h3>
-              <p className="exp-desc">Shop from a curated collection of the world's most prestigious fashion houses and boutiques under one elegant roof.</p>
-              <a href="#" className="exp-link">Explore Boutiques <span>+</span></a>
-            </div>
+      {/* 2. UPCOMING EVENTS HERO SHOWCASE */}
+      {upcomingEvents.length > 0 && (
+        <section className="events-hero-showcase" aria-label="Upcoming Headline Events">
+          {/* Background Images with smooth opacity transitions */}
+          <div className="events-hero-bg-container">
+            {upcomingEvents.map((evt, idx) => (
+              <div 
+                key={`bg-${evt.id || idx}`}
+                className={`events-hero-bg-slide ${idx === activeEventIndex ? 'active' : ''}`}
+                style={{
+                  backgroundImage: `url(${evt.img_url || evt.image_url})`
+                }}
+              />
+            ))}
+            <div className="events-hero-overlay"></div>
+            <div className="events-hero-vignette"></div>
           </div>
 
-          <div className="mall-experience-card">
-            <div className="exp-card-image">
-              <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200&auto=format&fit=crop" alt="Fine Dining" />
-              <div className="exp-overlay"></div>
+          <div className="events-hero-content-shell">
+            <div className="events-hero-header-top">
+              <span className="events-hero-kicker">Upcoming Experience</span>
+              <div className="events-hero-progress-bar">
+                <div 
+                  className="events-hero-progress-fill" 
+                  key={activeEventIndex}
+                />
+              </div>
             </div>
-            <div className="exp-content">
-              <div className="exp-icon">🍷</div>
-              <h3 className="exp-title">Fine Dining</h3>
-              <p className="exp-desc">Savor culinary masterpieces crafted by renowned chefs in atmospheric restaurants featuring diverse global cuisines.</p>
-              <a href="#" className="exp-link">Reserve Table <span>+</span></a>
+
+            <div className="events-hero-glass-box">
+              <div className="events-hero-main-info">
+                {upcomingEvents.map((evt, idx) => (
+                  <div 
+                    key={`info-${evt.id || idx}`} 
+                    className={`events-hero-slide-info ${idx === activeEventIndex ? 'active' : ''}`}
+                  >
+                    <div className="events-hero-meta">
+                      <span className="events-hero-date-pill">
+                        <span className="date-icon">📅</span> <strong>{evt.day}</strong> {evt.month}
+                      </span>
+                      <span className="events-hero-tag-badge">⚡ {evt.tag}</span>
+                    </div>
+                    <h1 className="events-hero-headline">{evt.title}</h1>
+                    <p className="events-hero-desc-copy">{evt.description}</p>
+                    <div className="events-hero-cta-row">
+                      <a href="/contact" className="events-hero-btn-primary">Reserve Access</a>
+                      <a href="/events" className="events-hero-btn-secondary">Explore All Events</a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom thumbnail selector */}
+            <div className="events-hero-thumbnails">
+              {upcomingEvents.map((evt, idx) => (
+                <button
+                  key={`thumb-${evt.id || idx}`}
+                  className={`events-hero-thumb-btn ${idx === activeEventIndex ? 'active' : ''}`}
+                  onClick={() => setActiveEventIndex(idx)}
+                  aria-label={`View event ${evt.title}`}
+                >
+                  <div className="thumb-img-wrapper">
+                    <img src={evt.img_url || evt.image_url} alt="" />
+                  </div>
+                  <div className="thumb-text-wrapper">
+                    <span className="thumb-date">{evt.day} {evt.month}</span>
+                    <span className="thumb-title">{evt.title}</span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
+        </section>
+      )}
 
-          <div className="mall-experience-card">
-            <div className="exp-card-image">
-              <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1920&q=80" alt="Entertainment" />
-              <div className="exp-overlay"></div>
+      {/* 2. WORLD-CLASS BRANDS INTERACTIVE SHOWCASE */}
+      {iconicSection && iconicBrands.length > 0 && (
+        <section className="brands-showcase-section">
+          <div className="luxury-header-shell">
+            <div className="luxury-badge-container">
+              <span className="luxury-badge-pill">✨ {iconicSection.tag || "Curated Collection"}</span>
             </div>
-            <div className="exp-content">
-              <div className="exp-icon">🎬</div>
-              <h3 className="exp-title">Entertainment</h3>
-              <p className="exp-desc">Immerse yourself in our premier 4K cinemaplex, featuring ultra-plush seating, gourmet snacks, and immersive sound.</p>
-              <a href="#" className="exp-link">View Showtimes <span>+</span></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURED VIDEO */}
-      <section className="video-showcase-section">
-        <div className="video-showcase-copy">
-          <span className="section-tag">Visual Journal</span>
-          <h2 className="section-title">Watch Magneto <span>In Motion</span></h2>
-          <p className="video-showcase-text">
-            A cinematic preview of the atmosphere, arrival experience, and curated energy that defines the Magneto Mall story.
-          </p>
-          <div className="video-pills" aria-label="Video highlights">
-            <span>Architecture tours</span>
-            <span>Lifestyle moments</span>
-            <span>Retail energy</span>
-          </div>
-        </div>
-
-        <div className="video-frame-shell">
-          <iframe
-            src="https://www.youtube.com/embed/eEiHKZC78wU"
-            title="Magneto Mall video preview"
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-      </section>
-
-      {/* <hr className="section-divider" aria-hidden="true" /> */}
-
-      {/* FOOD & DINING SPLIT SECTION */}
-      <DiningCarousel />
-
-      {/* EMAIL SUBSCRIPTION */}
-      <section className="newsletter-section">
-        <div className="newsletter-card">
-          <div className="newsletter-copy">
-            <span className="section-tag">Stay Connected</span>
-            <h2 className="newsletter-title">Don’t miss a moment.</h2>
-            <p>
-              Get updates on live events, seasonal celebrations, and exclusive experiences at Magneto Mall.
-
+            <h2 className="luxury-section-heading">
+              World-Class Brands <span className="gold-accent">.</span>
+            </h2>
+            <p className="brands-subtitle">
+              {iconicSection.subtitle}
             </p>
+            <div className="glowing-divider-line">
+              <div className="glow-dot"></div>
+            </div>
           </div>
 
-          <form className="newsletter-form">
-            <label className="sr-only" htmlFor="newsletter-email">Email address</label>
-            <input
-              id="newsletter-email"
-              type="email"
-              name="email"
-              placeholder="Enter your email address"
-              autoComplete="email"
+          <div className="flagship-interactive-shell">
+            {/* Top brand ribbon navigation */}
+            <div className="flagship-ribbon-nav" role="tablist" aria-label="Luxury brand selector">
+              {iconicBrands.map((brand, idx) => (
+                <button
+                  key={`pill-${brand.id || idx}`}
+                  role="tab"
+                  aria-selected={idx === activeBrandIndex}
+                  className={`flagship-ribbon-pill ${idx === activeBrandIndex ? 'selected' : ''}`}
+                  onClick={() => setActiveBrandIndex(idx)}
+                >
+                  <span className="ribbon-cat">{brand.category}</span>
+                  <span className="ribbon-name">{brand.name}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Main Flagship Stage */}
+            <div className="flagship-stage-container">
+              {iconicBrands.map((brand, idx) => {
+                const isSelected = idx === activeBrandIndex;
+                if (!isSelected) return null;
+                return (
+                  <div key={`stage-${brand.id || idx}`} className="flagship-stage-view fade-in-animation">
+                    <div className="flagship-stage-media">
+                      <img src={brand.img_url || brand.image_url} alt={brand.name} />
+                      <div className="stage-gradient-veil"></div>
+                    </div>
+
+                    <div className="flagship-stage-overlay-panel">
+                      <div className="flagship-glass-card">
+                        <div className="glass-card-header">
+                          <span className="flagship-tag-pulse"></span>
+                          <span className="flagship-category">{brand.category}</span>
+                        </div>
+                        <h3 
+                          className="flagship-brand-title"
+                          style={{
+                            fontFamily: brand.font_family || "inherit",
+                            letterSpacing: brand.letter_spacing || "normal",
+                            fontWeight: brand.font_weight || "900",
+                            fontStyle: brand.font_style || "normal",
+                          }}
+                        >
+                          {brand.name}
+                        </h3>
+                        <div className="flagship-gold-line"></div>
+                        <p className="flagship-desc-copy">{brand.description}</p>
+                        
+                        <div className="flagship-actions">
+                          <a href="/contact" className="flagship-btn-primary">
+                            <span>Explore Boutique</span>
+                            <span className="gold-arrow">↗</span>
+                          </a>
+                          <span className="flagship-index-counter">0{idx + 1} / 0{iconicBrands.length}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom spotlight thumbnail row */}
+            <div className="flagship-spotlight-row">
+              <div className="spotlight-header">
+                <span>Brand Spotlight</span>
+                <div className="spotlight-line"></div>
+              </div>
+              <div className="spotlight-grid">
+                {iconicBrands.map((brand, idx) => (
+                  <button
+                    key={`spot-${brand.id || idx}`}
+                    className={`spotlight-thumb-card ${idx === activeBrandIndex ? 'active' : ''}`}
+                    onClick={() => setActiveBrandIndex(idx)}
+                    aria-label={`View ${brand.name}`}
+                  >
+                    <div className="spot-thumb-img">
+                      <img src={brand.img_url || brand.image_url} alt="" />
+                    </div>
+                    <div className="spot-thumb-info">
+                      <span className="spot-cat">{brand.category}</span>
+                      <span className="spot-name">{brand.name}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3. FEATURED EXPERIENCES */}
+      {extraSection && (
+        <section className="featured-section">
+          <div className="luxury-header-shell">
+            <div className="luxury-badge-container">
+              <span className="luxury-badge-pill">🌟 {extraSection.tag || "Immersive World"}</span>
+            </div>
+            <h2 className="luxury-section-heading">
+              Signature Attractions <span className="gold-accent">.</span>
+            </h2>
+            <div className="glowing-divider-line">
+              <div className="glow-dot"></div>
+            </div>
+          </div>
+
+          <div className="experience-grid">
+            {extraExperiences.map((exp, idx) => (
+              <div className="mall-experience-card luxury-card-elevated" key={idx}>
+                <div className="exp-card-image">
+                  <img src={exp.img_url || exp.image_url} alt={exp.title} />
+                  <div className="exp-overlay-gradient"></div>
+                </div>
+                <div className="exp-glass-content">
+                  <div className="exp-header-row">
+                    <span className="exp-icon-box" aria-hidden="true">{exp.icon || "✨"}</span>
+                    <span className="exp-index-pill">0{idx + 1} // Signature</span>
+                  </div>
+                  <div className="exp-text-body">
+                    <h3 className="exp-title-premium">{exp.title}</h3>
+                    <p className="exp-desc-premium">{exp.description}</p>
+                    <div className="exp-footer-row">
+                      <a href={exp.link_url || "#"} className="exp-cta-button">
+                        <span>{exp.link_text || "Explore Experience"}</span>
+                        <span className="cta-arrow">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 4. FEATURED VIDEO */}
+      {videoSection && (
+        <section className="video-showcase-section">
+          <div className="video-showcase-copy">
+            <span className="section-tag">{videoSection.tag}</span>
+            <h2 
+              className="section-title"
+              dangerouslySetInnerHTML={{ __html: videoSection.title }}
             />
-            <button type="button">Subscribe</button>
-          </form>
-        </div>
-
-        <div className="newsletter-marquee" aria-label="Upcoming Magneto experiences">
-          <div className="newsletter-marquee-track">
-            {NEWSLETTER_ITEMS.map((item, index) => (
-              <span key={`${item.label}-${index}`} className="newsletter-marquee-item">
-                <span className="newsletter-marquee-icon" aria-hidden="true">
-                  {item.icon}
-                </span>
-                <span>{item.label}</span>
-              </span>
-            ))}
-            {NEWSLETTER_ITEMS.map((item, index) => (
-              <span key={`${item.label}-repeat-${index}`} className="newsletter-marquee-item" aria-hidden="true">
-                <span className="newsletter-marquee-icon" aria-hidden="true">
-                  {item.icon}
-                </span>
-                <span>{item.label}</span>
-              </span>
-            ))}
+            <p className="video-showcase-text">
+              {videoSection.description}
+            </p>
+            <div className="video-pills" aria-label="Video highlights">
+              {videoPills.map((pill, idx) => <span key={idx}>{pill}</span>)}
+            </div>
           </div>
-        </div>
-      </section>
+
+          <div className="video-frame-shell">
+            <iframe
+              src={videoSection.youtube_embed_url}
+              title="Magneto Mall video preview"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </section>
+      )}
+
+      {/* 5. FOOD & DINING SPLIT SECTION */}
+      <DiningCarousel 
+        sectionData={diningSection} 
+        items={diningSpots} 
+      />
+
+      {/* 6. EMAIL SUBSCRIPTION */}
+      {newsSection && (
+        <section className="newsletter-section">
+          <div className="newsletter-card">
+            <div className="newsletter-copy">
+              <span className="section-tag">{newsSection.tag}</span>
+              <h2 className="newsletter-title">{newsSection.title}</h2>
+              <p>
+                {newsSection.description}
+              </p>
+            </div>
+
+            <form className="newsletter-form" onSubmit={handleSubscribe}>
+              <label className="sr-only" htmlFor="newsletter-email">Email address</label>
+              <input
+                id="newsletter-email"
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+              <button type="submit">Subscribe</button>
+            </form>
+            {subStatus && (
+              <p className="newsletter-status" style={{ marginTop: '1rem', color: '#d4af37', fontSize: '0.95rem', fontWeight: '500' }}>
+                {subStatus}
+              </p>
+            )}
+          </div>
+
+          {newsItems.length > 0 && (
+            <div className="newsletter-marquee" aria-label="Upcoming Magneto experiences">
+              <div className="newsletter-marquee-track">
+                {newsItems.map((item, index) => (
+                  <span key={`marquee-${index}`} className="newsletter-marquee-item">
+                    {item.icon ? (
+                      <span 
+                        className="newsletter-marquee-icon" 
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{ __html: item.icon }}
+                      />
+                    ) : (
+                      <span className="newsletter-marquee-icon" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                    )}
+                    <span>{item.text || item.label}</span>
+                  </span>
+                ))}
+                {newsItems.map((item, index) => (
+                  <span key={`marquee-repeat-${index}`} className="newsletter-marquee-item" aria-hidden="true">
+                    {item.icon ? (
+                      <span 
+                        className="newsletter-marquee-icon" 
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{ __html: item.icon }}
+                      />
+                    ) : (
+                      <span className="newsletter-marquee-icon" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                    )}
+                    <span>{item.text || item.label}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }

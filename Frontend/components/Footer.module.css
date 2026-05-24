@@ -1,12 +1,13 @@
 /* ================= MODERN PREMIUM FOOTER ================= */
 .footer-modern {
   position: relative;
-  background: #fbfbfb; 
+  background: var(--color-footer-bg, #fbfbfb); 
   color: var(--color-text);
   padding: 80px 0 0 0;
   margin-top: 0;
   overflow: hidden;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.05));
+  transition: background-color 0.5s ease, border-color 0.5s ease;
 }
 
 /* Background glowing orbs for aesthetics */
@@ -178,10 +179,11 @@
 .footer-modern-bottom {
   position: relative;
   z-index: 1;
-  background: rgba(0, 0, 0, 0.02);
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--color-footer-bottom-bg, rgba(0, 0, 0, 0.02));
+  border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.05));
   padding: 24px 40px;
   backdrop-filter: blur(10px);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
 }
 
 .footer-bottom-content {

@@ -746,6 +746,13 @@
   margin-top: 0.5rem;
 }
 
+.contact-feedback--error {
+  font-size: 0.9rem;
+  color: #ef4444;
+  margin-top: 0.5rem;
+}
+
+
 .contact-aside {
   min-width: 0;
   width: 100%;

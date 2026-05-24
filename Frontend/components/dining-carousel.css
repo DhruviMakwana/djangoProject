@@ -1,9 +1,9 @@
 /* ================= INTERACTIVE DINING CAROUSEL ================= */
 .dining-interactive-section {
   padding: 80px 0 40px 0;
-  background: #fbfbfb;
+  background: var(--color-dining-bg);
   overflow: hidden;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 1px solid var(--color-border);
 }
 
 .dining-layout {
@@ -12,7 +12,6 @@
   margin: 0 auto;
   min-height: 600px;
   position: relative;
-  /* Shift slightly right to allow image to expand out left if needed, but let's keep it contained */
   padding-left: 60px;
 }
 
@@ -22,10 +21,8 @@
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 50px var(--color-card-shadow);
   z-index: 10;
-  /* Lower z-index to allow right cards to stack on top if needed, but wait: cards need to overlap left */
-  /* Actually, to overlap, the right panel needs a higher z-index, but the main display is the base */
   height: 650px;
 }
 
@@ -67,7 +64,7 @@
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: 20px;
-  color: #fff;
+  color: #fff !important;
 }
 
 .dining-desc {
@@ -104,13 +101,8 @@
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes fadeInUp {
@@ -118,7 +110,6 @@
     opacity: 0;
     transform: translateY(20px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -132,11 +123,8 @@
   flex-direction: column;
   justify-content: space-between;
   padding-left: 60px;
-  /* Space from the main image */
   position: relative;
   z-index: 20;
-  /* Higher than left display to allow overlap */
-  /* Shift slightly left to create overlap effect */
   margin-left: -40px;
 }
 
@@ -149,7 +137,7 @@
 .dining-section-title {
   font-family: var(--font-playfair), serif;
   font-size: 4rem;
-  color: var(--color-title-text);
+  color: var(--color-title-text) !important;
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: 15px;
@@ -169,25 +157,23 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--color-title-text);
+  color: var(--color-gold);
   text-decoration: none;
-  border-bottom: 1px solid var(--color-title-text);
+  border-bottom: 1px solid var(--color-gold);
   padding-bottom: 4px;
   transition: all 0.3s ease;
 }
 
 .view-all-link:hover {
-  color: var(--color-gold);
-  border-color: var(--color-gold);
+  color: var(--color-title-text);
+  border-color: var(--color-title-text);
 }
 
 /* Bottom Overlapping Carousel */
 .dining-cards-container {
   width: 100vw;
-  /* Break container to right edge */
   overflow: hidden;
   position: relative;
-  /* Push it down slightly */
   margin-top: auto;
   padding: 20px 0;
   mask-image: linear-gradient(to right, transparent 0%, black 5%, black 80%, transparent 100%);
@@ -199,7 +185,6 @@
   gap: 25px;
   width: max-content;
   animation: scrollDiningInteractive 30s linear infinite;
-  /* Add padding to prevent exact crop on hover */
   padding: 10px 0 10px 20px;
 }
 
@@ -210,25 +195,26 @@
 .small-dining-card {
   width: 280px;
   height: 280px;
-  background: #fff;
+  background: var(--color-card-bg);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 30px var(--color-card-shadow);
   display: flex;
   flex-direction: column;
   cursor: pointer;
   transition: all 0.3s ease;
-  border: 2px solid transparent;
+  border: 1px solid var(--color-border);
 }
 
 .small-dining-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+  border-color: var(--color-gold);
 }
 
 .small-dining-card.active {
   border-color: var(--color-gold);
-  box-shadow: 0 15px 40px rgba(157, 124, 42, 0.2);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
   transform: translateY(-4px);
 }
 
@@ -255,14 +241,16 @@
   gap: 15px;
   padding: 20px;
   flex: 1;
-  background: #fff;
+  background: var(--color-card-bg);
 }
 
 .small-card-logo {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #f5f5f5;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: var(--color-gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,7 +260,7 @@
 .small-card-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--color-title-text);
+  color: var(--color-title-text) !important;
   font-family: var(--font-playfair), serif;
   white-space: nowrap;
   overflow: hidden;

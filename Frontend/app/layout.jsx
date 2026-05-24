@@ -21,7 +21,7 @@ const playfair = Playfair_Display({
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${karla.className} ${playfair.variable}`}>
+      <body className={`${karla.className} ${playfair.variable} light-mode`}>
         <LoaderSplash />
         <Header />
         <div className="site-page-shell">{children}</div>

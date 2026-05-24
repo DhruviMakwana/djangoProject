@@ -1,0 +1,161 @@
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.permissions import AllowAny
+from magneto_app.services import (
+    get_home_page_data,
+    get_events_page_data,
+    get_services_page_data,
+    get_about_page_data,
+    get_clubroom_page_data,
+    get_offices_page_data,
+    get_store_page_data,
+    get_food_zone_page_data,
+    get_fun_games_page_data,
+    get_movies_page_data,
+    get_contact_page_data
+)
+from magneto_app.api.serializers import NewsletterSubscriberSerializer, ContactInquirySerializer, PrivacyPolicySerializer
+from magneto_app.models import PrivacyPolicy
+
+
+class HomePageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_home_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class EventsPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_events_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class ServicesPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_services_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class AboutPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_about_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class NewsletterSubscribeAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request, *args, **kwargs):
+        serializer = NewsletterSubscriberSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(
+                {"message": "Thank you for subscribing!"},
+                status=status.HTTP_201_CREATED
+            )
+        # If email already exists, return friendly message
+        if "email" in serializer.errors and any("already exists" in str(err) for err in serializer.errors["email"]):
+            return Response(
+                {"message": "You are already subscribed. Thank you!"},
+                status=status.HTTP_200_OK
+            )
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ClubroomPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_clubroom_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class OfficesPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_offices_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class StorePageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_store_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class FoodZonePageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_food_zone_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class FunGamesPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_fun_games_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class MoviesPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_movies_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class ContactInquirySubmitAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request, *args, **kwargs):
+        serializer = ContactInquirySerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(
+                {"message": "Thank you for reaching out! Your inquiry has been submitted."},
+                status=status.HTTP_201_CREATED
+            )
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ContactPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_contact_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class PrivacyPolicyAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        policy = PrivacyPolicy.objects.first()
+        if not policy:
+            policy = PrivacyPolicy.objects.create(
+                title="Privacy Policy",
+                description="<p>Welcome to Magneto Mall's Privacy Policy. Your privacy is important to us. This page will hold the dynamic content.</p>"
+            )
+        serializer = PrivacyPolicySerializer(policy, context={'request': request})
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+
+
+
+

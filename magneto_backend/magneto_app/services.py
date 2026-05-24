@@ -1,0 +1,348 @@
+from magneto_app.models import (
+    HeroSectionHome,
+    IconicBoutiqueSection,
+    IconicBoutiqueBrand,
+    ExtraordinarySection,
+    ExtraordinaryExperience,
+    VideoShowcaseSection,
+    DiningSection,
+    DiningSpot,
+    NewsletterSection,
+    NewsletterMarqueeItem,
+    EventHero,
+    EventHighlight,
+    FeaturedEvent,
+    UpcomingEvent,
+    ServiceHero,
+    ServiceItem,
+    AboutHero,
+    AboutMetric,
+    AboutSplitSection,
+    AboutStrip,
+    AboutPillar,
+    AboutGalleryImage,
+    AboutCta,
+    ClubroomHero,
+    ClubroomMarqueeItem,
+    ClubroomFeaturedHeader,
+    ClubroomFeaturedNight,
+    ClubroomHighlightsHeader,
+    ClubroomHighlight,
+    ClubroomVenueSection,
+    ClubroomVenueItem,
+    ClubroomCta,
+    OfficesHero,
+    OfficesStat,
+    OfficesSplitSection,
+    OfficesOperationsHeader,
+    OfficesService,
+    OfficesInventoryHeader,
+    OfficesSuite,
+    OfficesCta,
+    StoreHero,
+    StoreBrand,
+    FoodZoneHero,
+    FoodZoneRestaurant,
+    FunGamesHero,
+    FunGamesStat,
+    FunGamesBanner,
+    FunGamesFeature,
+    FunGamesStory,
+    FunGamesPass,
+    FunGamesCta,
+    MovieHero,
+    MovieExperience,
+    Movie,
+    MovieCategorySection,
+    MovieMarquee,
+    MovieCta,
+    ContactHero,
+    ContactMarqueeItem,
+    ContactStat,
+    ContactReachInfo,
+    ContactDepartment,
+    ContactBottomCta
+)
+from magneto_app.api.serializers import (
+    HeroSectionHomeSerializer,
+    IconicBoutiqueSectionSerializer,
+    IconicBoutiqueBrandSerializer,
+    ExtraordinarySectionSerializer,
+    ExtraordinaryExperienceSerializer,
+    VideoShowcaseSectionSerializer,
+    DiningSectionSerializer,
+    DiningSpotSerializer,
+    NewsletterSectionSerializer,
+    NewsletterMarqueeItemSerializer,
+    EventHeroSerializer,
+    EventHighlightSerializer,
+    FeaturedEventSerializer,
+    UpcomingEventSerializer,
+    ServiceHeroSerializer,
+    ServiceItemSerializer,
+    AboutHeroSerializer,
+    AboutMetricSerializer,
+    AboutSplitSectionSerializer,
+    AboutStripSerializer,
+    AboutPillarSerializer,
+    AboutGalleryImageSerializer,
+    AboutCtaSerializer,
+    ClubroomHeroSerializer,
+    ClubroomMarqueeItemSerializer,
+    ClubroomFeaturedHeaderSerializer,
+    ClubroomFeaturedNightSerializer,
+    ClubroomHighlightsHeaderSerializer,
+    ClubroomHighlightSerializer,
+    ClubroomVenueSectionSerializer,
+    ClubroomVenueItemSerializer,
+    ClubroomCtaSerializer,
+    OfficesHeroSerializer,
+    OfficesStatSerializer,
+    OfficesSplitSectionSerializer,
+    OfficesOperationsHeaderSerializer,
+    OfficesServiceSerializer,
+    OfficesInventoryHeaderSerializer,
+    OfficesSuiteSerializer,
+    OfficesCtaSerializer,
+    StoreHeroSerializer,
+    StoreBrandSerializer,
+    FoodZoneHeroSerializer,
+    FoodZoneRestaurantSerializer,
+    FunGamesHeroSerializer,
+    FunGamesStatSerializer,
+    FunGamesBannerSerializer,
+    FunGamesFeatureSerializer,
+    FunGamesStorySerializer,
+    FunGamesPassSerializer,
+    FunGamesCtaSerializer,
+    MovieHeroSerializer,
+    MovieExperienceSerializer,
+    MovieSerializer,
+    MovieCategorySectionSerializer,
+    MovieMarqueeSerializer,
+    MovieCtaSerializer,
+    ContactHeroSerializer,
+    ContactMarqueeItemSerializer,
+    ContactStatSerializer,
+    ContactReachInfoSerializer,
+    ContactDepartmentSerializer,
+    ContactBottomCtaSerializer
+)
+
+
+def get_home_page_data(request):
+    hero_section = HeroSectionHome.objects.first()
+    iconic_section = IconicBoutiqueSection.objects.first()
+    iconic_brands = IconicBoutiqueBrand.objects.all()
+    extraordinary_section = ExtraordinarySection.objects.first()
+    extraordinary_experiences = ExtraordinaryExperience.objects.all()
+    video_showcase = VideoShowcaseSection.objects.first()
+    dining_section = DiningSection.objects.first()
+    dining_spots = DiningSpot.objects.all()
+    newsletter_section = NewsletterSection.objects.first()
+    newsletter_marquee = NewsletterMarqueeItem.objects.all()
+    upcoming_events = UpcomingEvent.objects.all()[:5]
+
+    context = {'request': request}
+
+    return {
+        "hero_section": HeroSectionHomeSerializer(hero_section, context=context).data if hero_section else None,
+        "iconic_boutiques_section": IconicBoutiqueSectionSerializer(iconic_section, context=context).data if iconic_section else None,
+        "iconic_boutique_brands": IconicBoutiqueBrandSerializer(iconic_brands, many=True, context=context).data,
+        "extraordinary_section": ExtraordinarySectionSerializer(extraordinary_section, context=context).data if extraordinary_section else None,
+        "extraordinary_experiences": ExtraordinaryExperienceSerializer(extraordinary_experiences, many=True, context=context).data,
+        "video_showcase_section": VideoShowcaseSectionSerializer(video_showcase, context=context).data if video_showcase else None,
+        "dining_section": DiningSectionSerializer(dining_section, context=context).data if dining_section else None,
+        "dining_spots": DiningSpotSerializer(dining_spots, many=True, context=context).data,
+        "newsletter_section": NewsletterSectionSerializer(newsletter_section, context=context).data if newsletter_section else None,
+        "newsletter_marquee_items": NewsletterMarqueeItemSerializer(newsletter_marquee, many=True, context=context).data,
+        "upcoming_events": UpcomingEventSerializer(upcoming_events, many=True, context=context).data
+    }
+
+
+def get_events_page_data(request):
+    hero = EventHero.objects.first()
+    highlights = EventHighlight.objects.all()
+    featured = FeaturedEvent.objects.all()
+    upcoming = UpcomingEvent.objects.all()
+
+    context = {'request': request}
+
+    return {
+        "hero": EventHeroSerializer(hero, context=context).data if hero else None,
+        "highlights": EventHighlightSerializer(highlights, many=True, context=context).data,
+        "featured": FeaturedEventSerializer(featured, many=True, context=context).data,
+        "upcoming": UpcomingEventSerializer(upcoming, many=True, context=context).data,
+    }
+
+
+def get_services_page_data(request):
+    hero = ServiceHero.objects.first()
+    services = ServiceItem.objects.filter(is_active=True).order_by('order', 'id')
+
+    context = {'request': request}
+
+    return {
+        "hero": ServiceHeroSerializer(hero, context=context).data if hero else None,
+        "services": ServiceItemSerializer(services, many=True, context=context).data,
+    }
+
+
+def get_about_page_data(request):
+    hero = AboutHero.objects.first()
+    metrics = AboutMetric.objects.all()
+    splits = AboutSplitSection.objects.all()
+    strip = AboutStrip.objects.first()
+    pillars = AboutPillar.objects.all()
+    gallery = AboutGalleryImage.objects.all()
+    cta = AboutCta.objects.first()
+
+    context = {'request': request}
+
+    return {
+        "hero": AboutHeroSerializer(hero, context=context).data if hero else None,
+        "metrics": AboutMetricSerializer(metrics, many=True, context=context).data,
+        "splits": AboutSplitSectionSerializer(splits, many=True, context=context).data,
+        "strip": AboutStripSerializer(strip, context=context).data if strip else None,
+        "pillars": AboutPillarSerializer(pillars, many=True, context=context).data,
+        "gallery": AboutGalleryImageSerializer(gallery, many=True, context=context).data,
+        "cta": AboutCtaSerializer(cta, context=context).data if cta else None,
+    }
+
+
+def get_clubroom_page_data(request):
+    hero = ClubroomHero.objects.first()
+    marquee = ClubroomMarqueeItem.objects.all()
+    featured_header = ClubroomFeaturedHeader.objects.first()
+    featured_nights = ClubroomFeaturedNight.objects.all()
+    highlights_header = ClubroomHighlightsHeader.objects.first()
+    highlights = ClubroomHighlight.objects.all()
+    venue_sections = ClubroomVenueSection.objects.prefetch_related('items').all()
+    cta = ClubroomCta.objects.first()
+
+    context = {'request': request}
+
+    return {
+        "hero": ClubroomHeroSerializer(hero, context=context).data if hero else None,
+        "marquee_items": ClubroomMarqueeItemSerializer(marquee, many=True, context=context).data,
+        "featured_header": ClubroomFeaturedHeaderSerializer(featured_header, context=context).data if featured_header else None,
+        "featured_nights": ClubroomFeaturedNightSerializer(featured_nights, many=True, context=context).data,
+        "highlights_header": ClubroomHighlightsHeaderSerializer(highlights_header, context=context).data if highlights_header else None,
+        "highlights": ClubroomHighlightSerializer(highlights, many=True, context=context).data,
+        "venue_sections": ClubroomVenueSectionSerializer(venue_sections, many=True, context=context).data,
+        "cta": ClubroomCtaSerializer(cta, context=context).data if cta else None,
+    }
+
+
+def get_offices_page_data(request):
+    hero = OfficesHero.objects.first()
+    stats = OfficesStat.objects.all()
+    splits = OfficesSplitSection.objects.all()
+    operations_header = OfficesOperationsHeader.objects.first()
+    services = OfficesService.objects.all()
+    inventory_header = OfficesInventoryHeader.objects.first()
+    suites = OfficesSuite.objects.all()
+    cta = OfficesCta.objects.first()
+
+    context = {'request': request}
+
+    return {
+        "hero": OfficesHeroSerializer(hero, context=context).data if hero else None,
+        "stats": OfficesStatSerializer(stats, many=True, context=context).data,
+        "splits": OfficesSplitSectionSerializer(splits, many=True, context=context).data,
+        "operations_header": OfficesOperationsHeaderSerializer(operations_header, context=context).data if operations_header else None,
+        "services": OfficesServiceSerializer(services, many=True, context=context).data,
+        "inventory_header": OfficesInventoryHeaderSerializer(inventory_header, context=context).data if inventory_header else None,
+        "suites": OfficesSuiteSerializer(suites, many=True, context=context).data,
+        "cta": OfficesCtaSerializer(cta, context=context).data if cta else None,
+    }
+
+
+def get_store_page_data(request):
+    hero = StoreHero.objects.first()
+    brands = StoreBrand.objects.all()
+
+    context = {'request': request}
+
+    return {
+        "hero": StoreHeroSerializer(hero, context=context).data if hero else None,
+        "brands": StoreBrandSerializer(brands, many=True, context=context).data,
+    }
+
+
+def get_food_zone_page_data(request):
+    hero = FoodZoneHero.objects.first()
+    restaurants = FoodZoneRestaurant.objects.all()
+
+    context = {'request': request}
+
+    return {
+        "hero": FoodZoneHeroSerializer(hero, context=context).data if hero else None,
+        "restaurants": FoodZoneRestaurantSerializer(restaurants, many=True, context=context).data,
+    }
+
+
+def get_fun_games_page_data(request):
+    hero = FunGamesHero.objects.first()
+    stats = FunGamesStat.objects.all()
+    banner = FunGamesBanner.objects.first()
+    features = FunGamesFeature.objects.all()
+    story = FunGamesStory.objects.first()
+    passes = FunGamesPass.objects.all()
+    cta = FunGamesCta.objects.first()
+
+    context = {'request': request}
+
+    return {
+        "hero": FunGamesHeroSerializer(hero, context=context).data if hero else None,
+        "stats": FunGamesStatSerializer(stats, many=True, context=context).data,
+        "banner": FunGamesBannerSerializer(banner, context=context).data if banner else None,
+        "features": FunGamesFeatureSerializer(features, many=True, context=context).data,
+        "story": FunGamesStorySerializer(story, context=context).data if story else None,
+        "passes": FunGamesPassSerializer(passes, many=True, context=context).data,
+        "cta": FunGamesCtaSerializer(cta, context=context).data if cta else None,
+    }
+
+
+def get_movies_page_data(request):
+    hero = MovieHero.objects.first()
+    experiences = MovieExperience.objects.all()
+    movies = Movie.objects.all()
+    category_sections = MovieCategorySection.objects.all()
+    marquee = MovieMarquee.objects.first()
+    cta = MovieCta.objects.first()
+
+    context = {'request': request}
+
+    return {
+        "hero": MovieHeroSerializer(hero, context=context).data if hero else None,
+        "experiences": MovieExperienceSerializer(experiences, many=True, context=context).data,
+        "movies": MovieSerializer(movies, many=True, context=context).data,
+        "category_sections": MovieCategorySectionSerializer(category_sections, many=True, context=context).data,
+        "marquee": MovieMarqueeSerializer(marquee, context=context).data if marquee else None,
+        "cta": MovieCtaSerializer(cta, context=context).data if cta else None,
+    }
+
+
+def get_contact_page_data(request):
+    hero = ContactHero.objects.first()
+    marquee = ContactMarqueeItem.objects.all()
+    stats = ContactStat.objects.all()
+    reach_info = ContactReachInfo.objects.first()
+    departments = ContactDepartment.objects.all()
+    bottom_cta = ContactBottomCta.objects.first()
+
+    context = {'request': request}
+
+    return {
+        "hero": ContactHeroSerializer(hero, context=context).data if hero else None,
+        "marquee": ContactMarqueeItemSerializer(marquee, many=True, context=context).data,
+        "stats": ContactStatSerializer(stats, many=True, context=context).data,
+        "reach_info": ContactReachInfoSerializer(reach_info, context=context).data if reach_info else None,
+        "departments": ContactDepartmentSerializer(departments, many=True, context=context).data,
+        "bottom_cta": ContactBottomCtaSerializer(bottom_cta, context=context).data if bottom_cta else None,
+    }
+
+
+
+

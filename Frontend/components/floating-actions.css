@@ -328,6 +328,12 @@
 }
 
 /* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .float-social {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .float-whatsapp {
     left: 22px;
@@ -346,14 +352,5 @@
   .float-wa-btn::before {
     width: 46px;
     height: 46px;
-  }
-
-  .float-social-item {
-    width: 38px;
-    height: 38px;
-  }
-
-  .float-social-item::after {
-    display: none;
   }
 }

@@ -3,55 +3,31 @@
 import React, { useState, useEffect } from 'react';
 import './dining-carousel.css';
 
-const diningData = [
-  {
-    id: 1,
-    title: 'Le Petit Château',
-    tag: 'Signature Dining',
-    desc: 'Experience ultra-luxury French cuisine in a romantic bistro setting, featuring exquisite dishes and world-class wines.',
-    img: '/french_bistro.png',
-    link: '#',
-  },
-  {
-    id: 2,
-    title: 'Sora Sushi',
-    tag: 'Zen Culinary',
-    desc: 'High-end minimalist Japanese sushi bar offering a serene luxury dining experience.',
-    img: '/japanese_sushi.png',
-    link: '#',
-  },
-  {
-    id: 3,
-    title: 'The Gilded Bean',
-    tag: 'Premium Café',
-    desc: 'A modern chic patisserie with colorful pastries and elegant gold-accented seating.',
-    img: '/luxury_coffee.png',
-    link: '#',
-  },
-  {
-    id: 4,
-    title: 'Veranda Grill',
-    tag: 'Coastal Vibe',
-    desc: 'Lush Mediterranean terrace providing sunset views and fresh, vibrant coastal dishes.',
-    img: '/mediterranean_grill.png',
-    link: '#',
-  }
-];
-
-export default function DiningCarousel() {
+export default function DiningCarousel({ sectionData, items }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  const carouselItems = items && items.length > 0 ? items.map(item => ({
+    id: item.id,
+    title: item.title,
+    tag: item.tag,
+    desc: item.description || item.desc,
+    img: item.img_url || item.img,
+    link: item.link || '#'
+  })) : [];
+
   // Auto-play logic
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || !carouselItems.length) return;
     const interval = setInterval(() => {
-      setActiveIndex((current) => (current + 1) % diningData.length);
+      setActiveIndex((current) => (current + 1) % carouselItems.length);
     }, 4000); // Change image every 4 seconds
     return () => clearInterval(interval);
-  }, [isPaused]);
+  }, [isPaused, carouselItems.length]);
 
-  const activeItem = diningData[activeIndex];
+  if (!carouselItems.length || !sectionData) return null;
+
+  const activeItem = carouselItems[activeIndex % carouselItems.length] || carouselItems[0];
 
   return (
     <section className="dining-interactive-section">
@@ -79,8 +55,13 @@ export default function DiningCarousel() {
 
           {/* Top Text Block */}
           <div className="dining-header-block">
-            <h2 className="dining-section-title">Culinary <span>Delights</span></h2>
-            <p className="dining-section-desc">From quick bites to gourmet meals, discover something for every palate.</p>
+            <h2 
+              className="dining-section-title"
+              dangerouslySetInnerHTML={{ __html: sectionData.title }}
+            />
+            <p className="dining-section-desc">
+              {sectionData.subtitle}
+            </p>
             <a href="#" className="view-all-link">View All</a>
           </div>
 
@@ -92,8 +73,8 @@ export default function DiningCarousel() {
           >
             <div className="dining-cards-track">
               {/* Render items twice for infinite loop effect in CSS, but manage active state manually */}
-              {[...diningData, ...diningData].map((item, index) => {
-                const actualIndex = index % diningData.length;
+              {[...carouselItems, ...carouselItems].map((item, index) => {
+                const actualIndex = index % carouselItems.length;
                 const isActive = actualIndex === activeIndex;
 
                 return (
@@ -120,3 +101,5 @@ export default function DiningCarousel() {
     </section>
   );
 }
+
+

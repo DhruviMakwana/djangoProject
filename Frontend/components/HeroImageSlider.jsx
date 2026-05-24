@@ -3,29 +3,27 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-const heroImages = [
-  "/hero-mall-light.png",
-  "/hero-mall.png",
-  "/luxury_coffee.png",
-];
-
-export default function HeroImageSlider() {
+export default function HeroImageSlider({ images, stats }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const heroImages = images && images.length > 0 ? images : [];
 
   useEffect(() => {
+    if (!heroImages.length) return;
     const timer = window.setTimeout(() => {
       setActiveIndex((current) => (current + 1) % heroImages.length);
     }, 2000);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex]);
+  }, [activeIndex, heroImages.length]);
+
+  if (!heroImages.length && !stats) return null;
 
   return (
     <div className="hero-showcase">
       <div className="hero-showcase__main">
         {heroImages.map((src, index) => (
           <Image
-            key={src}
+            key={`${src}-${index}`}
             src={src}
             alt="Magneto Mall luxury atrium"
             fill
@@ -34,21 +32,25 @@ export default function HeroImageSlider() {
             className={`hero-showcase__main-image ${index === activeIndex ? "is-active" : ""}`}
           />
         ))}
-        <div className="hero-showcase__statbar">
-          <div className="hero-showcase__stat">
-            <strong>120+</strong>
-            <span>Stores</span>
+        {stats && (
+          <div className="hero-showcase__statbar">
+            <div className="hero-showcase__stat">
+              <strong>{stats.stat1_number}</strong>
+              <span>{stats.stat1_label}</span>
+            </div>
+            <div className="hero-showcase__stat">
+              <strong>{stats.stat2_number}</strong>
+              <span>{stats.stat2_label}</span>
+            </div>
+            <div className="hero-showcase__stat">
+              <strong>{stats.stat3_number}</strong>
+              <span>{stats.stat3_label}</span>
+            </div>
           </div>
-          <div className="hero-showcase__stat">
-            <strong>30+</strong>
-            <span>Dining Spots</span>
-          </div>
-          <div className="hero-showcase__stat">
-            <strong>4K</strong>
-            <span>Cinemaplex</span>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
+
+

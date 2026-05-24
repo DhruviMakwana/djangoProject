@@ -46,15 +46,14 @@ export default function Footer() {
           <div className={styles['nav-col']}>
             <h4>Information</h4>
             <Link href="/contact">Contact Us</Link>
-            <a href="#">Offers</a>
             <a href="#">Customer Service</a>
             <a href="#">How to Reach</a>
-            <a href="#">Parking</a>
+            
           </div>
 
           <div className={styles['nav-col']}>
             <h4>Legal</h4>
-            <a href="#">Privacy Policy</a>
+            <Link href="/privacy">Privacy Policy</Link>
             <a href="#">Terms & Conditions</a>
             <Link href="/offices">Offices</Link>
           </div>
@@ -66,7 +65,7 @@ export default function Footer() {
         <div className="footer-bottom-content">
           <p>© {new Date().getFullYear()} Magneto Mall. All Rights Reserved.</p>
           <div className={styles['bottom-links']}>
-            <a href="#">Privacy</a>
+            <Link href="/privacy">Privacy</Link>
             <span className={styles['dot']}>•</span>
             <a href="#">Terms</a>
           </div>

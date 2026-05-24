@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import "./header.css";
 
 export default function Header() {
@@ -58,17 +57,16 @@ export default function Header() {
       {/* MOBILE MENU OVERLAY */}
       <div className={`mobile-nav-overlay ${menuOpen ? "visible" : ""}`}>
         <nav className="mobile-links">
-          <Link href="/" onClick={toggleMenu}>Home</Link>
-          <a href="#" onClick={toggleMenu}>The Mall</a>
+          <a href="/" onClick={toggleMenu}>The Mall</a>
           <a href="/store" onClick={toggleMenu}>Store</a>
           <a href="/food-zone" onClick={toggleMenu}>Food Zone</a>
-          <a href="#" onClick={toggleMenu}>Fun & Game</a>
-          <a href="#" onClick={toggleMenu}>Movie</a>
-          <a href="#" onClick={toggleMenu}>Event</a>
-          <a href="#" onClick={toggleMenu}>Clubroom</a>
-          <a href="#" onClick={toggleMenu}>Office</a>
-          <a href="#" onClick={toggleMenu}>Floor Map</a>
+          <a href="/fun-games" onClick={toggleMenu}>Fun & Games</a>
+          <a href="/movies" onClick={toggleMenu}>Movie</a>
+          <a href="/events" onClick={toggleMenu}>Event</a>
+          <a href="/clubroom" onClick={toggleMenu}>Clubroom</a>
+          <a href="/offices" onClick={toggleMenu}>Offices</a>
           <a href="/services" onClick={toggleMenu}>Services</a>
+          <a href="/about" onClick={toggleMenu}>About Us</a>
         </nav>
       </div>
     </header>
