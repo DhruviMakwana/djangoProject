@@ -240,23 +240,6 @@
     padding: 16px 30px;
     grid-template-columns: auto 1fr auto;
   }
-@media (max-width: 968px) {
-  .hamburger {
-    display: flex;
-    justify-self: end;   /* 🔥 pushes to right */
-  }
-}
-@media (max-width: 968px) {
-  .nav-center {
-    grid-column: 2;
-    justify-self: center;
-  }
-
-  .hamburger {
-    grid-column: 3;
-    justify-self: end;
-  }
-}
 
   .header-glass.scrolled .nav-container {
     padding: 12px 30px;
@@ -269,9 +252,14 @@
 
   .hamburger {
     display: flex;
+    grid-column: 3;
+    justify-self: end;
   }
 
   .nav-center {
+    grid-column: 2;
+    justify-self: center;
     margin: 0;
   }
 }
+

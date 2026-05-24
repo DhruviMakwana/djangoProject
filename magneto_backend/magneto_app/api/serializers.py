@@ -90,7 +90,12 @@ class IconicBoutiqueBrandSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class ExtraordinarySectionSerializer(serializers.ModelSerializer):
@@ -107,7 +112,12 @@ class ExtraordinaryExperienceSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class VideoShowcaseSectionSerializer(serializers.ModelSerializer):
@@ -137,7 +147,12 @@ class DiningSpotSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class NewsletterSectionSerializer(serializers.ModelSerializer):
@@ -172,7 +187,12 @@ class EventHighlightSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class FeaturedEventSerializer(serializers.ModelSerializer):
@@ -183,7 +203,12 @@ class FeaturedEventSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class UpcomingEventSerializer(serializers.ModelSerializer):
@@ -194,7 +219,12 @@ class UpcomingEventSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class ServiceHeroSerializer(serializers.ModelSerializer):
@@ -229,7 +259,12 @@ class AboutSplitSectionSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class AboutStripSerializer(serializers.ModelSerializer):
@@ -246,7 +281,12 @@ class AboutPillarSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class AboutGalleryImageSerializer(serializers.ModelSerializer):
@@ -257,7 +297,12 @@ class AboutGalleryImageSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class AboutCtaSerializer(serializers.ModelSerializer):
@@ -293,7 +338,12 @@ class ClubroomFeaturedNightSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class ClubroomHighlightsHeaderSerializer(serializers.ModelSerializer):
@@ -310,7 +360,12 @@ class ClubroomHighlightSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class ClubroomVenueItemSerializer(serializers.ModelSerializer):
@@ -321,7 +376,12 @@ class ClubroomVenueItemSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class ClubroomVenueSectionSerializer(serializers.ModelSerializer):
@@ -359,7 +419,12 @@ class OfficesSplitSectionSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class OfficesOperationsHeaderSerializer(serializers.ModelSerializer):
@@ -388,7 +453,12 @@ class OfficesSuiteSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class OfficesCtaSerializer(serializers.ModelSerializer):
@@ -412,7 +482,12 @@ class StoreBrandSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 # Food Zone Page Serializers
@@ -430,7 +505,12 @@ class FoodZoneRestaurantSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 # Fun & Games Page Serializers
@@ -454,7 +534,12 @@ class FunGamesBannerSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class FunGamesFeatureSerializer(serializers.ModelSerializer):
@@ -465,7 +550,12 @@ class FunGamesFeatureSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class FunGamesStorySerializer(serializers.ModelSerializer):
@@ -476,7 +566,12 @@ class FunGamesStorySerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_img_url(self, obj):
-        return obj.image_url
+        if obj.image_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class FunGamesPassSerializer(serializers.ModelSerializer):
@@ -520,7 +615,12 @@ class MovieSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def get_poster(self, obj):
-        return obj.poster_url
+        if obj.poster_url:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.poster_url.url)
+            return obj.poster_url.url
+        return None
 
     def get_times_list(self, obj):
         if obj.times:

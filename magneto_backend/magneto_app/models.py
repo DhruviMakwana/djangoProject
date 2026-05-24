@@ -30,9 +30,9 @@ class HeroSectionHome(models.Model):
     stat3_number = models.CharField(max_length=50, default="4K")
     stat3_label = models.CharField(max_length=50, default="Cinemaplex")
 
-    image1_url = models.CharField(max_length=500, blank=True, null=True, default="/hero-mall-light.png")
-    image2_url = models.CharField(max_length=500, blank=True, null=True, default="/hero-mall.png")
-    image3_url = models.CharField(max_length=500, blank=True, null=True, default="/luxury_coffee.png")
+    image1_url = models.FileField(upload_to='uploads/', blank=True, null=True)
+    image2_url = models.FileField(upload_to='uploads/', blank=True, null=True)
+    image3_url = models.FileField(upload_to='uploads/', blank=True, null=True)
 
     class Meta:
         verbose_name = "1. Hero Section (Home)"
@@ -60,7 +60,7 @@ class IconicBoutiqueBrand(models.Model):
     name = models.CharField(max_length=100)
     category = models.CharField(max_length=100)
     description = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     font_family = models.CharField(max_length=100, blank=True, null=True)
     letter_spacing = models.CharField(max_length=50, blank=True, null=True)
     font_weight = models.CharField(max_length=50, blank=True, null=True)
@@ -95,7 +95,7 @@ class ExtraordinaryExperience(models.Model):
     description = models.TextField()
     link_text = models.CharField(max_length=100)
     link_url = models.CharField(max_length=200, default="#")
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -140,7 +140,7 @@ class DiningSpot(models.Model):
     title = models.CharField(max_length=100)
     tag = models.CharField(max_length=100)
     description = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     link = models.CharField(max_length=200, default="#")
     order = models.IntegerField(default=0)
 
@@ -169,7 +169,7 @@ class NewsletterSection(models.Model):
 
 class NewsletterMarqueeItem(models.Model):
     text = models.CharField(max_length=200)
-    icon = models.TextField(help_text="Raw SVG code or Image URL/path", default="")
+    icon = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -217,7 +217,7 @@ class EventHighlight(models.Model):
     subtitle = models.TextField()
     cta = models.CharField(max_length=100, default="Claim offer")
     href = models.CharField(max_length=200, default="/contact")
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -237,7 +237,7 @@ class FeaturedEvent(models.Model):
     month = models.CharField(max_length=20)
     time = models.CharField(max_length=100)
     description = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -256,7 +256,7 @@ class UpcomingEvent(models.Model):
     day = models.CharField(max_length=20)
     month = models.CharField(max_length=20)
     description = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -286,7 +286,7 @@ class ServiceHero(models.Model):
 class ServiceItem(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField()
-    icon = models.TextField(help_text="Raw SVG code or Image URL/path", default="")
+    icon = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
     is_active = models.BooleanField(default=True)
 
@@ -339,7 +339,7 @@ class AboutSplitSection(models.Model):
     title = models.CharField(max_length=200)
     para1 = models.TextField()
     para2 = models.TextField(blank=True, null=True)
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     is_reverse = models.BooleanField(default=False)
     order = models.IntegerField(default=0)
 
@@ -370,8 +370,8 @@ class AboutStrip(models.Model):
 class AboutPillar(models.Model):
     title = models.CharField(max_length=200)
     text = models.TextField()
-    icon = models.TextField(help_text="Raw SVG code or Image URL/path", default="")
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    icon = models.FileField(upload_to='uploads/', blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -385,7 +385,7 @@ class AboutPillar(models.Model):
 
 # 18. About Page - Gallery Images
 class AboutGalleryImage(models.Model):
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     alt_text = models.CharField(max_length=200, blank=True, null=True)
     is_tall = models.BooleanField(default=False)
     order = models.IntegerField(default=0)
@@ -466,7 +466,7 @@ class ClubroomFeaturedNight(models.Model):
     title = models.CharField(max_length=200)
     tag = models.CharField(max_length=100)
     description = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -495,7 +495,7 @@ class ClubroomHighlightsHeader(models.Model):
 class ClubroomHighlight(models.Model):
     title = models.CharField(max_length=200)
     text = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -528,7 +528,7 @@ class ClubroomVenueItem(models.Model):
     name = models.CharField(max_length=200)
     vibe = models.CharField(max_length=200)
     desc = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -594,7 +594,7 @@ class OfficesSplitSection(models.Model):
     title = models.CharField(max_length=200)
     para1 = models.TextField()
     para2 = models.TextField(blank=True, null=True)
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     is_reverse = models.BooleanField(default=False)
     order = models.IntegerField(default=0)
 
@@ -652,7 +652,7 @@ class OfficesInventoryHeader(models.Model):
 class OfficesSuite(models.Model):
     title = models.CharField(max_length=200)
     text = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -704,7 +704,7 @@ class StoreBrand(models.Model):
     tagline = models.CharField(max_length=200)
     category = models.CharField(max_length=100)
     floor = models.CharField(max_length=100)
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     size = models.CharField(max_length=50, default="normal", help_text="featured, normal, or wide")
     is_featured_slide = models.BooleanField(default=False)
     slide_description = models.TextField(blank=True, null=True)
@@ -725,7 +725,7 @@ class FoodZoneHero(models.Model):
     tagline = models.CharField(max_length=100, default="Culinary Experiences")
     title = models.CharField(max_length=200, default="Food &amp; <span>Dining</span>")
     description = models.TextField(default="From casual bites to fine dining — explore Magneto Mall's curated collection of restaurants, cafés, and bars, each offering a distinct culinary journey.")
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     stat1_num = models.CharField(max_length=50, default="9+")
     stat1_label = models.CharField(max_length=50, default="Restaurants")
     stat2_num = models.CharField(max_length=50, default="5")
@@ -776,7 +776,7 @@ class FoodZoneRestaurant(models.Model):
     open_time = models.CharField(max_length=100, default="11:00 AM – 11:00 PM")
     is_open = models.BooleanField(default=True)
     description = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -824,7 +824,7 @@ class FunGamesBanner(models.Model):
     kicker = models.CharField(max_length=100, default="Inside the mall")
     title = models.CharField(max_length=200, default="Same roof as retail &amp; dining")
     description = models.TextField(default="Enter from the Grand Plaza escalators or the east parking bridge. Strollers, shopping bags, and birthday cakes move on separate lanes so families never feel rushed.")
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
 
     class Meta:
         verbose_name = "34. Fun Games Strip Banner"
@@ -838,7 +838,7 @@ class FunGamesFeature(models.Model):
     title = models.CharField(max_length=100)
     tag = models.CharField(max_length=100)
     text = models.TextField()
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
     class Meta:
@@ -855,7 +855,7 @@ class FunGamesStory(models.Model):
     title = models.CharField(max_length=200, default="Parties with a floor manager, not a clipboard")
     text1 = models.TextField(default="Birthdays, team wins, and product launches get a single Magneto play producer. Timeline, catering handoffs, photography angles, and security briefs are rehearsed before guests arrive.")
     text2 = models.TextField(default="Add-ons include prize upgrades, custom redemption bundles, and after-hours bowling with a private DJ feed.")
-    image_url = models.CharField(max_length=500, blank=True, null=True)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
 
     class Meta:
         verbose_name = "34. Fun Games Story Split"
@@ -935,7 +935,7 @@ class Movie(models.Model):
     genre = models.CharField(max_length=100)
     rating = models.CharField(max_length=50)
     duration = models.CharField(max_length=50)
-    poster_url = models.CharField(max_length=500, blank=True, null=True)
+    poster_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     times = models.CharField(max_length=200, help_text="Comma-separated showtimes")
     synopsis = models.TextField()
     category = models.CharField(max_length=50, help_text="family, thriller, or animated")
@@ -1105,7 +1105,7 @@ class ContactDepartment(models.Model):
     kicker = models.CharField(max_length=100)
     title = models.CharField(max_length=100)
     description = models.TextField()
-    image_url = models.CharField(max_length=500)
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     alt_text = models.CharField(max_length=200, blank=True, null=True)
     cta_text = models.CharField(max_length=100)
     cta_link = models.CharField(max_length=200)
