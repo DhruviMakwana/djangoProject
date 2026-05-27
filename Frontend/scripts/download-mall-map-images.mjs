@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const outDir = path.join(root, "public", "images", "mall-map");
 
-const floors = ["ground", "first", "second", "third", "fourth", "terrace"];
+const floors = ["ground", "first", "second", "third"];
 
 async function downloadFile(url, dest) {
   const ctrl = new AbortController();

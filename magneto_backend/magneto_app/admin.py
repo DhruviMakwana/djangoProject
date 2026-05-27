@@ -66,7 +66,8 @@ from .models import (
     ContactReachInfo,
     ContactDepartment,
     ContactBottomCta,
-    PrivacyPolicy
+    PrivacyPolicy,
+    MallMapStore
 )
 
 
@@ -152,13 +153,13 @@ class EventHighlightAdmin(admin.ModelAdmin):
 
 @admin.register(FeaturedEvent)
 class FeaturedEventAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tag', 'day', 'month', 'time', 'order']
+    list_display = ['title', 'tag', 'event_date', 'time', 'order']
     list_editable = ['order']
 
 
 @admin.register(UpcomingEvent)
 class UpcomingEventAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tag', 'day', 'month', 'order']
+    list_display = ['title', 'tag', 'event_date', 'order']
     list_editable = ['order']
 
 
@@ -461,3 +462,11 @@ class PrivacyPolicyAdmin(admin.ModelAdmin):
 
 
 
+
+
+@admin.register(MallMapStore)
+class MallMapStoreAdmin(admin.ModelAdmin):
+    list_display = ['name', 'id_code', 'category', 'floor_id', 'block_index', 'zone', 'popular', 'order']
+    list_editable = ['order', 'popular']
+    list_filter = ['floor_id', 'category', 'zone', 'popular']
+    search_fields = ['name', 'category', 'id_code', 'description']

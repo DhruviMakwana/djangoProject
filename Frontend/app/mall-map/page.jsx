@@ -1,5 +1,10 @@
-import MallMap from "../../components/MallMap";
+import MallMapPage from "@/features/mall-map/ui/MallMapPage";
 
-export default function MallMapPage() {
-  return <MallMap />;
+export const metadata = {
+  title: "Interactive Mall Map - Magneto Mall",
+  description: "Navigate Magneto Mall with our interactive vector map. View floor plans, store locations, and directions.",
+};
+
+export default function Page() {
+  return <MallMapPage />;
 }

@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     HeroSectionHome,
     IconicBoutiqueSection,
@@ -34,9 +35,9 @@ class Command(BaseCommand):
                 stat2_label="Dining Spots",
                 stat3_number="4K",
                 stat3_label="Cinemaplex",
-                image1_url="/hero-mall-light.png",
-                image2_url="/hero-mall.png",
-                image3_url="/luxury_coffee.png",
+                image1_url=get_or_create_file("/hero-mall-light.png", "hero", "hero_light"),
+                image2_url=get_or_create_file("/hero-mall.png", "hero", "hero_dark"),
+                image3_url=get_or_create_file("/luxury_coffee.png", "hero", "hero_coffee"),
             )
             self.stdout.write(self.style.SUCCESS("Created HeroSectionHome"))
 
@@ -108,6 +109,7 @@ class Command(BaseCommand):
                 }
             ]
             for b in brands:
+                b["image_url"] = get_or_create_file(b["image_url"], "brands", b["name"])
                 IconicBoutiqueBrand.objects.create(**b)
             self.stdout.write(self.style.SUCCESS("Created IconicBoutiqueBrand items"))
 
@@ -150,6 +152,7 @@ class Command(BaseCommand):
                 }
             ]
             for exp in experiences:
+                exp["image_url"] = get_or_create_file(exp["image_url"], "experiences", exp["title"])
                 ExtraordinaryExperience.objects.create(**exp)
             self.stdout.write(self.style.SUCCESS("Created ExtraordinaryExperience items"))
 
@@ -208,6 +211,7 @@ class Command(BaseCommand):
                 }
             ]
             for s in spots:
+                s["image_url"] = get_or_create_file(s["image_url"], "dining", s["title"])
                 DiningSpot.objects.create(**s)
             self.stdout.write(self.style.SUCCESS("Created DiningSpot items"))
 
@@ -244,6 +248,7 @@ class Command(BaseCommand):
                 }
             ]
             for it in items:
+                it["icon"] = get_or_create_file(it["icon"], "marquee_icons", it["text"])
                 NewsletterMarqueeItem.objects.create(**it)
             self.stdout.write(self.style.SUCCESS("Created NewsletterMarqueeItem items"))
 

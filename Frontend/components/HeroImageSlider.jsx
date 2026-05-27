@@ -27,6 +27,7 @@ export default function HeroImageSlider({ images, stats }) {
             src={src}
             alt="Magneto Mall luxury atrium"
             fill
+            unoptimized
             sizes="(max-width: 968px) 100vw, 50vw"
             priority={index === 0}
             className={`hero-showcase__main-image ${index === activeIndex ? "is-active" : ""}`}

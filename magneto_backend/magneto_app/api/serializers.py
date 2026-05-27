@@ -66,7 +66,8 @@ from magneto_app.models import (
     ContactReachInfo,
     ContactDepartment,
     ContactBottomCta,
-    PrivacyPolicy
+    PrivacyPolicy,
+    MallMapStore
 )
 
 
@@ -197,6 +198,9 @@ class EventHighlightSerializer(serializers.ModelSerializer):
 
 class FeaturedEventSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
+    day = serializers.SerializerMethodField()
+    month = serializers.SerializerMethodField()
+    year = serializers.SerializerMethodField()
 
     class Meta:
         model = FeaturedEvent
@@ -210,9 +214,27 @@ class FeaturedEventSerializer(serializers.ModelSerializer):
             return obj.image_url.url
         return None
 
+    def get_day(self, obj):
+        if obj.event_date:
+            return f"{obj.event_date.day:02d}"
+        return ""
+
+    def get_month(self, obj):
+        if obj.event_date:
+            return obj.event_date.strftime("%b")
+        return ""
+
+    def get_year(self, obj):
+        if obj.event_date:
+            return str(obj.event_date.year)
+        return ""
+
 
 class UpcomingEventSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
+    day = serializers.SerializerMethodField()
+    month = serializers.SerializerMethodField()
+    year = serializers.SerializerMethodField()
 
     class Meta:
         model = UpcomingEvent
@@ -225,6 +247,21 @@ class UpcomingEventSerializer(serializers.ModelSerializer):
                 return request.build_absolute_uri(obj.image_url.url)
             return obj.image_url.url
         return None
+
+    def get_day(self, obj):
+        if obj.event_date:
+            return f"{obj.event_date.day:02d}"
+        return ""
+
+    def get_month(self, obj):
+        if obj.event_date:
+            return obj.event_date.strftime("%b")
+        return ""
+
+    def get_year(self, obj):
+        if obj.event_date:
+            return str(obj.event_date.year)
+        return "" 
 
 
 class ServiceHeroSerializer(serializers.ModelSerializer):
@@ -695,3 +732,9 @@ class PrivacyPolicySerializer(serializers.ModelSerializer):
 
 
 
+
+
+class MallMapStoreSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MallMapStore
+        fields = '__all__'

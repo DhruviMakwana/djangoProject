@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import ServiceHero, ServiceItem
 
 class Command(BaseCommand):
@@ -71,6 +72,7 @@ class Command(BaseCommand):
                 }
             ]
             for s in services:
+                s["icon"] = get_or_create_file(s["icon"], "services_icons", f"service_icon_{s['order']}")
                 ServiceItem.objects.create(**s)
             self.stdout.write(self.style.SUCCESS("Created ServiceItem items"))
         else:

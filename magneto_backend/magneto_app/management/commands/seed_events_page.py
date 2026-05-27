@@ -1,10 +1,13 @@
 from django.core.management.base import BaseCommand
+from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     EventHero,
     EventHighlight,
     FeaturedEvent,
     UpcomingEvent
 )
+from datetime import datetime
+from django.utils import timezone
 
 class Command(BaseCommand):
     help = "Seeds initial data for the Magneto Mall Events Page"
@@ -46,6 +49,7 @@ class Command(BaseCommand):
                 }
             ]
             for h in highlights:
+                h["image_url"] = get_or_create_file(h["image_url"], "event_hl", f"hl_{h['order']}")
                 EventHighlight.objects.create(**h)
             self.stdout.write(self.style.SUCCESS("Created EventHighlight items"))
 
@@ -55,8 +59,7 @@ class Command(BaseCommand):
                 {
                     "title": "Magneto Spring Gala",
                     "tag": "Gala · Atrium",
-                    "day": "22",
-                    "month": "Apr",
+                    "event_date": timezone.make_aware(datetime(2026, 4, 22, 19, 0)),
                     "time": "7:00 PM onwards",
                     "description": "Black-tie optional, live orchestra, and a chef’s table preview of summer menus from twelve signature restaurants.",
                     "image_url": "/images/ev-feature-01.jpg",
@@ -65,8 +68,7 @@ class Command(BaseCommand):
                 {
                     "title": "Neon Nights Runway",
                     "tag": "Fashion · Live",
-                    "day": "05",
-                    "month": "May",
+                    "event_date": timezone.make_aware(datetime(2026, 5, 5, 20, 30)),
                     "time": "8:30 PM",
                     "description": "Regional couture meets global streetwear—closing show with a drone light sequence above the central dome.",
                     "image_url": "/images/ev-feature-02.jpg",
@@ -74,6 +76,7 @@ class Command(BaseCommand):
                 }
             ]
             for f in featured:
+                f["image_url"] = get_or_create_file(f["image_url"], "event_featured", f"feat_{f['order']}")
                 FeaturedEvent.objects.create(**f)
             self.stdout.write(self.style.SUCCESS("Created FeaturedEvent items"))
 
@@ -82,8 +85,7 @@ class Command(BaseCommand):
             upcoming = [
                 {
                     "title": "Spring Runway Live",
-                    "day": "18",
-                    "month": "Apr",
+                    "event_date": timezone.make_aware(datetime(2026, 4, 18, 18, 0)),
                     "tag": "Fashion",
                     "image_url": "/images/ev-upcoming-01.jpg",
                     "description": "Front-row energy with regional designers, live styling, and limited pop-up capsules.",
@@ -91,8 +93,7 @@ class Command(BaseCommand):
                 },
                 {
                     "title": "Jazz Under the Dome",
-                    "day": "25",
-                    "month": "Apr",
+                    "event_date": timezone.make_aware(datetime(2026, 4, 25, 20, 0)),
                     "tag": "Music",
                     "image_url": "/images/ev-upcoming-02.jpg",
                     "description": "An intimate evening of acoustic jazz, sparkling lights, and chef-curated small plates.",
@@ -100,8 +101,7 @@ class Command(BaseCommand):
                 },
                 {
                     "title": "Design & Tech Salon",
-                    "day": "28",
-                    "month": "Apr",
+                    "event_date": timezone.make_aware(datetime(2026, 4, 28, 15, 0)),
                     "tag": "Culture",
                     "image_url": "/images/ev-upcoming-03.jpg",
                     "description": "Panel talks, AR installations, and meet-the-maker demos across Level 2 galleries.",
@@ -109,8 +109,7 @@ class Command(BaseCommand):
                 },
                 {
                     "title": "Family Fest Weekend",
-                    "day": "02",
-                    "month": "May",
+                    "event_date": timezone.make_aware(datetime(2026, 5, 2, 11, 0)),
                     "tag": "Kids & family",
                     "image_url": "/images/ev-upcoming-04.jpg",
                     "description": "Interactive workshops, character parades, and safe play zones across the central atrium.",
@@ -118,8 +117,7 @@ class Command(BaseCommand):
                 },
                 {
                     "title": "Night Market Luxe",
-                    "day": "10",
-                    "month": "May",
+                    "event_date": timezone.make_aware(datetime(2026, 5, 10, 17, 0)),
                     "tag": "Lifestyle",
                     "image_url": "/images/ev-upcoming-05.jpg",
                     "description": "Artisan makers, gourmet bites, and late-night shopping with live DJs until midnight.",
@@ -127,8 +125,7 @@ class Command(BaseCommand):
                 },
                 {
                     "title": "Summer Wine Walk",
-                    "day": "17",
-                    "month": "May",
+                    "event_date": timezone.make_aware(datetime(2026, 5, 17, 16, 0)),
                     "tag": "Dining",
                     "image_url": "/images/ev-upcoming-06.jpg",
                     "description": "Guided tasting route with sommelier notes and small plates from Magneto’s wine partners.",
@@ -136,6 +133,7 @@ class Command(BaseCommand):
                 }
             ]
             for u in upcoming:
+                u["image_url"] = get_or_create_file(u["image_url"], "event_upcoming", f"upc_{u['order']}")
                 UpcomingEvent.objects.create(**u)
             self.stdout.write(self.style.SUCCESS("Created UpcomingEvent items"))
 

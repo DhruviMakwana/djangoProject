@@ -47,23 +47,6 @@ export const MALL_MAP_FLOORS = [
     accent: "#6d1528",
     isPrimary: false,
   },
-  {
-    id: "fourth",
-    label: "Fourth Floor",
-    shortLabel: "4F",
-    subtitle: "Business · banking · services",
-    accent: "#4a2e1b",
-    isPrimary: false,
-  },
-  {
-    id: "terrace",
-    label: "Terrace",
-    shortLabel: "T",
-    subtitle: "Sports · turf · open-air gaming",
-    accent: "#2d6a4f",
-    isTerrace: true,
-    isPrimary: false,
-  },
 ];
 
 function buildFloorStores(floorId, rows, blocks) {
@@ -205,65 +188,11 @@ const THIRD = [
   ["Celio Jeans", "Menswear", "bag", "European fits, stretch denim, and weekend shirts."],
 ];
 
-const FOURTH = [
-  ["Regus Business Lounge", "Offices", "bank", "Private suites, meeting rooms, and day-pass workspaces.", { popular: true }],
-  ["HDFC Bank Branch", "Banking", "bank", "Retail banking, lockers, and priority service desks.", { popular: true }],
-  ["ICICI Corporate Desk", "Banking", "bank", "Business accounts, trade finance, and forex counters."],
-  ["Axis Priority", "Banking", "bank", "Wealth advisory, loans, and relationship management."],
-  ["Kotak Business Banking", "Banking", "bank", "SME lending, current accounts, and cash management."],
-  ["SBI Yono Lounge", "Banking", "bank", "Digital onboarding, investments, and government schemes."],
-  ["FedEx Business Centre", "Courier", "bag", "Bulk shipping, customs paperwork, and packaging."],
-  ["DHL Express", "Courier", "bag", "International express, tracking, and import support."],
-  ["Blue Dart Plus", "Courier", "bag", "Domestic express, COD, and reverse logistics."],
-  ["Notary & Attestation", "Services", "bank", "Document attestation, affidavits, and certified copies."],
-  ["Visa Assistance Desk", "Services", "bank", "Forms, biometrics slots, and travel insurance tie-ups."],
-  ["Travel Concierge", "Services", "watch", "Corporate fares, group bookings, and airport transfers."],
-  ["Insurance Hub", "Services", "bank", "Health, motor, and travel policies with instant quotes."],
-  ["CA & Tax Clinic", "Services", "bank", "GST filing, audits, and startup compliance packs."],
-  ["Legal Desk", "Services", "bank", "Contracts, trademarks, and dispute advisory referrals."],
-  ["HR & Payroll Suite", "Services", "bank", "Payroll outsourcing, PF, and compliance dashboards."],
-  ["Co-working Pods", "Offices", "bank", "Hot desks, fibre Wi‑Fi, and pantry access by the hour."],
-  ["Print & Bind Studio", "Services", "bag", "Large-format prints, spiral binding, and scanning."],
-  ["IT Help Desk", "Services", "screen", "Laptop repair, data recovery, and accessory bar."],
-  ["Magneto Concierge", "Services", "bank", "Mall-wide bookings, VIP routing, and event coordination."],
-  ["Lost & Found Office", "Services", "bank", "Secure storage, CCTV lookup, and claim forms."],
-  ["ATM Lobby", "Banking", "bank", "Multi-bank ATMs, cash deposit machines, and passbook update."],
-  ["Business Centre Café", "Dining", "coffee", "Espresso bar, working lunch, and meeting snacks."],
-  ["Executive Wash & Press", "Services", "bag", "Same-day laundry, tailoring, and shoe shine."],
-];
-
-const TERRACE = [
-  ["Box Cricket Turf", "Sports", "sport", "Six-a-side turf with floodlights and gear hire.", { zone: "sports", popular: true }],
-  ["Futsal Arena", "Sports", "sport", "Five-a-side court, rubber flooring, and league slots.", { zone: "sports" }],
-  ["VR Battle Zone", "Gaming", "game", "Team VR arenas and scoreboard tournaments.", { zone: "gaming", popular: true }],
-  ["Esports Lounge", "Gaming", "screen", "PC rigs, console bays, and weekend ladders.", { zone: "gaming" }],
-  ["Rooftop Arcade", "Gaming", "game", "Classic cabinets, air hockey, and prize counters.", { zone: "gaming" }],
-  ["Mini Golf Course", "Sports", "sport", "Nine-hole landscaped loop with night lighting.", { zone: "sports" }],
-  ["Skating Rink", "Sports", "sport", "Roller zone with guardrails and skate rental.", { zone: "sports" }],
-  ["Open Gym Deck", "Wellness", "spa", "Functional rigs, kettlebells, and skyline cardio.", { zone: "wellness" }],
-  ["Yoga & Stretch Lawn", "Wellness", "spa", "Morning mats, guided flows, and breathwork.", { zone: "wellness" }],
-  ["Jogging Track", "Sports", "sport", "Rubberised loop with distance markers.", { zone: "sports" }],
-  ["Amphitheatre", "Events", "screen", "Open-air screenings, launches, and weekend gigs.", { zone: "events" }],
-  ["Observation Deck", "Experiences", "watch", "Panoramic guardrails and photo points.", { zone: "experiences" }],
-  ["Kids Adventure Rope", "Kids", "kids", "Low ropes, harness trails, and trained staff.", { zone: "kids" }],
-  ["Basketball Half-Court", "Sports", "sport", "Hoops, night lights, and pick-up slots.", { zone: "sports" }],
-  ["Badminton Courts", "Sports", "sport", "Synthetic courts with booking and feather hire.", { zone: "sports" }],
-  ["Table Tennis Pavilion", "Sports", "sport", "Indoor tables, bats, and hourly bookings.", { zone: "sports" }],
-  ["Snooker Lounge", "Sports", "sport", "Full-size tables, cues, and quiet lounge seating.", { zone: "sports" }],
-  ["Laser Tag Arena", "Gaming", "game", "Fog, bases, and team matchmaking.", { zone: "gaming" }],
-  ["Multi-Sport Turf", "Sports", "sport", "Cricket nets, football drills, and coaching clinics.", { zone: "sports", popular: true }],
-  ["Climbing Wall", "Sports", "sport", "Auto-belay routes and beginner lanes.", { zone: "sports" }],
-  ["Splash Pad", "Kids", "kids", "Seasonal water jets and soft-fall surfacing.", { zone: "kids" }],
-  ["Sunset Stretch Deck", "Wellness", "spa", "Cool-down zone, foam rollers, and hydration bar.", { zone: "wellness" }],
-];
-
 export const MALL_MAP_STORES_BY_FLOOR = {
   ground: buildFloorStores("ground", GROUND, LAYOUTS_BY_FLOOR.ground),
   first: buildFloorStores("first", FIRST, LAYOUTS_BY_FLOOR.first),
   second: buildFloorStores("second", SECOND, LAYOUTS_BY_FLOOR.second),
   third: buildFloorStores("third", THIRD, LAYOUTS_BY_FLOOR.third),
-  fourth: buildFloorStores("fourth", FOURTH, LAYOUTS_BY_FLOOR.fourth),
-  terrace: buildFloorStores("terrace", TERRACE, LAYOUTS_BY_FLOOR.terrace),
 };
 
 /** Wayfinding: entry spine → unit (viewBox 200×110) */
@@ -272,11 +201,6 @@ export function getMallPathHintD(store, floorId) {
   const sx = store.cx;
   const sy = store.cy;
   const ex = 100;
-  if (floorId === "terrace") {
-    const ey = 100;
-    const midY = 52;
-    return `M ${ex} ${ey} L ${ex} ${midY} L ${sx} ${midY} L ${sx} ${sy}`;
-  }
   const ey = 104;
   const midY = 58;
   return `M ${ex} ${ey} L ${ex} ${midY} L ${sx} ${midY} L ${sx} ${sy}`;
@@ -400,56 +324,7 @@ export const MALL_MAP_INFRA = {
     ],
     plazas: [{ cx: 100, cy: 54, r: 11 }],
   },
-  fourth: {
-    entryPoints: [],
-    exits: [
-      { x: 4, y: 54, label: "Exit" },
-      { x: 196, y: 54, label: "Exit" },
-    ],
-    parking: [],
-    pathways: PATH_COMMON,
-    washrooms: [
-      { x: 96, y: 52, w: 10, h: 10, label: "WC" },
-      { x: 8, y: 78, w: 9, h: 9, label: "WC" },
-      { x: 183, y: 78, w: 9, h: 9, label: "WC" },
-    ],
-    fireExits: [
-      { x: 3, y: 12, label: "FE" },
-      { x: 197, y: 12, label: "FE" },
-      { x: 3, y: 88, label: "FE" },
-      { x: 197, y: 88, label: "FE" },
-    ],
-    vertical: [
-      { kind: "escalator", x: 44, y: 54, label: "Esc" },
-      { kind: "escalator", x: 156, y: 54, label: "Esc" },
-      { kind: "lift", x: 100, y: 42, label: "Lifts" },
-    ],
-    plazas: [{ cx: 100, cy: 54, r: 11 }],
-  },
-  terrace: {
-    entryPoints: [{ x: 100, y: 100, label: "Entry" }],
-    exits: [
-      { x: 8, y: 52, label: "Exit" },
-      { x: 192, y: 52, label: "Exit" },
-    ],
-    parking: [{ type: "car", x: 12, y: 98, w: 36, h: 8, label: "Drop-off" }],
-    pathways: [
-      { d: "M 100 14 L 100 96", w: 5 },
-      { d: "M 20 52 L 180 52", w: 5 },
-      { d: "M 52 30 L 52 78", w: 3.5 },
-      { d: "M 148 30 L 148 78", w: 3.5 },
-    ],
-    washrooms: [
-      { x: 94, y: 48, w: 12, h: 12, label: "WC" },
-      { x: 172, y: 88, w: 10, h: 10, label: "WC" },
-    ],
-    fireExits: [
-      { x: 5, y: 18, label: "FE" },
-      { x: 195, y: 18, label: "FE" },
-    ],
-    vertical: [{ kind: "lift", x: 100, y: 92, label: "Lifts" }],
-    plazas: [{ cx: 100, cy: 48, r: 14 }],
-  },
+
 };
 
 export function getMallMapFlatIndex() {

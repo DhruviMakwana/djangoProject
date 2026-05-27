@@ -15,8 +15,13 @@ from magneto_app.services import (
     get_movies_page_data,
     get_contact_page_data
 )
-from magneto_app.api.serializers import NewsletterSubscriberSerializer, ContactInquirySerializer, PrivacyPolicySerializer
-from magneto_app.models import PrivacyPolicy
+from magneto_app.api.serializers import (
+    NewsletterSubscriberSerializer,
+    ContactInquirySerializer,
+    PrivacyPolicySerializer,
+    MallMapStoreSerializer
+)
+from magneto_app.models import PrivacyPolicy, MallMapStore
 
 
 class HomePageDataAPIView(APIView):
@@ -153,6 +158,16 @@ class PrivacyPolicyAPIView(APIView):
             )
         serializer = PrivacyPolicySerializer(policy, context={'request': request})
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+class MallMapDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        stores = MallMapStore.objects.all().order_by('floor_id', 'block_index')
+        serializer = MallMapStoreSerializer(stores, many=True, context={'request': request})
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
 
 
 

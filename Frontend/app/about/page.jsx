@@ -1,8 +1,10 @@
-// Addition by Om Shrivastava on 09-04-2026
-// Reason: Next.js route for About Us page
+import AboutPage from "@/features/about/ui/AboutPage";
 
-import About from "../../components/About";
+export const metadata = {
+  title: "About Us",
+  description: "Learn more about Magneto Mall, its grand architecture, signature attractions, and vision.",
+};
 
-export default function AboutPage() {
-  return <About />;
+export default function Page() {
+  return <AboutPage />;
 }

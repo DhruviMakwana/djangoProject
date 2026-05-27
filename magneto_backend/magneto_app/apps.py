@@ -103,6 +103,9 @@ class MagnetoAppConfig(AppConfig):
 
                 # Legal / Policy Module
                 'PrivacyPolicy': '12. Legal / Policy Module',
+
+                # Mall Map Module
+                'MallMapStore': '13. Mall Map Module',
             }
             
             virtual_apps = {}

@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     AboutHero,
     AboutMetric,
@@ -68,6 +69,7 @@ class Command(BaseCommand):
                 }
             ]
             for s in splits:
+                s["image_url"] = get_or_create_file(s["image_url"], "about", f"split_{s['order']}")
                 AboutSplitSection.objects.create(**s)
             self.stdout.write(self.style.SUCCESS("Created AboutSplitSection items"))
         else:
@@ -117,6 +119,8 @@ class Command(BaseCommand):
                 }
             ]
             for p in pillars:
+                p["image_url"] = get_or_create_file(p["image_url"], "about_pillars", f"pillar_img_{p['order']}")
+                p["icon"] = get_or_create_file(p["icon"], "about_pillars_icons", f"pillar_icon_{p['order']}")
                 AboutPillar.objects.create(**p)
             self.stdout.write(self.style.SUCCESS("Created AboutPillar items"))
         else:
@@ -130,6 +134,7 @@ class Command(BaseCommand):
                 {"image_url": "/images/ab-v2-g3.jpg", "alt_text": "Contemporary living space with designer furnishings", "is_tall": False, "order": 3},
             ]
             for g in gallery:
+                g["image_url"] = get_or_create_file(g["image_url"], "about_gallery", f"gallery_{g['order']}")
                 AboutGalleryImage.objects.create(**g)
             self.stdout.write(self.style.SUCCESS("Created AboutGalleryImage items"))
         else:

@@ -1,0 +1,261 @@
+"use client";
+
+import { useEffect, useMemo } from "react";
+import { useMoviesData } from "../hooks/useMoviesData";
+
+function MovieCardArticle({ m, spotlightId }) {
+  const anchor = m.id === spotlightId ? `movie-${m.id}-grid` : `movie-${m.id}`;
+  return (
+    <article className="movie-card movies-io" id={anchor} role="listitem">
+      <div className="movie-card-poster">
+        <img src={m.poster} alt={`${m.title} poster`} width={640} height={960} loading="lazy" />
+        <span className="movie-card-rating">{m.rating}</span>
+        <div className="movie-card-glow" aria-hidden="true" />
+      </div>
+      <div className="movie-card-body">
+        <div className="movie-card-meta">
+          <span className="movie-card-genre">{m.genre}</span>
+          <span className="movie-card-duration">{m.duration}</span>
+        </div>
+        <h3 className="movie-card-title">{m.title}</h3>
+        <p className="movie-card-desc">{m.synopsis}</p>
+        <div className="movie-card-times" aria-label="Showtimes">
+          {m.times.map((t, j) => (
+            <span key={t} className={`movie-time-pill${j === 0 ? " highlight" : ""}`}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="movie-card-cta-row">
+          <a href="/contact" className="movie-card-cta">
+            Book now
+          </a>
+          <a href={`#${anchor}`} className="movie-card-cta-secondary">
+            View details
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function MoviesPage() {
+  const { hero, experiences, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
+
+  const spotlight = useMemo(() => {
+    const spot = movies.find((m) => m.is_spotlight);
+    return spot ?? movies[0];
+  }, [movies]);
+
+  const marqueeItems = useMemo(() => {
+    if (marquee?.text) {
+      return marquee.text.split(" - ").map((t) => t.trim());
+    }
+    return [];
+  }, [marquee]);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nodes = document.querySelectorAll(".movies-io");
+    if (reduced) {
+      nodes.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+    );
+    nodes.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [isLoading]);
+
+  return (
+    <main className="movies-page">
+      {hero && (
+        <section className="movies-hero" aria-label="Magneto Cinemas">
+          <div className="movies-hero-bg" aria-hidden="true" />
+          <div className="movies-hero-vignette" aria-hidden="true" />
+          <div className="movies-hero-grain" aria-hidden="true" />
+          <div className="movies-hero-inner">
+            <div className="movies-hero-top">
+              <span className="movies-hero-eyebrow">{hero.eyebrow}</span>
+              <div className="movies-hero-badges" aria-label="Screen formats">
+                {(hero.formats_list || []).map((f) => (
+                  <span key={f} className="movies-hero-badge">
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <h1 className="movies-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
+            <p className="movies-hero-lead">{hero.lead}</p>
+            <div className="movies-hero-actions">
+              <a href="#now-showing" className="movies-hero-btn primary">
+                View showtimes
+              </a>
+              <a href="/contact" className="movies-hero-btn ghost">
+                Private hire
+              </a>
+            </div>
+            <ul className="movies-hero-stats" aria-label="Cinema highlights">
+              <li>
+                <strong>{hero.stat1_num}</strong>
+                <span>{hero.stat1_label}</span>
+              </li>
+              <li>
+                <strong>{hero.stat2_num}</strong>
+                <span>{hero.stat2_label}</span>
+              </li>
+              <li>
+                <strong>{hero.stat3_num}</strong>
+                <span>{hero.stat3_label}</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="movies-experience movies-io" aria-label="Premium cinema experience">
+        <div className="movies-container">
+          <header className="movies-experience-head">
+            <span className="movies-kicker-light">The experience</span>
+            <h2 className="movies-experience-title">Designed like a private screening room</h2>
+            <p className="movies-experience-lead">
+              From arrival to closing credits, every touchpoint is tuned for comfort, clarity, and a sense of occasion.
+            </p>
+          </header>
+          <ul className="movies-experience-grid">
+            {experiences.map((exp, idx) => (
+              <li key={idx}>
+                <span
+                  className="movies-exp-icon"
+                  aria-hidden="true"
+                  dangerouslySetInnerHTML={{ __html: exp.icon_svg }}
+                />
+                <h3>{exp.title}</h3>
+                <p>{exp.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="movies-body" id="now-showing">
+        <div className="movies-container">
+          <header className="movies-section-head movies-io">
+            <span className="movies-kicker">Spotlight</span>
+            <h2>Director&apos;s pick - this week only</h2>
+            <p>A limited run with programme notes from our head programmer and a signature cocktail at the lounge.</p>
+          </header>
+
+          {spotlight && (
+            <article className="movies-spotlight movies-io" id={`movie-${spotlight.id}`}>
+              <div className="movies-spotlight-media">
+                <img src={spotlight.poster} alt={`${spotlight.title} poster`} width={640} height={960} />
+                <div className="movies-spotlight-scrim" aria-hidden="true" />
+                <span className="movies-spotlight-rating">{spotlight.rating}</span>
+              </div>
+              <div className="movies-spotlight-body">
+                <span className="movies-spotlight-tag">{spotlight.genre}</span>
+                <h3 className="movies-spotlight-title">{spotlight.title}</h3>
+                <p className="movies-spotlight-meta">
+                  <span>{spotlight.duration}</span>
+                  <span className="movies-spotlight-dot" aria-hidden="true" />
+                  <span>Magneto Hall - Screen 1</span>
+                </p>
+                <p className="movies-spotlight-synopsis">{spotlight.synopsis}</p>
+                <div className="movies-spotlight-times" aria-label="Showtimes">
+                  {spotlight.times.map((t, j) => (
+                    <span key={t} className={`movie-time-pill${j === 0 ? " highlight" : ""}`}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="movies-cta-row">
+                  <a href="/contact" className="movies-btn-primary">
+                    Book now
+                  </a>
+                  <a href={`#movie-${spotlight.id}-grid`} className="movies-btn-secondary">
+                    View details
+                  </a>
+                </div>
+              </div>
+            </article>
+          )}
+        </div>
+
+        {categorySections.map((cat) => {
+          const list = movies.filter((m) => m.category === cat.slug);
+          return (
+            <section
+              key={cat.slug}
+              className={`movies-category-section movies-io${cat.useBand ? " movies-category-section--band" : ""}`}
+              id={`movies-${cat.slug}`}
+              aria-labelledby={`movies-${cat.slug}-heading`}
+            >
+              <div className="movies-container">
+                <header className="movies-category-head">
+                  <span className="movies-category-eyebrow">{cat.eyebrow}</span>
+                  <h2 id={`movies-${cat.slug}-heading`}>{cat.title}</h2>
+                  <p className="movies-category-lead">{cat.lead}</p>
+                </header>
+                <div className="movies-category-grid" role="list">
+                  {list.map((m) => (
+                    <MovieCardArticle key={`${cat.slug}-${m.id}`} m={m} spotlightId={spotlight?.id} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        })}
+
+        {marqueeItems.length > 0 && (
+          <section className="movies-marquee movies-io" aria-label="Membership">
+            <div className="movies-marquee-inner">
+              <p className="movies-marquee-text">
+                <span className="movies-marquee-group">
+                  {marqueeItems.map((item, idx) => (
+                    <span key={idx}>
+                      <span>{item}</span>
+                      {idx < marqueeItems.length - 1 && <span aria-hidden="true"> - </span>}
+                    </span>
+                  ))}
+                </span>
+                <span className="movies-marquee-group" aria-hidden="true">
+                  {marqueeItems.map((item, idx) => (
+                    <span key={idx}>
+                      <span>{item}</span>
+                      {idx < marqueeItems.length - 1 && <span aria-hidden="true"> - </span>}
+                    </span>
+                  ))}
+                </span>
+              </p>
+            </div>
+          </section>
+        )}
+
+        <div className="movies-container">
+          {cta && (
+            <section className="movies-bottom-cta movies-io" aria-label="Book with concierge">
+              <div className="movies-bottom-cta-copy">
+                <span className="movies-kicker-dark">{cta.kicker}</span>
+                <h2 dangerouslySetInnerHTML={{ __html: cta.title }} />
+                <p>{cta.text}</p>
+              </div>
+              <a href={cta.btn_link} className="movies-btn-primary movies-btn-primary--wide">
+                {cta.btn_text}
+              </a>
+            </section>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

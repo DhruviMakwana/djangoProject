@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     OfficesHero,
     OfficesStat,
@@ -67,6 +68,7 @@ class Command(BaseCommand):
                 }
             ]
             for sp in splits:
+                sp["image_url"] = get_or_create_file(sp["image_url"], "offices", f"split_{sp['order']}")
                 OfficesSplitSection.objects.create(**sp)
             self.stdout.write(self.style.SUCCESS("Created OfficesSplitSection items"))
         else:
@@ -165,6 +167,7 @@ class Command(BaseCommand):
                 }
             ]
             for st in suites:
+                st["image_url"] = get_or_create_file(st["image_url"], "offices_suites", f"suite_{st['order']}")
                 OfficesSuite.objects.create(**st)
             self.stdout.write(self.style.SUCCESS("Created OfficesSuite items"))
         else:

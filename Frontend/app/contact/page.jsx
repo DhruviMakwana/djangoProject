@@ -1,8 +1,10 @@
-// Addition by Om Shrivastava on 09-04-2026
-// Reason: Next.js route for Contact Us page
+import ContactPage from "@/features/contact/ui/ContactPage";
 
-import Contact from "../../components/Contact";
+export const metadata = {
+  title: "Contact Us",
+  description: "Get in touch with the guest services, leasing, and office management teams at Magneto Mall.",
+};
 
-export default function ContactPage() {
-  return <Contact />;
+export default function Page() {
+  return <ContactPage />;
 }

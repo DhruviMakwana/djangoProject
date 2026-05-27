@@ -233,8 +233,7 @@ class EventHighlight(models.Model):
 class FeaturedEvent(models.Model):
     title = models.CharField(max_length=200)
     tag = models.CharField(max_length=100)
-    day = models.CharField(max_length=20)
-    month = models.CharField(max_length=20)
+    event_date = models.DateTimeField(null=True, blank=True)
     time = models.CharField(max_length=100)
     description = models.TextField()
     image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
@@ -253,8 +252,7 @@ class FeaturedEvent(models.Model):
 class UpcomingEvent(models.Model):
     title = models.CharField(max_length=200)
     tag = models.CharField(max_length=100)
-    day = models.CharField(max_length=20)
-    month = models.CharField(max_length=20)
+    event_date = models.DateTimeField(null=True, blank=True)
     description = models.TextField()
     image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
@@ -1151,3 +1149,32 @@ class PrivacyPolicy(models.Model):
 
 
 
+
+
+# 39. Mall Map Store Model (Independent)
+class MallMapStore(models.Model):
+    FLOOR_CHOICES = [
+        ('ground', 'Ground Floor'),
+        ('first', 'First Floor'),
+        ('second', 'Second Floor'),
+        ('third', 'Third Floor'),
+    ]
+
+    id_code = models.CharField(max_length=50, unique=True, help_text="e.g. ground-01, first-02")
+    name = models.CharField(max_length=100)
+    category = models.CharField(max_length=100)
+    icon = models.CharField(max_length=50, default="bag", help_text="Lucide icon name or type")
+    description = models.TextField()
+    floor_id = models.CharField(max_length=50, choices=FLOOR_CHOICES)
+    block_index = models.IntegerField(help_text="Index (0-based) of the layout block on this floor.")
+    zone = models.CharField(max_length=50, default="shopping", help_text="e.g. retail, beauty, food, atrium, services, sports, gaming, etc.")
+    popular = models.BooleanField(default=False)
+    order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ['floor_id', 'block_index']
+        verbose_name = "39. Mall Map Store"
+        verbose_name_plural = "39. Mall Map Stores"
+
+    def __str__(self):
+        return f"{self.name} - Unit {self.block_index + 1} ({self.get_floor_id_display()})"

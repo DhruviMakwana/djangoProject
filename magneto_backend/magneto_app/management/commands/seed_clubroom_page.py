@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     ClubroomHero,
     ClubroomMarqueeItem,
@@ -87,6 +88,7 @@ class Command(BaseCommand):
                 }
             ]
             for fn in featured_nights:
+                fn["image_url"] = get_or_create_file(fn["image_url"], "clubroom", f"feat_{fn['order']}")
                 ClubroomFeaturedNight.objects.create(**fn)
             self.stdout.write(self.style.SUCCESS("Created ClubroomFeaturedNight items"))
         else:
@@ -126,6 +128,7 @@ class Command(BaseCommand):
                 }
             ]
             for h in highlights:
+                h["image_url"] = get_or_create_file(h["image_url"], "clubroom_hl", f"hl_{h['order']}")
                 ClubroomHighlight.objects.create(**h)
             self.stdout.write(self.style.SUCCESS("Created ClubroomHighlight items"))
         else:
@@ -145,7 +148,7 @@ class Command(BaseCommand):
                 name="Velvet Bar",
                 vibe="Cocktail lounge - main floor",
                 desc="Craft cocktails, polished service, and a warm seating mix that works for arrivals and first rounds.",
-                image_url="https://images.unsplash.com/photo-1724451344847-a66bb8a5ad70?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+                image_url=get_or_create_file("https://images.unsplash.com/photo-1724451344847-a66bb8a5ad70?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000", "clubroom_venue", "velvet_bar"),
                 order=1
             )
             ClubroomVenueItem.objects.create(
@@ -153,7 +156,7 @@ class Command(BaseCommand):
                 name="Courtyard Terrace",
                 vibe="Open air - DJ adjacent",
                 desc="An outdoor spill-out space for pre-drinks, small groups, and the kind of table service that keeps people lingering.",
-                image_url="https://images.unsplash.com/photo-1635592230877-8f2d03b8907b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+                image_url=get_or_create_file("https://images.unsplash.com/photo-1635592230877-8f2d03b8907b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000", "clubroom_venue", "courtyard_terrace"),
                 order=2
             )
 
@@ -169,7 +172,7 @@ class Command(BaseCommand):
                 name="Reserve Room",
                 vibe="Old World focus",
                 desc="A wine-forward setting for Burgundy, Piedmont, and by-the-glass pours selected by the sommelier team.",
-                image_url="https://images.unsplash.com/photo-1766267190666-5d49e5a9c2a7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+                image_url=get_or_create_file("https://images.unsplash.com/photo-1766267190666-5d49e5a9c2a7?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000", "clubroom_venue", "reserve_room"),
                 order=1
             )
             ClubroomVenueItem.objects.create(
@@ -177,7 +180,7 @@ class Command(BaseCommand):
                 name="Cellar Lounge",
                 vibe="Natural wines and late snacks",
                 desc="Low-intervention bottles, softer music, and a tucked-away feel for guests who want a slower pace.",
-                image_url="https://images.unsplash.com/photo-1739433437912-cca661ba902f?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+                image_url=get_or_create_file("https://images.unsplash.com/photo-1739433437912-cca661ba902f?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y29ja3RhaWwlMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D&ixlib=rb-4.1.0&q=60&w=3000", "clubroom_venue", "cellar_lounge"),
                 order=2
             )
 

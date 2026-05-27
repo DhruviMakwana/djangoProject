@@ -5,10 +5,10 @@
 
 /** Font sizes are SVG user units (scale with viewBox & zoom — use numeric fontSize, not px) */
 export const LABEL_TIER = {
-  xl: { fs: 7.2, maxChars: 22, wrap: 3 },
-  lg: { fs: 5.6, maxChars: 18, wrap: 3 },
-  md: { fs: 4.2, maxChars: 14, wrap: 3 },
-  sm: { fs: 3.2, maxChars: 11, wrap: 2 },
+  xl: { fs: 4.8, maxChars: 22, wrap: 3 },
+  lg: { fs: 3.8, maxChars: 18, wrap: 3 },
+  md: { fs: 3.0, maxChars: 14, wrap: 3 },
+  sm: { fs: 2.2, maxChars: 11, wrap: 2 },
 };
 
 /** Ground — L-wing + spine gap + R-wing + food / services strip */
@@ -123,44 +123,9 @@ export const LAYOUT_THIRD = [
   { x: 152, y: 102, w: 44, h: 6, tier: "sm" },
 ];
 
-/** Terrace — organic mix: turf + courts + kiosks */
-export const LAYOUT_TERRACE = [
-  { x: 8, y: 8, w: 52, h: 22, tier: "xl" },
-  { x: 64, y: 8, w: 36, h: 18, tier: "lg" },
-  { x: 104, y: 8, w: 42, h: 18, tier: "lg" },
-  { x: 150, y: 8, w: 42, h: 18, tier: "lg" },
-  { x: 8, y: 34, w: 34, h: 16, tier: "md" },
-  { x: 46, y: 34, w: 34, h: 16, tier: "md" },
-  { x: 84, y: 34, w: 34, h: 16, tier: "md" },
-  { x: 122, y: 34, w: 34, h: 16, tier: "md" },
-  { x: 160, y: 34, w: 32, h: 16, tier: "md" },
-  { x: 8, y: 54, w: 28, h: 14, tier: "sm" },
-  { x: 40, y: 54, w: 28, h: 14, tier: "sm" },
-  { x: 72, y: 54, w: 28, h: 14, tier: "sm" },
-  { x: 104, y: 54, w: 44, h: 14, tier: "md" },
-  { x: 152, y: 54, w: 40, h: 14, tier: "md" },
-  { x: 8, y: 72, w: 36, h: 14, tier: "sm" },
-  { x: 48, y: 72, w: 36, h: 14, tier: "sm" },
-  { x: 88, y: 72, w: 36, h: 14, tier: "sm" },
-  { x: 128, y: 72, w: 32, h: 14, tier: "sm" },
-  { x: 164, y: 72, w: 28, h: 14, tier: "sm" },
-  { x: 8, y: 90, w: 52, h: 10, tier: "sm" },
-  { x: 64, y: 90, w: 66, h: 10, tier: "sm" },
-  { x: 134, y: 90, w: 58, h: 10, tier: "sm" },
-];
-
-/** Fourth — services / banking (same footprint variety as third, shifted) */
-export const LAYOUT_FOURTH = LAYOUT_THIRD.map((b, i) => ({
-  ...b,
-  x: b.x + (i % 2 === 0 ? 0.5 : -0.3),
-  y: b.y + (i % 3 === 0 ? 0.4 : 0),
-}));
-
 export const LAYOUTS_BY_FLOOR = {
   ground: LAYOUT_GROUND,
   first: LAYOUT_FIRST,
   second: LAYOUT_SECOND,
   third: LAYOUT_THIRD,
-  fourth: LAYOUT_FOURTH,
-  terrace: LAYOUT_TERRACE,
 };
