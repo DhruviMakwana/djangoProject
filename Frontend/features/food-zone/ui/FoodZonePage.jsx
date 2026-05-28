@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
-import "@/app/food-zone/food-zone.css";
-import { useFoodZoneData } from "../hooks/useFoodZoneData";
+import "@/styles/academia-public-pages.css";
+import { useFoodZoneData } from "../state/useFoodZoneData";
 
 // SVG icon helpers
 const ClockIcon = () => (

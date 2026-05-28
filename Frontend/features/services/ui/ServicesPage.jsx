@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { useServicesData } from "../hooks/useServicesData";
-import "@/app/services/services.css";
+import { useServicesData } from "../state/useServicesData";
+import "@/styles/academia-public-pages.css";
 
 export default function ServicesPage() {
   const { hero, services, isLoading } = useServicesData();

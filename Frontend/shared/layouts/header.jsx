@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import "./header.css";
+import "@/styles/layout.css";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

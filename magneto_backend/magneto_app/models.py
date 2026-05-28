@@ -1173,8 +1173,27 @@ class MallMapStore(models.Model):
 
     class Meta:
         ordering = ['floor_id', 'block_index']
-        verbose_name = "39. Mall Map Store"
-        verbose_name_plural = "39. Mall Map Stores"
+        verbose_name = "13. Mall Map Store"
+        verbose_name_plural = "13. Mall Map Stores"
 
     def __str__(self):
         return f"{self.name} - Unit {self.block_index + 1} ({self.get_floor_id_display()})"
+
+
+class FloorPlan(models.Model):
+    FLOOR_CHOICES = [
+        ('ground', 'Ground Floor'),
+        ('first', 'First Floor'),
+        ('second', 'Second Floor'),
+        ('third', 'Third Floor'),
+    ]
+    floor_id = models.CharField(max_length=50, choices=FLOOR_CHOICES, unique=True)
+    image = models.FileField(upload_to='uploads/', blank=True, null=True)
+
+    class Meta:
+        verbose_name = "13. Mall Map Floor Plan"
+        verbose_name_plural = "13. Mall Map Floor Plans"
+
+    def __str__(self):
+        return f"Floor Plan - {self.get_floor_id_display()}"
+

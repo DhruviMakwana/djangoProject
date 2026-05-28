@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useFunGamesData } from "../hooks/useFunGamesData";
+import { useFunGamesData } from "../state/useFunGamesData";
 
 export default function FunGamesPage() {
   const { hero, stats, banner, features, story, passes, cta, isLoading } = useFunGamesData();

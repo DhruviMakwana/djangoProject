@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useAboutData } from "../hooks/useAboutData";
+import { useAboutData } from "../state/useAboutData";
 
 export default function AboutPage() {
   const { hero, metrics, splits, strip, pillars, gallery, cta, isLoading } = useAboutData();

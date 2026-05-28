@@ -21,7 +21,7 @@ from magneto_app.api.serializers import (
     PrivacyPolicySerializer,
     MallMapStoreSerializer
 )
-from magneto_app.models import PrivacyPolicy, MallMapStore
+from magneto_app.models import PrivacyPolicy, MallMapStore, FloorPlan
 
 
 class HomePageDataAPIView(APIView):
@@ -166,7 +166,17 @@ class MallMapDataAPIView(APIView):
     def get(self, request, *args, **kwargs):
         stores = MallMapStore.objects.all().order_by('floor_id', 'block_index')
         serializer = MallMapStoreSerializer(stores, many=True, context={'request': request})
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        
+        floor_plans = FloorPlan.objects.all()
+        plans_data = {}
+        for plan in floor_plans:
+            if plan.image:
+                plans_data[plan.floor_id] = request.build_absolute_uri(plan.image.url)
+                
+        return Response({
+            "stores": serializer.data,
+            "floor_plans": plans_data
+        }, status=status.HTTP_200_OK)
 
 
 

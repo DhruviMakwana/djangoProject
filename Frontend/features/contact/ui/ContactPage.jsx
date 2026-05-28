@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useContactData } from "../hooks/useContactData";
+import { useContactData } from "../state/useContactData";
 import { submitContactInquiry } from "../services/contact.service";
-import "@/components/Contact.css";
+import "@/styles/academia-public-pages.css";
 
 export default function ContactPage() {
   const { hero, marquee, stats, reachInfo, departments, bottomCta } = useContactData();

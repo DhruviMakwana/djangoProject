@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePrivacyData } from "../hooks/usePrivacyData";
-import "@/app/privacy/privacy.css";
+import { usePrivacyData } from "../state/usePrivacyData";
+import "@/styles/academia-public-pages.css";
 
 export default function PrivacyPage() {
   const { data, isLoading, error } = usePrivacyData();

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import './dining-carousel.css';
+import '@/styles/modern-ui.css';
 
 export default function DiningCarousel({ sectionData, items }) {
   const [activeIndex, setActiveIndex] = useState(0);

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import "./mall-map-floating.css";
+import "@/styles/layout.css";
 
 export default function MallMapFloating() {
   const pathname = usePathname();

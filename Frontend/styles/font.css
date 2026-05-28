@@ -1,0 +1,4 @@
+:root {
+  --font-heading: var(--font-playfair), serif;
+  --font-body: var(--font-karla), sans-serif;
+}

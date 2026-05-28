@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useOfficesData } from "../hooks/useOfficesData";
+import { useOfficesData } from "../state/useOfficesData";
 
 export default function OfficesPage() {
   const {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import "./floating-actions.css";
+import "@/styles/layout.css";
 
 export default function FloatingActions() {
   const [chatOpen, setChatOpen] = useState(false);

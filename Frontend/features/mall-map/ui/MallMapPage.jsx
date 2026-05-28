@@ -3,17 +3,15 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { TransformComponent, TransformWrapper, useControls } from "react-zoom-pan-pinch";
-import { useMallMapData } from "../hooks/useMallMapData";
-import MallMapFloorPlan from "./MallMapFloorPlan";
-import { MallMapShopIcon } from "@/components/mallMapIcons";
+import { useMallMapData } from "../state/useMallMapData";
+import { MallMapShopIcon } from "@/shared/utils/mallMapIcons";
 import {
   MALL_MAP_FLOORS,
   getMallPathHintD,
-} from "@/components/mallMapStores";
-import "@/components/mall-map.css";
+} from "@/shared/utils/mallMapStores";
+import "@/styles/academia-public-pages.css";
 
 const EXIT_MS = 260;
-const PREVIEW_FLOORS = MALL_MAP_FLOORS.filter((f) => f.id !== "ground");
 
 function MallMapZoomToolbar() {
   const { zoomIn, zoomOut, resetTransform } = useControls();
@@ -72,10 +70,9 @@ function MallMapZoomToolbar() {
 }
 
 export default function MallMapPage() {
-  const { storesByFloor, searchIndex, isLoading: isMapLoading } = useMallMapData();
+  const { storesByFloor, searchIndex, floorImages, isLoading: isMapLoading } = useMallMapData();
   const searchWrapRef = useRef(null);
   const transformRef = useRef(null);
-  const zoomTimer = useRef(null);
   const [floorId, setFloorId] = useState(MALL_MAP_FLOORS[0].id);
   const [canvasVisible, setCanvasVisible] = useState(true);
   const [selectedId, setSelectedId] = useState(null);
@@ -119,8 +116,14 @@ export default function MallMapPage() {
   const stores = useMemo(() => storesByFloor[floorId] ?? [], [storesByFloor, floorId]);
 
   const selectedStore = useMemo(
-    () => stores.find((s) => s.id === selectedId) ?? null,
-    [stores, selectedId]
+    () => {
+      for (const fid of Object.keys(storesByFloor)) {
+        const found = storesByFloor[fid].find((s) => s.id === selectedId);
+        if (found) return found;
+      }
+      return null;
+    },
+    [storesByFloor, selectedId]
   );
 
   const pathD = useMemo(() => {
@@ -155,7 +158,6 @@ export default function MallMapPage() {
   useEffect(() => {
     return () => {
       if (swapTimer.current) window.clearTimeout(swapTimer.current);
-      if (zoomTimer.current) window.clearTimeout(zoomTimer.current);
     };
   }, []);
 
@@ -199,24 +201,7 @@ export default function MallMapPage() {
     }
   }, [floorId]);
 
-  useEffect(() => {
-    if (zoomTimer.current) window.clearTimeout(zoomTimer.current);
-    if (!selectedStore || !canvasVisible) {
-      if (!selectedStore && transformRef.current) {
-        transformRef.current.resetTransform(420);
-      }
-      return;
-    }
-    zoomTimer.current = window.setTimeout(() => {
-      const el = document.getElementById(`mall-map-anchor-${selectedStore.id}`);
-      if (el && transformRef.current) {
-        transformRef.current.zoomToElement(el, 1.45, 520, "easeOut");
-      }
-    }, 180);
-    return () => {
-      if (zoomTimer.current) window.clearTimeout(zoomTimer.current);
-    };
-  }, [selectedStore, floorId, canvasVisible]);
+  const activeFloorImage = floorImages && floorImages[floorId];
 
   return (
     <main className="mall-map-page">
@@ -236,7 +221,7 @@ export default function MallMapPage() {
           <p className="mall-map-kicker">Magneto · The Mall</p>
           <h1 className="mall-map-hero h1">Interactive directory</h1>
           <p className="mall-map-hero-lead">
-            Explore levels with our state-of-the-art interactive vector map. Highlight zones, toggle 3D floors, and tap unit blocks for premium navigation.
+            Explore levels with our beautiful floor layouts. Pan and zoom around plans, filter sections, and view store directories instantly.
           </p>
         </div>
       </header>
@@ -320,7 +305,7 @@ export default function MallMapPage() {
         </div>
 
         <div className="mall-map-container mall-map-main-grid">
-          {/* Premium 3D Isometric Floors stack */}
+          {/* Premium Floors Stack */}
           <div className="mall-map-floors-rail">
             <div className="mall-map-stack-header">
               <span className="mall-map-stack-tag">Wayfinding</span>
@@ -368,22 +353,6 @@ export default function MallMapPage() {
               </span>
             </div>
 
-            {floorId === "ground" && (
-              <div className="mall-map-quick-levels" aria-label="Other floors">
-                {PREVIEW_FLOORS.map((f) => (
-                  <button key={f.id} type="button" className="mall-map-quick-levels__card" onClick={() => goToFloor(f.id)}>
-                    <span className="mall-map-quick-levels__svg" aria-hidden="true">
-                      <MallMapFloorPlan floorId={f.id} variant="mini" stores={[]} />
-                    </span>
-                    <span className="mall-map-quick-levels__meta">
-                      <strong>{f.label}</strong>
-                      <small>{f.shortLabel} · {f.subtitle}</small>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-
             <div
               className={`mall-map-viewport${floorId === "ground" ? " is-ground-focus" : ""}`}
               role="application"
@@ -399,7 +368,7 @@ export default function MallMapPage() {
                   ref={transformRef}
                   initialScale={1}
                   minScale={0.7}
-                  maxScale={2.2}
+                  maxScale={3}
                   limitToBounds
                   centerOnInit
                   wheel={{ step: 0.05 }}
@@ -412,24 +381,88 @@ export default function MallMapPage() {
                       <AnimatePresence mode="wait">
                         <motion.div
                           key={floorId}
-                          className="mall-map-canvas-stack"
+                          className="mall-map-canvas-stack flex items-center justify-center w-full h-full p-4"
                           initial={{ opacity: 0, scale: 0.98 }}
                           animate={{ opacity: canvasVisible ? 1 : 0, scale: canvasVisible ? 1 : 0.99 }}
                           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                           style={{ pointerEvents: canvasVisible ? "auto" : "none" }}
                         >
-                          <div className="mall-map-viewport--iso" style={{ position: "relative" }}>
-                            <div className="mall-map-grid-layer" />
-                            <MallMapFloorPlan
-                              floorId={floorId}
-                              pathD={pathD}
-                              variant="full"
-                              stores={stores}
-                              selectedId={selectedId}
-                              activeCategory={activeCategory}
-                              onSelectStore={handleSelectStore}
-                            />
-                          </div>
+                          {activeFloorImage ? (
+                            <div className="relative w-[800px] aspect-[200/110] max-w-full max-h-[440px] flex items-center justify-center">
+                              <img
+                                src={activeFloorImage}
+                                alt={`${floorMeta.label} Floor Plan`}
+                                className="w-full h-full object-fill rounded-xl shadow-md border border-zinc-200/50 dark:border-zinc-800/50"
+                                draggable={false}
+                              />
+                              {/* Clickable Unit Overlay */}
+                              <svg 
+                                viewBox="0 0 200 110" 
+                                className="absolute inset-0 w-full h-full select-none pointer-events-auto"
+                              >
+                                {stores.map((s) => {
+                                  const isSelected = selectedId === s.id;
+                                  const matchesCategory = !activeCategory || s.zone === activeCategory || s.category.toLowerCase() === activeCategory.toLowerCase();
+                                  const matchesQuery = !query || s.name.toLowerCase().includes(query.toLowerCase().trim()) || s.category.toLowerCase().includes(query.toLowerCase().trim());
+                                  const isActive = matchesCategory && matchesQuery;
+
+                                  return (
+                                    <g 
+                                      key={s.id} 
+                                      onClick={() => handleSelectStore(s)} 
+                                      className="cursor-pointer"
+                                      style={{ opacity: isActive ? 1 : 0.15, transition: "opacity 0.25s ease" }}
+                                    >
+                                      <rect
+                                        x={s.block.x}
+                                        y={s.block.y}
+                                        width={s.block.w}
+                                        height={s.block.h}
+                                        fill={isSelected ? "rgba(157, 124, 42, 0.35)" : "rgba(157, 124, 42, 0.08)"}
+                                        stroke={isSelected ? "#9d7c2a" : "rgba(157, 124, 42, 0.3)"}
+                                        strokeWidth="0.8"
+                                        className="transition-all duration-200 hover:fill-amber-500/15 hover:stroke-[#9d7c2a]"
+                                      />
+                                      <text
+                                        x={s.cx}
+                                        y={s.cy}
+                                        textAnchor="middle"
+                                        dominantBaseline="middle"
+                                        fontSize={s.block.tier === "sm" ? "2.2" : "2.8"}
+                                        className="font-semibold select-none pointer-events-none"
+                                        style={{ fill: isSelected ? "#9d7c2a" : "var(--color-text)" }}
+                                      >
+                                        {s.name.split(" ")[0]}
+                                      </text>
+                                    </g>
+                                  );
+                                })}
+                                
+                                {pathD && (
+                                  <motion.path
+                                    d={pathD}
+                                    fill="none"
+                                    stroke="#9d7c2a"
+                                    strokeWidth="1.2"
+                                    strokeDasharray="3,3"
+                                    initial={{ pathLength: 0 }}
+                                    animate={{ pathLength: 1 }}
+                                    transition={{ duration: 0.6 }}
+                                  />
+                                )}
+                              </svg>
+                            </div>
+                          ) : (
+                            <div className="flex flex-col items-center justify-center text-center p-6 bg-zinc-55/30 dark:bg-zinc-900/40 rounded-2xl border-2 border-dashed border-zinc-200/80 dark:border-zinc-800/80 w-full h-[380px]">
+                              <svg className="w-10 h-10 text-zinc-400 dark:text-zinc-600 mb-2.5 animate-pulse" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                              </svg>
+                              <h4 className="text-xs font-extrabold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1">No Floor Plan Configured</h4>
+                              <p className="text-[10px] text-zinc-400 dark:text-zinc-500 max-w-[280px]">
+                                Ask the administrator to upload a floor plan image for {floorMeta.label} in the Django admin panel.
+                              </p>
+                            </div>
+                          )}
                         </motion.div>
                       </AnimatePresence>
                     </TransformComponent>
@@ -444,7 +477,7 @@ export default function MallMapPage() {
               {selectedStore ? (
                 <motion.div
                   key={selectedStore.id}
-                  className="mall-map-panel__inner"
+                  className="mall-map-panel__inner flex flex-col h-full"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
@@ -459,19 +492,12 @@ export default function MallMapPage() {
                     <span className="mall-map-panel__icon-wrap">
                       <MallMapShopIcon type={selectedStore.icon} />
                     </span>
-                    <h3 className="mall-map-panel__title">{selectedStore.name}</h3>
+                    <h3 className="mall-map-panel__title text-zinc-800 dark:text-zinc-150">{selectedStore.name}</h3>
                   </div>
 
                   <span className="mall-map-panel__floor">{floorMeta.label} · Unit {selectedStore.id.split('-')[1]}</span>
                   <div className="mall-map-panel__divider"></div>
                   <p className="mall-map-panel__desc">{selectedStore.description}</p>
-                  
-                  <div className="mall-map-panel__hint">
-                    <div className="mall-map-panel__hint-line"></div>
-                    <p className="mall-map-panel__desc">
-                      Directions loaded. An animated pathway has been drawn on the map. Find your way starting from the primary floor elevator corridor.
-                    </p>
-                  </div>
                 </motion.div>
               ) : (
                 <motion.div

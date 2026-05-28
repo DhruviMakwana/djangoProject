@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { useMoviesData } from "../hooks/useMoviesData";
+import { useMoviesData } from "../state/useMoviesData";
 
 function MovieCardArticle({ m, spotlightId }) {
   const anchor = m.id === spotlightId ? `movie-${m.id}-grid` : `movie-${m.id}`;

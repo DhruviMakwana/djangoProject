@@ -106,6 +106,7 @@ class MagnetoAppConfig(AppConfig):
 
                 # Mall Map Module
                 'MallMapStore': '13. Mall Map Module',
+                'FloorPlan': '13. Mall Map Module',
             }
             
             virtual_apps = {}

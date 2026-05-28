@@ -1,4 +1,13 @@
 @import "tailwindcss";
+@import "./colors.css";
+@import "./color.css";
+@import "./sizes.css";
+@import "./font.css";
+@import "./fonts.css";
+@import "./layout.css";
+@import "./modern-ui.css";
+@import "./academia-public-pages.css";
+@import "./faq.css";
 
 :root {
   --color-bg: #ffffff;

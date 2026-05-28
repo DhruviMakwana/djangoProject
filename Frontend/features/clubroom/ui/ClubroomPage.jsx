@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useClubroomData } from "../hooks/useClubroomData";
+import { useClubroomData } from "../state/useClubroomData";
 
 export default function ClubroomPage() {
   const {

@@ -1,10 +1,10 @@
 "use client";
 
 import React from 'react';
-import '@/app/page.css';
-import DiningCarousel from '@/components/DiningCarousel';
-import HeroImageSlider from '@/components/HeroImageSlider';
-import { useHomeData } from '../hooks/useHomeData';
+import '@/styles/app.css';
+import DiningCarousel from '@/shared/components/DiningCarousel';
+import HeroImageSlider from '@/shared/components/HeroImageSlider';
+import { useHomeData } from '../state/useHomeData';
 
 export default function HomePage() {
   const {

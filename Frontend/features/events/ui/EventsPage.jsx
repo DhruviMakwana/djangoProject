@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useEventsData } from "../hooks/useEventsData";
+import { useEventsData } from "../state/useEventsData";
 
 export default function EventsPage() {
   const { isLoading, hero, highlights, featured, upcoming } = useEventsData();

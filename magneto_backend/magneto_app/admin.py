@@ -67,7 +67,8 @@ from .models import (
     ContactDepartment,
     ContactBottomCta,
     PrivacyPolicy,
-    MallMapStore
+    MallMapStore,
+    FloorPlan
 )
 
 
@@ -470,3 +471,9 @@ class MallMapStoreAdmin(admin.ModelAdmin):
     list_editable = ['order', 'popular']
     list_filter = ['floor_id', 'category', 'zone', 'popular']
     search_fields = ['name', 'category', 'id_code', 'description']
+
+
+@admin.register(FloorPlan)
+class FloorPlanAdmin(admin.ModelAdmin):
+    list_display = ['floor_id', 'image']
+

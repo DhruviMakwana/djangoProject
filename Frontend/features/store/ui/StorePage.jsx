@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useStoreData } from "../hooks/useStoreData";
-import "@/app/store/store.css";
+import { useStoreData } from "../state/useStoreData";
+import "@/styles/academia-public-pages.css";
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 24 24" strokeWidth="2.5">

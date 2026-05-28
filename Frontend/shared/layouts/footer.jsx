@@ -2,7 +2,7 @@
 // Reason: Footer links to About and Contact routes
 
 import Link from "next/link";
-import styles from './Footer.module.css';
+import styles from "@/styles/Footer.module.css";
 
 export default function Footer() {
   return (

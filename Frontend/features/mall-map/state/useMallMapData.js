@@ -1,11 +1,17 @@
 import { useState, useEffect, useMemo } from "react";
 import { loadMallMapPage } from "../services/mall-map.service";
-import { LAYOUTS_BY_FLOOR } from "@/components/mallMapLayouts";
-import { centerOf } from "@/components/mallMapBlocks";
+import { LAYOUTS_BY_FLOOR } from "@/shared/utils/mallMapLayouts";
+import { centerOf } from "@/shared/utils/mallMapBlocks";
 import { devConsoleError } from "@/core/utils/devLog";
 
 export function useMallMapData() {
   const [allStores, setAllStores] = useState([]);
+  const [floorImages, setFloorImages] = useState({
+    ground: null,
+    first: null,
+    second: null,
+    third: null,
+  });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -13,7 +19,17 @@ export function useMallMapData() {
     setIsLoading(true);
     loadMallMapPage()
       .then((data) => {
-        setAllStores(data);
+        if (data && data.stores) {
+          setAllStores(data.stores);
+          if (data.floor_plans) {
+            setFloorImages((prev) => ({
+              ...prev,
+              ...data.floor_plans,
+            }));
+          }
+        } else {
+          setAllStores(data || []);
+        }
         setIsLoading(false);
       })
       .catch((err) => {
@@ -116,6 +132,7 @@ export function useMallMapData() {
     allStores,
     storesByFloor,
     searchIndex,
+    floorImages,
     isLoading,
     error,
   };
