@@ -1,0 +1,111 @@
+/**
+ * Avinash Magneto Mall — Corporate Identity Guidelines
+ * Source: Corporate Identity Guidelines (2).pdf
+ *
+ * Palette (CMYK → hex):
+ *   Orange  C0 M75 Y100 K0  → #f26522
+ *   Teal    C78 M10 Y40 K0  → #00a9a6
+ *   Purple  C60 M90 Y0 K0   → #7f3f98
+ *   Blue    C85 M50 Y0 K0   → #1c75bc
+ *   Navy    C100 M95 Y0 K0  → #2b3990
+ *
+ * Typography: Avenir Black (headlines/logo), Avenir Roman (body)
+ */
+
+:root {
+  /* Official brand palette */
+  --brand-orange: #f26522;
+  --brand-teal: #00a9a6;
+  --brand-purple: #7f3f98;
+  --brand-blue: #1c75bc;
+  --brand-navy: #2b3990;
+  --brand-yellow: #ffd100;
+
+  /* PDF p.5–6 — full-strength gradients (hero bands, loaders) */
+  --brand-gradient-horizontal: linear-gradient(
+    90deg,
+    var(--brand-orange) 0%,
+    var(--brand-teal) 25%,
+    var(--brand-purple) 50%,
+    var(--brand-blue) 75%,
+    var(--brand-navy) 100%
+  );
+  --brand-gradient-vertical: linear-gradient(
+    180deg,
+    var(--brand-orange) 0%,
+    var(--brand-teal) 25%,
+    var(--brand-purple) 50%,
+    var(--brand-blue) 75%,
+    var(--brand-navy) 100%
+  );
+
+  /* Brand gradients (coloured backgrounds — PDF p.6) */
+  --brand-gradient: var(--brand-gradient-horizontal);
+
+  /* PDF p.6 — two-colour horizontal gradients */
+  --brand-h-purple-orange: linear-gradient(90deg, var(--brand-purple) 0%, var(--brand-orange) 100%);
+  --brand-h-teal-navy: linear-gradient(90deg, var(--brand-teal) 0%, var(--brand-navy) 100%);
+  --brand-h-navy-purple: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-purple) 100%);
+  --brand-h-orange-teal: linear-gradient(90deg, var(--brand-orange) 0%, var(--brand-teal) 100%);
+  --brand-h-navy-orange: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-orange) 100%);
+
+  /* PDF p.6 — two-colour vertical gradients */
+  --brand-v-orange-purple: linear-gradient(180deg, var(--brand-orange) 0%, var(--brand-purple) 100%);
+  --brand-v-teal-navy: linear-gradient(180deg, var(--brand-teal) 0%, var(--brand-navy) 100%);
+  --brand-v-purple-navy: linear-gradient(180deg, var(--brand-purple) 0%, var(--brand-navy) 100%);
+  --brand-v-orange-teal: linear-gradient(180deg, var(--brand-orange) 0%, var(--brand-teal) 100%);
+  --brand-v-orange-navy: linear-gradient(180deg, var(--brand-orange) 0%, var(--brand-navy) 100%);
+
+  /* PDF reference sheet — row 3 & 4 (blue ↔ purple, orange ↔ blue) */
+  --brand-h-blue-purple: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-purple) 100%);
+  --brand-h-orange-blue: linear-gradient(90deg, var(--brand-orange) 0%, var(--brand-blue) 100%);
+  --brand-v-blue-purple: linear-gradient(180deg, var(--brand-blue) 0%, var(--brand-purple) 100%);
+  --brand-v-orange-blue: linear-gradient(180deg, var(--brand-orange) 0%, var(--brand-blue) 100%);
+
+  /* PDF reference — row 3 (medium purple → deep purple / navy) */
+  --brand-purple-light: #9954a8;
+  --brand-h-purple-indigo: linear-gradient(
+    90deg,
+    var(--brand-purple-light) 0%,
+    var(--brand-purple) 55%,
+    var(--brand-navy) 100%
+  );
+  --brand-v-purple-indigo: linear-gradient(
+    180deg,
+    var(--brand-purple-light) 0%,
+    var(--brand-purple) 50%,
+    var(--brand-navy) 100%
+  );
+
+  /* Semantic UI tokens */
+  --color-primary: var(--brand-orange);
+  --color-primary-hover: #d9561d;
+  --color-secondary: var(--brand-teal);
+  --color-accent: var(--brand-purple);
+  --color-link: var(--brand-blue);
+
+  --color-bg: #ffffff;
+  --color-text: #1e2a5e;
+  --color-text-muted: #5a6294;
+  --color-title-text: var(--brand-navy);
+  --color-pearl: var(--brand-navy);
+
+  /* Legacy aliases used across page stylesheets */
+  --color-gold: var(--brand-orange);
+  --color-gold-hover: var(--color-primary-hover);
+  --color-gold-soft: rgba(242, 101, 34, 0.14);
+  --color-gold-light: #ffb380;
+  --color-gold-highlight: #ffd4b8;
+
+  --color-theatre-red: var(--brand-purple);
+  --color-theatre-red-deep: #5a2d6e;
+  --color-theatre-burgundy: var(--brand-purple);
+  --color-theatre-cream: #ffffff;
+  --color-theatre-velvet: var(--brand-navy);
+
+  --color-border: rgba(43, 57, 144, 0.1);
+  --color-header-bg: #ffffff;
+  --color-header-shadow: rgba(43, 57, 144, 0.08);
+  --color-card-shadow: rgba(43, 57, 144, 0.1);
+  --color-dining-bg: #ffffff;
+}

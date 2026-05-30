@@ -37,7 +37,7 @@ export default function FunGamesPage() {
   }
 
   return (
-    <main className="fun-page">
+    <main className={`fun-page ${!hero ? "no-hero" : ""}`}>
       {hero && (
         <section className="fun-hero" aria-label="Fun and Games at Magneto">
           <div className="fun-hero-bg" aria-hidden="true" />

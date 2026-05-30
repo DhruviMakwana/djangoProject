@@ -1,21 +1,9 @@
-import Image from "next/image";
+import MagnetoLoader from "@/shared/components/MagnetoLoader";
 
 export default function Loading() {
   return (
-    <main className="page-loader" aria-busy="true" aria-live="polite">
-      <div className="page-loader__panel">
-        <div className="page-loader__logo-wrap">
-          <Image
-            src="/download.gif"
-            alt="Magneto Mall"
-            width={120}
-            height={180}
-            unoptimized
-            priority
-            className="page-loader__logo"
-          />
-        </div>
-      </div>
+    <main className="magneto-loader-route" aria-busy="true" aria-live="polite">
+      <MagnetoLoader variant="compact" label="Loading page" />
     </main>
   );
 }

@@ -52,7 +52,7 @@ export default function FoodZonePage() {
   }
 
   return (
-    <main className="food-zone-page">
+    <main className={`food-zone-page ${!hero ? "no-hero" : ""}`}>
       {/* CINEMATIC HERO */}
       {hero && (
         <section className="food-zone-hero">

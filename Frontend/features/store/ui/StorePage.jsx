@@ -53,7 +53,7 @@ export default function StorePage() {
   }
 
   return (
-    <main className="store-page">
+    <main className={`store-page ${!hero ? "no-hero" : ""}`}>
       {/* DARK EDITORIAL HERO */}
       {hero && (
         <section className="store-hero">

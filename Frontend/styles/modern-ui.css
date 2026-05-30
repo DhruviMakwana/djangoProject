@@ -60,7 +60,7 @@
 }
 
 .dining-title {
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-heading);
   font-size: 3.5rem;
   font-weight: 800;
   line-height: 1.1;
@@ -136,7 +136,7 @@
 }
 
 .dining-section-title {
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-heading);
   font-size: 4rem;
   color: var(--color-title-text) !important;
   font-weight: 800;
@@ -262,7 +262,7 @@
   font-size: 15px;
   font-weight: 700;
   color: var(--color-title-text) !important;
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -1,7 +1,1 @@
-:root {
-  --color-theatre-red: #9b1c3a;
-  --color-theatre-red-deep: #5c0f22;
-  --color-theatre-burgundy: #6d1528;
-  --color-theatre-cream: #fff8f4;
-  --color-theatre-velvet: #2a0a14;
-}
+@import "./brand.css";

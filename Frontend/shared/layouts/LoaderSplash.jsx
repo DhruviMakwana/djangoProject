@@ -1,38 +1,35 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import MagnetoLoader from "../components/MagnetoLoader";
+
+const SPLASH_MS = 1400;
+const FADE_MS = 450;
 
 export default function LoaderSplash() {
-  const [visible, setVisible] = useState(true);
+  const [phase, setPhase] = useState("visible");
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setVisible(false);
-    }, 30);
+    const fadeTimer = window.setTimeout(() => setPhase("exiting"), SPLASH_MS);
+    const hideTimer = window.setTimeout(() => setPhase("hidden"), SPLASH_MS + FADE_MS);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
   }, []);
 
-  if (!visible) {
+  if (phase === "hidden") {
     return null;
   }
 
   return (
-    <div className="page-loader page-loader--overlay" aria-busy="true" aria-live="polite">
-      <div className="page-loader__panel">
-        <div className="page-loader__logo-wrap">
-          <Image
-            src="/download.gif"
-            alt="Magneto Mall"
-            width={220}
-            height={220}
-            unoptimized
-            priority
-            className="page-loader__logo"
-          />
-        </div>
-      </div>
+    <div
+      className={`magneto-loader-overlay magneto-loader-overlay--splash magneto-loader-overlay--${phase}`}
+      aria-busy="true"
+      aria-live="polite"
+    >
+      <MagnetoLoader variant="full" label="Welcome to Magneto Mall" />
     </div>
   );
 }

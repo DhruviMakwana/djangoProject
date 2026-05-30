@@ -12,8 +12,10 @@ export default function Footer() {
         {/* BRAND & SOCIAL */}
         <div className={styles['footer-brand']}>
           <div className={styles['brand-logo-container']}>
-            <img src="/logo.png" alt="logo" className={styles['brand-logo']} />
-            {/* <h2 className={styles['brand-name']}>Magneto Mall</h2> */}
+            <a href="/" className={styles['brand-lockup']} aria-label="Magneto Mall home">
+              <img src="/brand/logo-mark.png" alt="" className={styles['brand-lockup-mark']} width={40} height={40} />
+              <span className={styles['brand-lockup-wordmark']}>Magneto Mall</span>
+            </a>
           </div>
           <p className={styles['brand-desc']}>
             Experience the ultimate shopping and entertainment destination. Modern, vibrant, and designed for you.

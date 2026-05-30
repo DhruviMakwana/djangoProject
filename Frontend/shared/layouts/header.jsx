@@ -30,9 +30,12 @@ export default function Header() {
           <a href="/movies">Movie </a>
         </div>
 
-        {/* CENTER LOGO */}
+        {/* CENTER LOGO — Corporate Identity Guidelines: mark + wordmark, Avenir Black */}
         <div className="nav-center">
-          <img src="/logo.png" alt="logo" />
+          <a href="/" className="brand-lockup" aria-label="Magneto Mall home">
+            <img src="/brand/logo-mark.png" alt="" className="brand-lockup__mark" width={48} height={48} />
+            <span className="brand-lockup__wordmark">Magneto Mall</span>
+          </a>
         </div>
 
         {/* RIGHT (Desktop) */}

@@ -219,7 +219,7 @@ export default function MallMapPage() {
       <header className="mall-map-hero">
         <div className="mall-map-container mall-map-hero-inner">
           <p className="mall-map-kicker">Magneto · The Mall</p>
-          <h1 className="mall-map-hero h1">Interactive directory</h1>
+          <h1 className="mall-map-hero-title">Interactive directory</h1>
           <p className="mall-map-hero-lead">
             Explore levels with our beautiful floor layouts. Pan and zoom around plans, filter sections, and view store directories instantly.
           </p>
@@ -419,9 +419,9 @@ export default function MallMapPage() {
                                         width={s.block.w}
                                         height={s.block.h}
                                         fill={isSelected ? "rgba(157, 124, 42, 0.35)" : "rgba(157, 124, 42, 0.08)"}
-                                        stroke={isSelected ? "#9d7c2a" : "rgba(157, 124, 42, 0.3)"}
+                                        stroke={isSelected ? "#f26522" : "rgba(242, 101, 34, 0.3)"}
                                         strokeWidth="0.8"
-                                        className="transition-all duration-200 hover:fill-amber-500/15 hover:stroke-[#9d7c2a]"
+                                        className="transition-all duration-200 hover:fill-orange-500/15 hover:stroke-[#f26522]"
                                       />
                                       <text
                                         x={s.cx}
@@ -430,7 +430,7 @@ export default function MallMapPage() {
                                         dominantBaseline="middle"
                                         fontSize={s.block.tier === "sm" ? "2.2" : "2.8"}
                                         className="font-semibold select-none pointer-events-none"
-                                        style={{ fill: isSelected ? "#9d7c2a" : "var(--color-text)" }}
+                                        style={{ fill: isSelected ? "#f26522" : "var(--color-text)" }}
                                       >
                                         {s.name.split(" ")[0]}
                                       </text>
@@ -442,7 +442,7 @@ export default function MallMapPage() {
                                   <motion.path
                                     d={pathD}
                                     fill="none"
-                                    stroke="#9d7c2a"
+                                    stroke="#f26522"
                                     strokeWidth="1.2"
                                     strokeDasharray="3,3"
                                     initial={{ pathLength: 0 }}

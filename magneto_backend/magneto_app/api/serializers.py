@@ -71,6 +71,21 @@ from magneto_app.models import (
 )
 
 
+def _get_svg_or_url(obj_field, context):
+    if obj_field:
+        if obj_field.name.lower().endswith('.svg'):
+            try:
+                with open(obj_field.path, 'r', encoding='utf-8') as f:
+                    return f.read()
+            except Exception:
+                pass
+        request = context.get('request')
+        if request:
+            return request.build_absolute_uri(obj_field.url)
+        return obj_field.url
+    return None
+
+
 class HeroSectionHomeSerializer(serializers.ModelSerializer):
     class Meta:
         model = HeroSectionHome
@@ -163,9 +178,14 @@ class NewsletterSectionSerializer(serializers.ModelSerializer):
 
 
 class NewsletterMarqueeItemSerializer(serializers.ModelSerializer):
+    icon = serializers.SerializerMethodField()
+
     class Meta:
         model = NewsletterMarqueeItem
         fields = '__all__'
+
+    def get_icon(self, obj):
+        return _get_svg_or_url(obj.icon, self.context)
 
 
 class NewsletterSubscriberSerializer(serializers.ModelSerializer):
@@ -271,9 +291,14 @@ class ServiceHeroSerializer(serializers.ModelSerializer):
 
 
 class ServiceItemSerializer(serializers.ModelSerializer):
+    icon = serializers.SerializerMethodField()
+
     class Meta:
         model = ServiceItem
         fields = '__all__'
+
+    def get_icon(self, obj):
+        return _get_svg_or_url(obj.icon, self.context)
 
 
 class AboutHeroSerializer(serializers.ModelSerializer):
@@ -312,6 +337,7 @@ class AboutStripSerializer(serializers.ModelSerializer):
 
 class AboutPillarSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
+    icon = serializers.SerializerMethodField()
 
     class Meta:
         model = AboutPillar
@@ -324,6 +350,9 @@ class AboutPillarSerializer(serializers.ModelSerializer):
                 return request.build_absolute_uri(obj.image_url.url)
             return obj.image_url.url
         return None
+
+    def get_icon(self, obj):
+        return _get_svg_or_url(obj.icon, self.context)
 
 
 class AboutGalleryImageSerializer(serializers.ModelSerializer):

@@ -1,9 +1,1 @@
-:root {
-  --color-bg: #ffffff;
-  --color-text: #3d2b1f;
-  --color-text-muted: #6b5a4d;
-  --color-gold: #9d7c2a;
-  --color-gold-hover: #735a1e;
-  --color-pearl: #18181b;
-  --color-title-text: #4a2e1b;
-}
+@import "./brand.css";

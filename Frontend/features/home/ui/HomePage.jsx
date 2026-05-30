@@ -172,7 +172,7 @@ export default function HomePage() {
               <span className="luxury-badge-pill">✨ {iconicSection.tag || "Curated Collection"}</span>
             </div>
             <h2 className="luxury-section-heading">
-              World-Class Brands <span className="gold-accent">.</span>
+              World-Class Brands <span className="gold-accent"></span>
             </h2>
             <p className="brands-subtitle">
               {iconicSection.subtitle}
@@ -282,7 +282,7 @@ export default function HomePage() {
               <span className="luxury-badge-pill">🌟 {extraSection.tag || "Immersive World"}</span>
             </div>
             <h2 className="luxury-section-heading">
-              Signature Attractions <span className="gold-accent">.</span>
+              Signature Attractions <span className="gold-accent"></span>
             </h2>
             <div className="glowing-divider-line">
               <div className="glow-dot"></div>
