@@ -2362,7 +2362,7 @@ h6 {
   font-weight: 700;
   letter-spacing: 5px;
   text-transform: uppercase;
-  color: var(--color-gold);
+  color: white !important;
 }
 
 .about-hero-pill {
@@ -2755,7 +2755,12 @@ h6 {
 .about-strip-inner {
   position: relative;
   z-index: 1;
-  max-width: 36rem;
+  max-width: calc(36rem + 2 * var(--site-gutter-x, clamp(2rem, 5vw, 4rem)));
+  margin-left: 0;
+  margin-right: auto;
+  padding-left: var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  padding-right: var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  box-sizing: border-box;
 }
 
 .about-strip-title {
@@ -5120,8 +5125,7 @@ body.dark-mode .theme-toggle-btn {
 /* —— GRADIENT HORIZONTAL (left → right) —— */
 .site-page-shell[data-brand-page="home"],
 body[data-brand-page="home"] {
-  /* Row 1: purple → orange */
-  --brand-page-background: var(--brand-h-purple-orange);
+  --brand-page-background: #ffffff;
 }
 
 .site-page-shell[data-brand-page="store"],
@@ -5269,6 +5273,10 @@ body.dark-mode .site-page-shell .home-main.dark-mode {
 @import "./brand-solid-pages.css";
 @import "./brand-store-page.css";
 @import "./brand-food-zone-page.css";
+@import "./brand-services-page.css";
 @import "./brand-home-events-banners.css";
+@import "./brand-home-page.css";
 @import "./brand-page-heroes.css";
 @import "./brand-privacy-page.css";
+@import "./brand-clubroom-page.css";
+@import "./brand-about-page.css";

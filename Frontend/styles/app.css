@@ -148,7 +148,8 @@ body.dark-mode, main.home-main.dark-mode {
   font-size: clamp(3.2rem, 6.5vw, 5.5rem);
   font-weight: 900;
   line-height: 1.1;
-  color: #ffffff !important;
+  color: var(--color-title-text, #2b3990) !important;
+  -webkit-text-fill-color: var(--color-title-text, #2b3990) !important;
   margin-bottom: 30px;
   letter-spacing: -1.5px;
 }
@@ -161,7 +162,7 @@ body.dark-mode, main.home-main.dark-mode {
   margin-bottom: 45px;
 }
 
-.site-page-shell .hero-split .hero-subtitle {
+.site-page-shell:not([data-brand-page="home"]) .hero-split .hero-subtitle {
   color: rgba(255, 255, 255, 0.9) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
 }
@@ -1365,13 +1366,15 @@ body.dark-mode, main.home-main.dark-mode {
 
 /* ================= VIDEO SHOWCASE ================= */
 .video-showcase-section {
-  max-width: 1500px;
+  max-width: var(--site-content-max, 1400px);
+  width: min(var(--site-content-max, 1400px), calc(100% - 2 * var(--site-gutter-x, clamp(2rem, 5vw, 4rem))));
   margin: 0 auto;
-  padding: 30px 60px 10px;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 clamp(1rem, 2vw, 1.5rem);
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 40px;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
+  box-sizing: border-box;
 }
 
 .video-showcase-copy {
@@ -1426,8 +1429,8 @@ body.dark-mode, main.home-main.dark-mode {
 /* ================= NEWSLETTER ================= */
 /* Match .dining-layout column edge */
 .newsletter-section {
-  width: min(1500px, calc(100% - 120px));
-  max-width: 1500px;
+  width: min(var(--site-content-max, 1400px), calc(100% - 2 * var(--site-gutter-x, clamp(2rem, 5vw, 4rem))));
+  max-width: var(--site-content-max, 1400px);
   margin: 0 auto;
   padding: 20px 0 30px;
   box-sizing: border-box;
@@ -1587,7 +1590,7 @@ body.dark-mode, main.home-main.dark-mode {
 @media (max-width: 1100px) {
   .video-showcase-section {
     grid-template-columns: 1fr;
-    padding-inline: 30px;
+    padding-inline: 0;
   }
 
   .newsletter-card {
@@ -1600,17 +1603,18 @@ body.dark-mode, main.home-main.dark-mode {
 }
 
 @media (max-width: 1200px) {
-  .newsletter-section {
-    padding-left: 30px;
-    padding-right: 30px;
+  .site-page-shell[data-brand-page="home"] .newsletter-section {
+    width: var(--site-column-width) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 }
 
 @media (max-width: 680px) {
   .video-showcase-section,
-  .newsletter-section {
-    padding-left: 20px;
-    padding-right: 20px;
+  .site-page-shell[data-brand-page="home"] .newsletter-section {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 
   .newsletter-card {

@@ -6,6 +6,7 @@ import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import AboutPillarCard from "./AboutPillarCard";
 
 export default function AboutPage() {
   const { hero, metrics, splits, strip, pillars, gallery, cta, isLoading } = useAboutData();
@@ -77,8 +78,8 @@ export default function AboutPage() {
             <h1 className="about-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
             <p className="about-hero-lead">{hero.lead}</p>
             <div className="about-hero-actions">
-              <a href="/contact" className="about-hero-btn about-hero-btn--primary">
-                Contact us
+              <a href={hero.btn1_link || "/contact"} className="about-hero-btn about-hero-btn--primary">
+                {hero.btn1_text || "Contact us"}
               </a>
             </div>
           </div>
@@ -90,9 +91,9 @@ export default function AboutPage() {
           <div className="about-container">
             <ul className="about-metrics-grid">
               {metrics.map((m) => (
-                <li key={m.id} className="about-metric">
-                  <span className="about-metric-value">{m.value}</span>
-                  <span className="about-metric-label">{m.label}</span>
+                <li key={m.id} className="about-lux-metric about-io">
+                  <span className="about-lux-metric__value">{m.value}</span>
+                  <span className="about-lux-metric__label">{m.label}</span>
                 </li>
               ))}
             </ul>
@@ -166,26 +167,14 @@ export default function AboutPage() {
             </header>
             <ul className="about-pillars">
               {pillars.map((p, idx) => (
-                <li key={p.id || idx} className="about-pillar about-io">
-                  <div className="about-pillar-media">
-                    <img src={resolveImageUrl(p.img_url || p.image_url || p.image, "about", idx)} alt="" loading="lazy" />
-                    <div className="about-pillar-icon" aria-hidden="true">
-                      {p.icon ? (
-                        p.icon.trim().startsWith("<svg") ? (
-                          <span dangerouslySetInnerHTML={{ __html: p.icon }} />
-                        ) : (
-                          <img src={p.icon} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                        )
-                      ) : (
-                        p.icon_fallback
-                      )}
-                    </div>
-                  </div>
-                  <div className="about-pillar-body">
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                  </div>
-                </li>
+                <AboutPillarCard
+                  key={p.id || idx}
+                  image={resolveImageUrl(p.img_url || p.image_url || p.image, "about", idx)}
+                  title={p.title}
+                  description={p.text}
+                  icon={p.icon}
+                  iconFallback={p.icon_fallback}
+                />
               ))}
             </ul>
           </div>

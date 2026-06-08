@@ -6,6 +6,7 @@ import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import ClubShowcaseCard from "./ClubShowcaseCard";
 
 export default function ClubroomPage() {
   const {
@@ -68,12 +69,12 @@ export default function ClubroomPage() {
     kicker: sec.kicker,
     title: sec.title,
     lead: sec.lead,
-    items: (sec.items || []).map(v => ({
+    items: (sec.items || []).map((v, vIdx) => ({
       id: v.id,
       name: v.name,
       vibe: v.vibe,
       desc: v.desc,
-      image: v.img_url
+      image: resolveImageUrl(v.img_url, "clubroom", vIdx + 4),
     }))
   })) : [];
   const displayCta = cta;
@@ -156,20 +157,14 @@ export default function ClubroomPage() {
             )}
             <ul className="club-featured-grid">
               {displayFeatured.map((f) => (
-                <li key={f.id} className="club-feature-card club-io">
-                  <div className="club-feature-media">
-                    <img src={f.image} alt="" width={1000} height={667} loading="lazy" />
-                    <div className="club-feature-scrim" aria-hidden="true" />
-                  </div>
-                  <div className="club-feature-body">
-                    <span className="club-feature-tag">{f.tag}</span>
-                    <h3>{f.title}</h3>
-                    <p>{f.desc}</p>
-                    <a href="/contact" className="club-feature-cta">
-                      Enquire -&gt;
-                    </a>
-                  </div>
-                </li>
+                <ClubShowcaseCard
+                  key={f.id}
+                  image={f.image}
+                  tag={f.tag}
+                  title={f.title}
+                  description={f.desc}
+                  ctaLabel="Enquire"
+                />
               ))}
             </ul>
           </div>
@@ -188,15 +183,14 @@ export default function ClubroomPage() {
             )}
             <ul className="club-highlight-grid">
               {displayHighlights.map((h, idx) => (
-                <li key={`${h.title}-${idx}`} className="club-highlight-card club-io">
-                  <div className="club-highlight-media">
-                    <img src={h.image} alt="" width={900} height={600} loading="lazy" />
-                  </div>
-                  <div className="club-highlight-body">
-                    <h3>{h.title}</h3>
-                    <p>{h.text}</p>
-                  </div>
-                </li>
+                <ClubShowcaseCard
+                  key={`${h.title}-${idx}`}
+                  image={h.image}
+                  tag={displayHighlightsHeader?.kicker || "Included"}
+                  title={h.title}
+                  description={h.text}
+                  ctaLabel="Enquire"
+                />
               ))}
             </ul>
           </div>
@@ -215,20 +209,14 @@ export default function ClubroomPage() {
                 </header>
                 <ul className={`club-venue-grid club-venue-grid--${sec.items.length}`}>
                   {sec.items.map((v) => (
-                    <li key={v.id} className="club-venue-card club-io">
-                      <div className="club-venue-media">
-                        <img src={v.image} alt="" width={800} height={600} loading="lazy" />
-                        <div className="club-venue-glow" aria-hidden="true" />
-                      </div>
-                      <div className="club-venue-body">
-                        <span className="club-venue-vibe">{v.vibe}</span>
-                        <h3>{v.name}</h3>
-                        <p>{v.desc}</p>
-                        <a href="/contact" className="club-venue-cta">
-                          Book this room
-                        </a>
-                      </div>
-                    </li>
+                    <ClubShowcaseCard
+                      key={v.id}
+                      image={v.image}
+                      tag={v.vibe}
+                      title={v.name}
+                      description={v.desc}
+                      ctaLabel="Book this room"
+                    />
                   ))}
                 </ul>
               </div>

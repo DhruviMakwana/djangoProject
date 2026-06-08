@@ -14,7 +14,7 @@
 /* Page shells — solid backgrounds only */
 .site-page-shell[data-brand-page="home"],
 body[data-brand-page="home"] {
-  --brand-page-background: var(--brand-surface-purple);
+  --brand-page-background: #ffffff;
 }
 
 .site-page-shell[data-brand-page="about"],
@@ -129,9 +129,10 @@ body[data-brand-page] {
   -webkit-text-fill-color: #ffffff !important;
 }
 
-/* Services / privacy / mall-map — white page, purple headings */
-.site-page-shell[data-brand-page="services"] h1,
-.site-page-shell[data-brand-page="services"] h2,
+/* Services / privacy / mall-map — purple headings (exclude hero banners) */
+.site-page-shell[data-brand-page="services"] :not(.services-hero) h1,
+.site-page-shell[data-brand-page="services"] :not(.services-hero) h2,
+.site-page-shell[data-brand-page="services"] .services-grid h3,
 .site-page-shell[data-brand-page="privacy"] h1,
 .site-page-shell[data-brand-page="privacy"] h2,
 .site-page-shell[data-brand-page="mall-map"] h1,

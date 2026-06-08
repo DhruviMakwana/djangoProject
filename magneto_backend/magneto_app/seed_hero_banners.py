@@ -1,5 +1,5 @@
 """Populate hero banner_image_url from site assets when the admin field is empty."""
-from magneto_app.mall_photos import ATRIUM_PVR, EXTERIOR, FUN_TIMEZONE
+from magneto_app.mall_photos import ATRIUM_PVR, EXTERIOR, FUN_TIMEZONE, HOME_HERO_1
 from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     AboutHero,
@@ -21,6 +21,7 @@ FOOD_ZONE_BANNER = f"{PPT}/slide07_1.png"
 STORE_BANNER = f"{PPT}/slide08_1.jpg"
 EVENTS_BANNER = f"{PPT}/slide09_1.jpg"
 OFFICES_BANNER = f"{OFFICIAL}/offices-gallery-07.jpg"
+MALL_EXTERIOR_HERO = HOME_HERO_1
 
 
 def _media(path, category, name):
@@ -45,6 +46,8 @@ def ensure_demo_page_banners(stdout, style):
         (StoreHero, STORE_BANNER, "store", "slide08_1", "Store -> slide08 jewellery", True),
         (FunGamesHero, FUN_TIMEZONE, "fun_games", "hero_banner", "Fun & Games banner", False),
         (OfficesHero, OFFICES_BANNER, "offices", "hero_bg", "Offices banner", False),
+        (AboutHero, MALL_EXTERIOR_HERO, "about", "exterior_dusk_hero", "About -> mall exterior", False),
+        (ContactHero, MALL_EXTERIOR_HERO, "contact", "exterior_dusk_hero", "Contact -> mall exterior", False),
     ]
     for model, path, category, name, log, image_only in updates:
         hero = model.objects.first()
@@ -67,8 +70,8 @@ def backfill_hero_banners(stdout, style):
     """Set banner_image_url on heroes that have no upload yet (CMS becomes source of truth)."""
     rows = [
         (MovieHero, ATRIUM_PVR, "movies", "hero_banner"),
-        (AboutHero, f"{EXTERIOR.replace('.jpg', '-hero.jpg')}", "about", "hero_banner"),
-        (ContactHero, "/images/contact-v2-hero.jpg", "contact", "hero_banner"),
+        (AboutHero, MALL_EXTERIOR_HERO, "about", "exterior_dusk_hero"),
+        (ContactHero, MALL_EXTERIOR_HERO, "contact", "exterior_dusk_hero"),
         (ServiceHero, "/images/mall/corridor-crossword.jpg", "services", "hero_banner"),
         (ClubroomHero, f"{OFFICIAL}/clubroom-banner.jpg", "clubroom", "hero_banner"),
         (EventHero, EVENTS_BANNER, "events", "hero_banner"),

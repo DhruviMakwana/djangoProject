@@ -1,8 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import "@/styles/layout.css";
 
+function isNavActive(pathname, href) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function navLinkClass(pathname, href) {
+  return isNavActive(pathname, href) ? "is-active" : "";
+}
+
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -23,11 +34,11 @@ export default function Header() {
 
         {/* LEFT (Desktop) */}
         <div className="nav-left">
-          <a href="/">The Mall</a>
-          <a href="/store">Store</a>
-          <a href="/food-zone">Food Zone</a>
-          <a href="/fun-games">Fun &amp; Games</a>
-          <a href="/movies">Movie </a>
+          <a href="/" className={navLinkClass(pathname, "/")}>The Mall</a>
+          <a href="/store" className={navLinkClass(pathname, "/store")}>Store</a>
+          <a href="/food-zone" className={navLinkClass(pathname, "/food-zone")}>Food Zone</a>
+          <a href="/fun-games" className={navLinkClass(pathname, "/fun-games")}>Fun &amp; Games</a>
+          <a href="/movies" className={navLinkClass(pathname, "/movies")}>Movie </a>
         </div>
 
         {/* CENTER LOGO — Corporate Identity Guidelines: mark + wordmark, Avenir Black */}
@@ -45,12 +56,11 @@ export default function Header() {
 
         {/* RIGHT (Desktop) */}
         <div className="nav-right">
-          
-          <a href="/events">Event</a>
-          <a href="/clubroom">Clubroom</a>
-          <a href="/offices">Offices</a>
-          <a href="/services">Services</a>
-          <a href="/about">About Us</a>
+          <a href="/events" className={navLinkClass(pathname, "/events")}>Event</a>
+          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")}>Clubroom</a>
+          <a href="/offices" className={navLinkClass(pathname, "/offices")}>Offices</a>
+          <a href="/services" className={navLinkClass(pathname, "/services")}>Services</a>
+          <a href="/about" className={navLinkClass(pathname, "/about")}>About Us</a>
         </div>
 
         {/* HAMBURGER BUTTON */}
@@ -65,16 +75,16 @@ export default function Header() {
       {/* MOBILE MENU OVERLAY */}
       <div className={`mobile-nav-overlay ${menuOpen ? "visible" : ""}`}>
         <nav className="mobile-links">
-          <a href="/" onClick={toggleMenu}>The Mall</a>
-          <a href="/store" onClick={toggleMenu}>Store</a>
-          <a href="/food-zone" onClick={toggleMenu}>Food Zone</a>
-          <a href="/fun-games" onClick={toggleMenu}>Fun & Games</a>
-          <a href="/movies" onClick={toggleMenu}>Movie</a>
-          <a href="/events" onClick={toggleMenu}>Event</a>
-          <a href="/clubroom" onClick={toggleMenu}>Clubroom</a>
-          <a href="/offices" onClick={toggleMenu}>Offices</a>
-          <a href="/services" onClick={toggleMenu}>Services</a>
-          <a href="/about" onClick={toggleMenu}>About Us</a>
+          <a href="/" className={navLinkClass(pathname, "/")} onClick={toggleMenu}>The Mall</a>
+          <a href="/store" className={navLinkClass(pathname, "/store")} onClick={toggleMenu}>Store</a>
+          <a href="/food-zone" className={navLinkClass(pathname, "/food-zone")} onClick={toggleMenu}>Food Zone</a>
+          <a href="/fun-games" className={navLinkClass(pathname, "/fun-games")} onClick={toggleMenu}>Fun & Games</a>
+          <a href="/movies" className={navLinkClass(pathname, "/movies")} onClick={toggleMenu}>Movie</a>
+          <a href="/events" className={navLinkClass(pathname, "/events")} onClick={toggleMenu}>Event</a>
+          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")} onClick={toggleMenu}>Clubroom</a>
+          <a href="/offices" className={navLinkClass(pathname, "/offices")} onClick={toggleMenu}>Offices</a>
+          <a href="/services" className={navLinkClass(pathname, "/services")} onClick={toggleMenu}>Services</a>
+          <a href="/about" className={navLinkClass(pathname, "/about")} onClick={toggleMenu}>About Us</a>
         </nav>
       </div>
     </header>

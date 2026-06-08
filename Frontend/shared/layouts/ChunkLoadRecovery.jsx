@@ -3,13 +3,22 @@
 import { useEffect } from "react";
 
 const RELOAD_KEY = "magneto-chunk-reload";
+const RELOAD_COOLDOWN_MS = 45_000;
+
+function canReloadOnce() {
+  const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+  if (Date.now() - last < RELOAD_COOLDOWN_MS) return false;
+  sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+  return true;
+}
 
 function isChunkLoadFailure(message) {
   if (!message || typeof message !== "string") return false;
   return (
     message.includes("Loading chunk") ||
     message.includes("ChunkLoadError") ||
-    message.includes("Failed to fetch dynamically imported module")
+    message.includes("Failed to fetch dynamically imported module") ||
+    message.includes("timeout:")
   );
 }
 
@@ -20,8 +29,7 @@ export default function ChunkLoadRecovery() {
   useEffect(() => {
     const tryRecover = (message) => {
       if (!isChunkLoadFailure(message)) return;
-      if (sessionStorage.getItem(RELOAD_KEY)) return;
-      sessionStorage.setItem(RELOAD_KEY, "1");
+      if (!canReloadOnce()) return;
       window.location.reload();
     };
 

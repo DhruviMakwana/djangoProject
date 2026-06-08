@@ -163,17 +163,35 @@ body[data-brand-page="contact"] {
   -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
 }
 
-.site-page-shell[data-brand-page="contact"] .contact-hero-inner,
-.site-page-shell[data-brand-page="contact"] .contact-container {
-  padding-left: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
-  padding-right: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
-  box-sizing: border-box;
+.site-page-shell[data-brand-page="contact"] .contact-hero-pills {
+  margin-bottom: 12px;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-hero-eyebrow {
+  margin-bottom: 8px;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-hero-title {
+  margin-bottom: 12px;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-hero-lead {
+  margin-bottom: 20px;
 }
 
 .site-page-shell[data-brand-page="contact"] .contact-hero-scrim {
   background:
     linear-gradient(125deg, rgba(12, 10, 8, 0.75) 0%, rgba(43, 57, 144, 0.45) 42%, rgba(242, 101, 34, 0.12) 100%),
     linear-gradient(180deg, rgba(12, 10, 8, 0.15) 0%, rgba(12, 10, 8, 0.72) 100%) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-body-head {
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-body {
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .site-page-shell[data-brand-page="contact"] .contact-body-title {

@@ -16,7 +16,7 @@
 }
 
 /* Fixed header clearance (global.css adds site-page-gap-top; home/heroes opt out in brand-page-rhythm) */
-.site-page-shell:not(:has(.hero-split)):not(:has(.movies-hero)):not(:has(.events-hero)):not(:has(.events-page-banner)):not(:has(.store-hero-banner)):not(:has(.food-zone-hero-banner)):not(:has(.fun-hero)):not(:has(.fun-page-banner)):not(:has(.offices-page-banner)) {
+.site-page-shell:not(:has(.hero-split)):not(:has(.movies-hero)):not(:has(.events-hero)):not(:has(.events-page-banner)):not(:has(.store-hero-banner)):not(:has(.food-zone-hero-banner)):not(:has(.fun-hero)):not(:has(.fun-page-banner)):not(:has(.offices-page-banner)):not(:has(.about-hero)):not(:has(.about-page-banner)) {
   padding-top: calc(var(--site-header-offset) + var(--site-page-gap-top, 0px));
 }
 
@@ -272,7 +272,6 @@ body.dark-mode .site-page-shell .home-main .newsletter-section {
   color: var(--brand-text-on-gradient) !important;
 }
 
-body.dark-mode .site-page-shell .home-main .hero-title,
 body.dark-mode .site-page-shell .home-main .section-title {
   color: #ffffff !important;
 }

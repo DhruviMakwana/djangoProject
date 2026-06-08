@@ -4,15 +4,25 @@ Copy bundled Frontend/public assets into Django media on every seed_site run.
 Other developers and servers do not need the original PPT file — images live in
 Frontend/public/images/ppt and are copied into media/uploads/ with stable paths.
 """
-from magneto_app.models import FeaturedEvent, FoodZoneHero, StoreHero, UpcomingEvent
+from magneto_app.models import (
+    AboutHero,
+    ContactHero,
+    FeaturedEvent,
+    FoodZoneHero,
+    StoreHero,
+    UpcomingEvent,
+)
+from magneto_app.mall_photos import HOME_HERO_1
 from magneto_app.seed_utils import get_or_create_file
 
 PPT = "/images/ppt"
 
 # Hero banners — must match seed_hero_banners.ensure_demo_page_banners
 HERO_ASSETS = [
-    (FoodZoneHero, f"{PPT}/slide07_1.png", "food_zone", "slide07_1", ("banner_image_url", "image_url")),
-    (StoreHero, f"{PPT}/slide08_1.jpg", "store", "slide08_1", ("banner_image_url",)),
+    (FoodZoneHero, f"{PPT}/slide07_1.png", "food_zone", "slide07_1", ("banner_image_url", "image_url"), False),
+    (StoreHero, f"{PPT}/slide08_1.jpg", "store", "slide08_1", ("banner_image_url",), False),
+    (AboutHero, HOME_HERO_1, "about", "exterior_dusk_hero", ("banner_image_url",), False),
+    (ContactHero, HOME_HERO_1, "contact", "exterior_dusk_hero", ("banner_image_url",), False),
 ]
 
 # Upcoming events — fixed PPT / mall photos (order matches seed_presentation)
@@ -36,7 +46,7 @@ def sync_public_assets(stdout, style):
     """Re-copy public images into media and refresh CMS file fields."""
     updated = 0
 
-    for model, public_path, category, dest_name, fields in HERO_ASSETS:
+    for model, public_path, category, dest_name, fields, force_image_only in HERO_ASSETS:
         hero = model.objects.first()
         if not hero:
             continue
@@ -46,7 +56,7 @@ def sync_public_assets(stdout, style):
             continue
         for field in fields:
             setattr(hero, field, media_path)
-        if hasattr(hero, "show_banner_content"):
+        if force_image_only and hasattr(hero, "show_banner_content"):
             hero.show_banner_content = False
         hero.save()
         updated += 1

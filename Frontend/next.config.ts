@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["@/shared", "@/features"],
   },
+  onDemandEntries: {
+    maxInactiveAge: 25 * 60 * 1000,
+    pagesBufferLength: 5,
+  },
   images: {
     remotePatterns: [
       {

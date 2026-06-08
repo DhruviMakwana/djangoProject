@@ -11,6 +11,7 @@ from django.core.management.base import BaseCommand
 from django.utils import timezone
 
 from magneto_app.seed_utils import get_or_create_file
+from magneto_app.mall_photos import HOME_HERO_1 as MALL_EXTERIOR_HERO
 from magneto_app.models import (
     HeroSectionHome,
     IconicBoutiqueSection,
@@ -234,7 +235,7 @@ class Command(BaseCommand):
 
     def _seed_about(self):
         hero = AboutHero.objects.first()
-        about_banner = media_path("/images/mall/exterior-dusk-hero.jpg", "about", "hero_banner")
+        about_banner = media_path(MALL_EXTERIOR_HERO, "about", "exterior_dusk_hero")
         about_hero_fields = {
             "eyebrow": "Avinash Group",
             "pill": "29+ Years of Excellence · Since 1996",
@@ -313,24 +314,50 @@ class Command(BaseCommand):
             strip.save()
 
         AboutPillar.objects.all().delete()
+        OFFICIAL = "/images/official"
+        pillar_images = [
+            f"{OFFICIAL}/store-gallery-07.jpg",
+            f"{OFFICIAL}/food-gallery-07.jpg",
+            f"{OFFICIAL}/offices-gallery-07.jpg",
+            f"{OFFICIAL}/guestrooms-gallery-08.jpg",
+        ]
         pillars = [
-            ("Influencer ecosystem", "Robust collaboration with Central India's top lifestyle and fashion influencers.", ppt(12, 1), 1),
-            ("Heavy digital presence", "Data-driven social media marketing with a massive local following.", ppt(12, 2), 2),
-            ("Monthly calendar", "Seasonal festivals and thematic atrium décor that transforms the mall every month.", ppt(15, 1), 3),
-            ("Celebrity favorite", "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.", ppt(13, 2), 4),
+            (
+                "Influencer ecosystem",
+                "Robust collaboration with Central India's top lifestyle and fashion influencers.",
+                pillar_images[0],
+                1,
+            ),
+            (
+                "Heavy digital presence",
+                "Data-driven social media marketing with a massive local following across Raipur.",
+                pillar_images[1],
+                2,
+            ),
+            (
+                "Monthly calendar",
+                "Seasonal festivals and thematic atrium décor that transforms the mall every month.",
+                pillar_images[2],
+                3,
+            ),
+            (
+                "Celebrity favorite",
+                "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.",
+                pillar_images[3],
+                4,
+            ),
         ]
         icon_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>'
         for title, text, img, order in pillars:
             AboutPillar.objects.create(
                 title=title,
                 text=text,
-                image_url=media_path(img, "about_pillars", f"ppt_pillar_{order}"),
+                image_url=media_path(img, "about_pillars", f"official_pillar_{order}"),
                 icon=get_or_create_file(icon_svg, "about_pillars_icons", f"ppt_icon_{order}"),
                 order=order,
             )
 
         AboutGalleryImage.objects.all().delete()
-        OFFICIAL = "/images/official"
         gallery_sources = [
             (f"{OFFICIAL}/store-shopping-banner.jpg", "Magneto Mall — shopping atrium", True),
             (f"{OFFICIAL}/food-gallery-07.jpg", "Food court and dining deck", False),
@@ -404,7 +431,7 @@ class Command(BaseCommand):
                 "title": "Data-driven social marketing",
                 "subtitle": "Avg. 150K views per reel—keeping Magneto at the centre of local conversation.",
                 "cta": "See our channels",
-                "href": "https://www.magnetothemall.com",
+                "href": "https://www.instagram.com/magnetothemall/",
                 "image_url": ppt(12, 6),
                 "order": 2,
             },
@@ -515,7 +542,7 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS("  Offices (partial)"))
 
     def _seed_contact(self):
-        contact_banner = media_path("/images/contact-v2-hero.jpg", "contact", "hero_banner")
+        contact_banner = media_path(MALL_EXTERIOR_HERO, "contact", "exterior_dusk_hero")
         contact_fields = {
             "season_text": "Magneto The Mall",
             "languages_text": "www.magnetothemall.com",

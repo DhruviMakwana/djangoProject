@@ -21,11 +21,14 @@ body[data-brand-page] {
   background-attachment: scroll;
 }
 
-/* Home + clubroom — hero handles header offset (no shell gap) */
+/* Home + clubroom + about — hero handles header offset (no shell gap) */
 .site-page-shell:has(.hero-split),
 .site-page-shell[data-brand-page="home"],
 .site-page-shell:has(.club-hero),
-.site-page-shell[data-brand-page="clubroom"] {
+.site-page-shell[data-brand-page="clubroom"],
+.site-page-shell:has(.about-hero),
+.site-page-shell:has(.about-page-banner),
+.site-page-shell[data-brand-page="about"] {
   padding-top: 0;
   --site-shell-white-band: 0;
 }
@@ -41,7 +44,6 @@ body[data-brand-page] {
 .site-page-shell:has(.offices-page-banner),
 .site-page-shell:has(.fun-hero),
 .site-page-shell:has(.fun-page-banner),
-.site-page-shell:has(.about-hero),
 .site-page-shell:has(.contact-hero),
 .site-page-shell:has(.services-hero),
 .site-page-shell:has(.movies-page.no-hero),
@@ -57,8 +59,13 @@ body[data-brand-page] {
 .site-page-shell:has(.food-zone-hero-banner) > main,
 .site-page-shell:has(.store-hero-banner) > main,
 .site-page-shell:has(.store-hero-block) > main,
-.site-page-shell:has(.about-hero) > main {
+.site-page-shell:has(.about-hero) > main,
+.site-page-shell:has(.about-page-banner) > main {
   margin-top: 0;
+}
+
+.site-page-shell:has(.about-hero) .about-metrics {
+  padding-top: calc(var(--site-content-pad-top) + clamp(0.5rem, 1vw, 0.75rem));
 }
 
 /* Breathing room between header clearance and first in-page content */
@@ -66,9 +73,9 @@ body[data-brand-page] {
 .site-page-shell:has(.offices-page-banner) .offices-stats,
 .site-page-shell:has(.fun-page-banner) .fun-stats-strip,
 .site-page-shell:has(.food-zone-hero-banner) .food-zone-body,
-.site-page-shell:has(.store-hero-banner) .store-grid-section,
-.site-page-shell:has(.about-hero) .about-metrics {
-  padding-top: calc(var(--site-content-pad-top) + clamp(0.5rem, 1vw, 0.75rem));
+.site-page-shell:has(.store-hero-banner) .store-content-band,
+.site-page-shell:has(.store-hero-block) .store-content-band {
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
 }
 
 /* —— Movies —— */

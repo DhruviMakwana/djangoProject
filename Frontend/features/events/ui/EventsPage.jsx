@@ -116,23 +116,25 @@ export default function EventsPage() {
                 <ul className="events-upcoming-grid">
                   {upcoming.map((e, idx) => (
                     <li key={e.id || idx} className="events-upcoming-card events-io">
-                      <div className="events-upcoming-media">
+                      <article className="events-upcoming-poster">
                         <img
                           src={e.img_url || e.image_url}
                           alt={e.title || "Upcoming event at Magneto The Mall"}
                           width={640}
                           height={400}
                           loading="lazy"
+                          className="events-upcoming-poster__img"
                         />
-                      </div>
-                      <div className="events-upcoming-body">
-                        {e.tag ? <span className="events-upcoming-tag">{e.tag}</span> : null}
-                        <h3 className="events-upcoming-title">{e.title}</h3>
-                        {e.description ? <p className="events-upcoming-desc">{e.description}</p> : null}
-                        <time className="events-upcoming-date" dateTime={e.date_iso || undefined}>
-                          {e.date_display || `${e.day} ${e.month} ${e.year}`}
-                        </time>
-                      </div>
+                        <div className="events-upcoming-poster__scrim" aria-hidden="true" />
+                        <div className="events-upcoming-poster__content">
+                          {e.tag ? <span className="events-upcoming-tag">{e.tag}</span> : null}
+                          <h3 className="events-upcoming-title">{e.title}</h3>
+                          {e.description ? <p className="events-upcoming-desc">{e.description}</p> : null}
+                          <time className="events-upcoming-date" dateTime={e.date_iso || undefined}>
+                            {e.date_display || `${e.day} ${e.month} ${e.year}`}
+                          </time>
+                        </div>
+                      </article>
                     </li>
                   ))}
                 </ul>

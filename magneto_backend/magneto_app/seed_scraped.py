@@ -24,7 +24,10 @@ from magneto_app.models import (
     ClubroomMarqueeItem,
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
+    ClubroomHighlightsHeader,
     ClubroomHighlight,
+    ClubroomVenueSection,
+    ClubroomVenueItem,
     ClubroomCta,
     MallMapStore,
 )
@@ -529,28 +532,33 @@ class Command(BaseCommand):
         )
 
         ClubroomFeaturedNight.objects.all().delete()
-        for i, (title, desc) in enumerate(
-            [
-                ("Guest Room", "11 rooms on the 3rd floor — home away from home."),
-                ("10 Downing Street", "Pub and party venue inside Magneto The Mall."),
-                ("Hotel Hyatt", "4-star business hotel by Saraf Group at Magneto."),
-            ],
-            1,
-        ):
+        featured_nights = [
+            ("Guest Room", "Stay", "11 rooms on the 3rd floor — home away from home with 24×7 attendant service."),
+            ("10 Downing Street", "Nightlife", "Pub and party venue inside Magneto The Mall — cocktails, music, and late nights."),
+            ("Hotel Hyatt", "Business", "4-star business hotel by Saraf Group at Magneto — ideal for corporate visitors."),
+        ]
+        for i, (title, tag, desc) in enumerate(featured_nights, 1):
             ClubroomFeaturedNight.objects.create(
                 title=title,
-                tag="Clubroom",
+                tag=tag,
                 description=desc,
                 image_url=media(CLUB_GALLERY[(i - 1) % len(CLUB_GALLERY)], "clubroom", f"night_{i}"),
                 order=i,
             )
 
+        ClubroomHighlightsHeader.objects.all().delete()
+        ClubroomHighlightsHeader.objects.create(
+            kicker="The standard",
+            title="Comfort, service & mall access",
+            lead="Three reasons guests choose Magneto Clubroom for stays, celebrations, and business visits in Raipur.",
+        )
+
         ClubroomHighlight.objects.all().delete()
         for i, (t, d) in enumerate(
             [
-                ("Book guest rooms", "Call +91 96919 22226 or email raj.kujur@magnetothemall.com"),
-                ("Mall privileges", "Food from any outlet, PVR screenings, and events access"),
-                ("Business stays", "Ideal for visitors to Magneto Offizo and Conclave"),
+                ("Book guest rooms", "Call +91 96919 22226 or email raj.kujur@magnetothemall.com for reservations."),
+                ("Mall privileges", "Order from any food outlet, catch a PVR screening, and access mall events during your stay."),
+                ("Business stays", "Ideal for visitors to Magneto Offizo and Conclave — walkable meetings and dining."),
             ],
             1,
         ):
@@ -558,6 +566,47 @@ class Command(BaseCommand):
                 title=t,
                 text=d,
                 image_url=media(CLUB_GALLERY[i % len(CLUB_GALLERY)], "clubroom_highlights", f"hl_{i}"),
+                order=i,
+            )
+
+        ClubroomVenueSection.objects.all().delete()
+        guest_section = ClubroomVenueSection.objects.create(
+            kicker="Guest rooms",
+            title="Pick your stay",
+            lead="Comfortable rooms on the 3rd floor with attentive service and the full mall at your doorstep.",
+            order=1,
+        )
+        guest_rooms = [
+            ("Deluxe Room", "Comfort stay", "Spacious room with modern amenities — perfect for short business or leisure visits."),
+            ("Executive Suite", "Premium", "Extra space and upgraded finishes for longer stays and small-group travel."),
+        ]
+        for i, (name, vibe, desc) in enumerate(guest_rooms, 1):
+            ClubroomVenueItem.objects.create(
+                section=guest_section,
+                name=name,
+                vibe=vibe,
+                desc=desc,
+                image_url=media(CLUB_GALLERY[(i + 1) % len(CLUB_GALLERY)], "clubroom_venue", f"guest_{i}"),
+                order=i,
+            )
+
+        venue_section = ClubroomVenueSection.objects.create(
+            kicker="On property",
+            title="Eat, drink & unwind",
+            lead="From pub nights to fine dining — everything you need without leaving Magneto The Mall.",
+            order=2,
+        )
+        venue_items = [
+            ("10 Downing Street Pub", "Nightlife", "Signature cocktails, live energy, and private party bookings inside the mall."),
+            ("PVR Cinemas", "Entertainment", "Blockbusters on your schedule — steps from your guest room."),
+        ]
+        for i, (name, vibe, desc) in enumerate(venue_items, 1):
+            ClubroomVenueItem.objects.create(
+                section=venue_section,
+                name=name,
+                vibe=vibe,
+                desc=desc,
+                image_url=media(CLUB_GALLERY[(i + 3) % len(CLUB_GALLERY)], "clubroom_venue", f"venue_{i}"),
                 order=i,
             )
 

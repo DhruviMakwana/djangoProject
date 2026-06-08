@@ -9,11 +9,11 @@ Images ship in Frontend/public/ — seed_site copies them into media/uploads/
 (no local PPT file required for other developers or the server).
 
 Steps:
-  1. Presentation copy (home, about, events, contact)
+  1. Presentation copy (home, about metrics/pillars, events, contact)
   2. Official CMS (home hero, store, food, movies, map)
-  3. Scraped tenants (stores, food, fun & games, clubroom, map pins)
+  3. Scraped tenants (stores, food, fun & games, clubroom + venue sections, map pins)
   4. Offices page
-  5. Gallery images across sections
+  5. Gallery images across sections (about pillars, clubroom venue photos)
   6. Contact page
   7. Guest services
   8. Privacy policy

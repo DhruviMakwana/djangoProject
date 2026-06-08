@@ -81,8 +81,9 @@ export const rootMetadata = {
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },
   icons: {
-    icon: [{ url: "/images/store-logos/magneto-the-mall.png", type: "image/png" }],
-    apple: [{ url: "/images/store-logos/magneto-the-mall.png", sizes: "180x180" }],
+    icon: [{ url: "/brand/logo-mark.png", sizes: "32x32", type: "image/png" }],
+    shortcut: ["/brand/logo-mark.png"],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

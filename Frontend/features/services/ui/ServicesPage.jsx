@@ -38,7 +38,15 @@ export default function ServicesPage() {
         />
       ) : (
         <section className="services-hero">
-          <div className="services-hero-bg" aria-hidden="true" style={heroBgStyle(hero)} />
+          <div
+            className="services-hero-bg"
+            aria-hidden="true"
+            style={
+              heroBgStyle(hero) || {
+                backgroundImage: 'url("/images/mall/corridor-crossword.jpg")',
+              }
+            }
+          />
           <div className="services-hero-scrim" aria-hidden="true" />
           <div className="services-hero-inner">
             <span className="services-tag">{hero?.tag || "Customer Services"}</span>

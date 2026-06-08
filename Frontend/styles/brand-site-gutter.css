@@ -39,7 +39,7 @@
     .fun-stats-inner,
     .fun-intro .fun-container,
     .movies-grid,
-    .store-body,
+    .store-body:not(.store-content-band),
     .food-zone-body,
     .services-grid,
     .privacy-page-container
@@ -154,10 +154,149 @@
   padding-right: var(--site-gutter-x) !important;
 }
 
-/* Stay Connected — matches dining column (1500 + 60px) */
+.site-page-shell .dining-interactive-section {
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(2rem, 3.5vw, 2.75rem);
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+.site-page-shell .dining-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+
+.site-page-shell .dining-main-display {
+  flex: unset !important;
+  width: 100% !important;
+  height: clamp(340px, 38vw, 480px);
+  min-height: 0;
+}
+
+.site-page-shell .dining-right-panel {
+  flex: unset !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  justify-content: flex-start !important;
+}
+
+.site-page-shell .dining-section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem) !important;
+  margin-bottom: 0.75rem;
+}
+
+.site-page-shell .dining-section-desc {
+  max-width: 36rem;
+  margin-bottom: 1.25rem;
+}
+
+.site-page-shell .dining-cards-container {
+  margin-top: 0;
+}
+
+.site-page-shell .dining-header-block {
+  padding-top: 0 !important;
+  padding-right: 0 !important;
+}
+
+@media (max-width: 968px) {
+  .site-page-shell .dining-layout {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .site-page-shell .dining-main-display {
+    height: clamp(300px, 52vw, 420px);
+  }
+
+  .site-page-shell .dining-header-block {
+    text-align: left;
+    margin-bottom: 0;
+  }
+}
+
+.site-page-shell[data-brand-page="home"] .video-showcase-section {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-page-shell[data-brand-page="home"] .home-events-calendar {
+  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x) !important;
+}
+
+.site-page-shell[data-brand-page="home"] .home-events-calendar__inner {
+  width: 100% !important;
+  max-width: var(--site-content-max) !important;
+  margin: 0 auto !important;
+}
+
 .site-page-shell[data-brand-page="home"] .newsletter-section {
-  width: min(1500px, calc(100% - 120px)) !important;
-  max-width: 1500px !important;
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* About — symmetric horizontal inset after banner */
+.site-page-shell[data-brand-page="about"] :is(
+    .about-metrics,
+    .about-section,
+    .about-section--gallery,
+    .about-cta
+  ) {
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
+  box-sizing: border-box;
+}
+
+.site-page-shell[data-brand-page="about"] .about-container:not(.about-cta-inner):not(.about-strip-inner) {
+  width: 100% !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Full-bleed photo strip — background edge-to-edge, text inset from left */
+.site-page-shell[data-brand-page="about"] .about-strip .about-strip-inner {
+  width: auto !important;
+  max-width: calc(36rem + 2 * var(--site-gutter-x)) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
+  box-sizing: border-box !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-cta-inner {
+  width: 100% !important;
+  max-width: var(--site-content-max) !important;
+}
+
+/* Contact — match site column (no extra inner gutter) */
+.site-page-shell[data-brand-page="contact"] .contact-container {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
   padding-left: 0 !important;
@@ -165,42 +304,10 @@
   box-sizing: border-box;
 }
 
-@media (max-width: 1200px) {
-  .site-page-shell[data-brand-page="home"] .newsletter-section {
-    width: min(1500px, calc(100% - 60px)) !important;
-  }
-}
-
-@media (max-width: 680px) {
-  .site-page-shell[data-brand-page="home"] .newsletter-section {
-    width: min(1500px, calc(100% - 40px)) !important;
-  }
-}
-
-.site-page-shell .dining-layout {
-  width: min(1500px, calc(100% - 120px)) !important;
-  max-width: 1500px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 60px !important;
-  padding-right: 60px !important;
-  box-sizing: border-box;
-}
-
-@media (max-width: 1200px) {
-  .site-page-shell .dining-layout {
-    width: min(1500px, calc(100% - 60px)) !important;
-    padding-left: 30px !important;
-    padding-right: 30px !important;
-  }
-}
-
-@media (max-width: 968px) {
-  .site-page-shell .dining-layout {
-    width: min(1500px, calc(100% - 60px)) !important;
-    padding-left: 30px !important;
-    padding-right: 30px !important;
-  }
+.site-page-shell[data-brand-page="contact"] .contact-page-banner img {
+  max-height: min(42vh, 400px);
+  object-fit: cover !important;
+  object-position: center top;
 }
 
 .site-page-shell .fz-hero-inner {

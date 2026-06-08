@@ -129,15 +129,15 @@ body.light-mode .site-page-shell .newsletter-marquee-item {
   -webkit-text-fill-color: #2b3990 !important;
 }
 
-/* Hero split — main title on brand gradient */
-body.light-mode .site-page-shell .hero-split .hero-title,
-.site-page-shell .hero-split .hero-title,
-.site-page-shell .hero-split .hero-title * {
+/* Hero split — white title on gradient pages only (home uses white bg + navy type) */
+body.light-mode .site-page-shell:not([data-brand-page="home"]) .hero-split .hero-title,
+.site-page-shell:not([data-brand-page="home"]) .hero-split .hero-title,
+.site-page-shell:not([data-brand-page="home"]) .hero-split .hero-title * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
 
-body.light-mode .site-page-shell .hero-split .hero-subtitle {
+body.light-mode .site-page-shell:not([data-brand-page="home"]) .hero-split .hero-subtitle {
   color: rgba(255, 255, 255, 0.9) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
 }

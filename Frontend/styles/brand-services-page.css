@@ -1,0 +1,79 @@
+/**
+ * Services page — mall corridor hero, brand gradient, white type
+ */
+
+.site-page-shell[data-brand-page="services"] .services-hero {
+  position: relative;
+  min-height: clamp(360px, 48vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 0;
+  padding: calc(var(--site-header-offset, 88px) + clamp(1.5rem, 3vw, 2rem))
+    var(--site-gutter-x)
+    clamp(2rem, 4vw, 3rem);
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #1a2050;
+  background-image: url("/images/mall/corridor-crossword.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+  filter: saturate(1.05) brightness(0.82);
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(43, 57, 144, 0.72) 0%, rgba(127, 63, 152, 0.48) 45%, rgba(242, 101, 34, 0.28) 100%),
+    linear-gradient(180deg, rgba(12, 10, 8, 0.15) 0%, rgba(43, 57, 144, 0.55) 100%);
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  padding: 0;
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero .services-tag,
+.site-page-shell[data-brand-page="services"] .services-hero h1,
+.site-page-shell[data-brand-page="services"] .services-hero h1 span,
+.site-page-shell[data-brand-page="services"] .services-hero p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero h1 {
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero p {
+  color: rgba(255, 255, 255, 0.92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-tag {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.site-page-shell[data-brand-page="services"] .services-page-banner img {
+  max-height: min(48vh, 460px);
+  object-fit: cover !important;
+  object-position: center;
+}
+
+.site-page-shell[data-brand-page="services"] .services-grid {
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+}

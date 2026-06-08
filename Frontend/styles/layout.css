@@ -109,6 +109,23 @@
   width: 20px;
 }
 
+.nav-left a.is-active,
+.nav-right a.is-active {
+  color: var(--brand-navy, #2b3990);
+}
+
+.nav-left a.is-active::after,
+.nav-right a.is-active::after {
+  width: 100%;
+  background: var(--brand-orange, #f26522);
+}
+
+.mobile-links a.is-active {
+  color: var(--brand-orange, #f26522);
+  border-bottom: 2px solid var(--brand-orange, #f26522);
+  padding-bottom: 4px;
+}
+
 /* Center Logo — transparent PNG, no background box */
 .brand-lockup {
   display: inline-flex;

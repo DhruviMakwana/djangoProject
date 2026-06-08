@@ -31,7 +31,7 @@ class Command(BaseCommand):
         self.stdout.write("Seeding Magneto Mall Contact Page data...")
 
         if not ContactHero.objects.exists():
-            contact_banner = get_or_create_file("/images/contact-v2-hero.jpg", "contact", "hero_banner")
+            contact_banner = get_or_create_file("/images/mall/exterior-dusk-hero.jpg", "contact", "exterior_dusk_hero")
             ContactHero.objects.create(
                 season_text="Guest relations",
                 languages_text="IST · English · हिन्दी",

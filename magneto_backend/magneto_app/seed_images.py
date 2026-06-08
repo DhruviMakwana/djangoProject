@@ -23,6 +23,7 @@ from magneto_app.models import (
     AboutSplitSection,
     ClubroomFeaturedNight,
     ClubroomHighlight,
+    ClubroomVenueItem,
     ExtraordinaryExperience,
     FunGamesFeature,
     IconicBoutiqueBrand,
@@ -99,9 +100,15 @@ class Command(BaseCommand):
         for i, h in enumerate(ClubroomHighlight.objects.order_by("order"), 0):
             h.image_url = media(club_pool[(i + 1) % len(club_pool)], "clubroom_highlights", f"hl_{h.order}")
             h.save()
+
+        for i, item in enumerate(ClubroomVenueItem.objects.order_by("section__order", "order"), 0):
+            item.image_url = media(club_pool[(i + 2) % len(club_pool)], "clubroom_venue", f"venue_{item.order}_{item.section_id}")
+            item.save()
+
         self.stdout.write(
             f"  Clubroom cards: {ClubroomFeaturedNight.objects.count()} featured, "
-            f"{ClubroomHighlight.objects.count()} highlights"
+            f"{ClubroomHighlight.objects.count()} highlights, "
+            f"{ClubroomVenueItem.objects.count()} venue items"
         )
 
         self.stdout.write(self.style.SUCCESS("Real mall photos applied to all sections."))

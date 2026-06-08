@@ -4,11 +4,12 @@
 
 /* —— Events: card grid (distinct from cinematic hero / brand split) —— */
 .home-events-calendar {
-  padding: clamp(3rem, 6vw, 5rem) var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
 }
 
 .home-events-calendar__inner {
-  max-width: 1500px;
+  max-width: var(--site-content-max, 1400px);
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -23,8 +24,8 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-primary, #f26522) !important;
-  -webkit-text-fill-color: var(--color-primary, #f26522);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
   margin-bottom: 0.65rem;
 }
 
