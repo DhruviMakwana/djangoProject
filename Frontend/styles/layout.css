@@ -1,5 +1,16 @@
 /* Source: header.css */
 /* ================= LUXURY NAVBAR ================= */
+:root {
+  /* Match fixed nav: top padding + logo + bottom padding + border */
+  --site-header-offset: calc(14px + 48px + 14px + 1px);
+}
+
+@media (max-width: 968px) {
+  :root {
+    --site-header-offset: calc(16px + 48px + 16px + 1px);
+  }
+}
+
 .header-glass {
   position: fixed;
   top: 0;
@@ -98,48 +109,29 @@
   width: 20px;
 }
 
-/* Center Logo — brand lockup per Corporate Identity Guidelines */
+/* Center Logo — transparent PNG, no background box */
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.65em;
   text-decoration: none;
-  padding: 0.35em 0.5em;
+  padding: 0;
+  background: transparent;
+  line-height: 0;
 }
 
-.brand-lockup__mark {
+.brand-lockup__logo {
+  display: block;
   height: 48px;
   width: auto;
+  max-width: min(200px, 40vw);
+  object-fit: contain;
   flex-shrink: 0;
-  transition: transform 0.5s ease;
+  background: transparent;
+  transition: height 0.35s ease;
 }
 
-.brand-lockup__wordmark {
-  font-family: var(--font-logo);
-  font-size: 1.15rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  color: var(--brand-navy);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.header-glass.scrolled .brand-lockup__mark {
-  height: 38px;
-}
-
-.header-glass.scrolled .brand-lockup__wordmark {
-  font-size: 1rem;
-}
-
-.nav-center img {
-  height: 54px;
-  transition: all 0.5s ease;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.05));
-}
-
-.header-glass.scrolled .nav-center img {
-  height: 38px;
+.header-glass.scrolled .brand-lockup__logo {
+  height: 40px;
 }
 
 /* Hamburger Button */
@@ -595,6 +587,10 @@
 .float-social-item.fb svg { fill: #1877f2; }
 .float-social-item.fb:hover { background: #1877f2; }
 .float-social-item.fb:hover svg { fill: #fff; transform: scale(1.2); }
+
+.float-social-item.youtube svg { fill: #ff0000; }
+.float-social-item.youtube:hover { background: #ff0000; }
+.float-social-item.youtube:hover svg { fill: #fff; transform: scale(1.2); }
 
 /* X / Twitter */
 .float-social-item.twitter svg { fill: #000; }

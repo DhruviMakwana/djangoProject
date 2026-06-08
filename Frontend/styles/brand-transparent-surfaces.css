@@ -1,0 +1,117 @@
+/**
+ * Transparent section surfaces — page brand gradient visible everywhere
+ * (like home Signature Attractions: gradient between cards, not white blocks)
+ */
+
+:root {
+  --brand-section-bg: transparent;
+  --brand-panel-bg: transparent;
+  --brand-panel-shadow: none;
+  --brand-glass-card: rgba(255, 255, 255, 0.08);
+  --brand-glass-blur: blur(12px);
+}
+
+/* —— Remove full-width white / frosted section wrappers —— */
+.site-page-shell .about-section,
+.site-page-shell .about-section--muted,
+.site-page-shell .about-metrics,
+.site-page-shell .about-slider-section,
+.site-page-shell .about-cta,
+.site-page-shell .club-featured-wrap,
+.site-page-shell .club-highlights,
+.site-page-shell .club-cta,
+.site-page-shell .fun-section,
+.site-page-shell .fun-stats-strip,
+.site-page-shell .offices-stats,
+.site-page-shell .offices-services,
+.site-page-shell .food-zone-body,
+.site-page-shell .food-zone-sidebar,
+.site-page-shell .privacy-content,
+.site-page-shell .contact-form-section,
+.site-page-shell .contact-info-section,
+.site-page-shell .dining-interactive-section,
+.site-page-shell .brands-showcase-section,
+.site-page-shell .home-events-calendar,
+.site-page-shell .brands-host-split-section,
+.site-page-shell .iconic-brands-section,
+.site-page-shell .extra-experiences-section,
+.site-page-shell .featured-section,
+.site-page-shell .video-showcase-section,
+.site-page-shell .newsletter-section,
+.site-page-shell .hero-split,
+.site-page-shell .events-body,
+.site-page-shell .events-highlights,
+.site-page-shell .events-promo-strip,
+.site-page-shell .events-highlights .events-container,
+.site-page-shell .events-promo-strip .events-container,
+.site-page-shell .events-body > .events-container,
+.site-page-shell .events-body .events-scroll-wrap,
+.site-page-shell .movies-experience,
+.site-page-shell .movies-body,
+.site-page-shell .movies-experience .movies-container,
+.site-page-shell .movies-body > .movies-container,
+.site-page-shell .movies-category-section,
+.site-page-shell .fun-cta-inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Page-level white gradients → transparent */
+.site-page-shell .about-page .about-section,
+.site-page-shell .about-page .about-section--muted,
+.site-page-shell .about-page .about-metrics,
+.site-page-shell .about-page .about-slider-section,
+.site-page-shell .about-page .about-cta,
+.site-page-shell .club-page .club-featured-wrap,
+.site-page-shell .club-page .club-highlights,
+.site-page-shell .club-page .club-cta,
+.site-page-shell .fun-page .fun-section,
+.site-page-shell .fun-page .fun-section--muted,
+.site-page-shell .fun-page .fun-stats-strip,
+.site-page-shell .offices-page .offices-stats,
+.site-page-shell .offices-page .offices-services,
+.site-page-shell .offices-page .offices-split,
+.site-page-shell .store-page .store-grid-section,
+.site-page-shell .services-page .services-grid,
+.site-page-shell .food-zone-page .food-zone-body,
+.site-page-shell .food-zone-page .food-zone-sidebar,
+.site-page-shell .food-zone-page .food-zone-main,
+.site-page-shell .contact-page .contact-form-wrap,
+.site-page-shell .contact-page .contact-info-section,
+.site-page-shell .mall-map-page .mall-map-body,
+.site-page-shell .mall-map-page .mall-map-sidebar,
+.site-page-shell .privacy-page-container .privacy-content,
+.site-page-shell .privacy-page-container .privacy-card {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Section headings on visible gradient — white type (see brand-page-contrast.css) */
+
+/* Accent labels → brand-gradient-labels.css (white on gradient, orange on white panels) */
+
+/* Home hero split — light glass only (readable + shows gradient at edges) */
+.site-page-shell .hero-split {
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: var(--brand-glass-blur);
+  -webkit-backdrop-filter: var(--brand-glass-blur);
+}
+
+/* Individual content cards keep their own surfaces (images, dark scrims) */
+.site-page-shell .event-card,
+.site-page-shell .events-feature-card,
+.site-page-shell .club-feature-card,
+.site-page-shell .club-highlight-card,
+.site-page-shell .movie-card,
+.site-page-shell .movies-spotlight,
+.site-page-shell .mall-experience-card,
+.site-page-shell .luxury-card-elevated,
+.site-page-shell .fz-card,
+.site-page-shell .store-card,
+.site-page-shell .service-card {
+  /* do not force transparent — card-level styles apply */
+}

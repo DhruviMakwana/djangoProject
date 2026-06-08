@@ -50,9 +50,6 @@ export function useContactData() {
     ? contactData.stats 
     : [];
   const reachInfo = contactData?.reach_info || null;
-  const departments = contactData?.departments && contactData.departments.length > 0 
-    ? contactData.departments 
-    : [];
   const bottomCta = contactData?.bottom_cta || null;
 
   return {
@@ -61,7 +58,6 @@ export function useContactData() {
     marquee,
     stats,
     reachInfo,
-    departments,
     bottomCta
   };
 }

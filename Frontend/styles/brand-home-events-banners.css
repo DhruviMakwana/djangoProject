@@ -1,0 +1,331 @@
+/**
+ * Home & Events — PPT banners
+ */
+
+/* Home split hero — equal columns, text top-aligned, image fills card */
+.site-page-shell[data-brand-page="home"] .hero-split {
+  min-height: min(94vh, 920px);
+  overflow: visible;
+  align-items: flex-start;
+  padding-top: calc(var(--site-header-offset) + clamp(1.25rem, 3vw, 2.5rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.site-page-shell[data-brand-page="home"] .hero-split-content {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(1.75rem, 3.2vw, 3rem);
+  max-width: 1500px;
+}
+
+/* Text column — pulled up */
+.site-page-shell[data-brand-page="home"] .hero-text-side {
+  max-width: 34rem;
+  padding-top: clamp(0.25rem, 1vw, 0.75rem);
+}
+
+.site-page-shell[data-brand-page="home"] .hero-title {
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  margin-bottom: 1.25rem;
+  letter-spacing: -1px;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-subtitle {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 26rem;
+  margin-bottom: 2rem;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-tagline {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  margin-bottom: 1rem;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner {
+  width: 100%;
+  align-self: start;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow: visible;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 1025px) {
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase {
+    transform: scale(1.150);
+    transform-origin: top center;
+  }
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__main.hero-showcase__main--stacked {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: unset;
+  background: linear-gradient(180deg, #1a2050 0%, #2b3990 100%);
+  border-radius: 28px;
+  box-shadow:
+    0 36px 80px rgba(15, 20, 55, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+/* Match PPT slide ratio (1672×941) — full image, no crop, no empty bars */
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__main-image {
+  position: absolute;
+  object-fit: contain !important;
+  object-position: center center !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__statbar {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 12;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat strong {
+  font-size: 1.75rem;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat span {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+@media (max-width: 1024px) {
+  .site-page-shell[data-brand-page="home"] .hero-split {
+    min-height: auto;
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-split-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-text-side {
+    max-width: none;
+    text-align: center;
+    align-items: center;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-subtitle {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner {
+    justify-content: center;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase {
+    width: 100%;
+    max-width: min(860px, 100%);
+    transform: none;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__main.hero-showcase__main--stacked {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__main.hero-showcase__main--stacked {
+    border-radius: 22px;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__statbar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 14px 12px;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat strong {
+    font-size: 1.35rem;
+  }
+}
+
+/* Events — full PPT banner */
+.site-page-shell[data-brand-page="events"] .events-page-banner {
+  position: relative !important;
+  display: block !important;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0;
+  padding: 0;
+  overflow: visible !important;
+  border-radius: 0;
+  background: transparent;
+  line-height: 0;
+  flex: none !important;
+  align-items: unset !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-page-banner img {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center top;
+  display: block !important;
+  vertical-align: top;
+}
+
+.site-page-shell[data-brand-page="events"] .events-sr-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-page-shell:has(.movies-hero) .movies-hero {
+  padding-top: clamp(4.5rem, 10vw, 7.5rem) !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-page--banner-only .events-promo-strip,
+.site-page-shell[data-brand-page="events"] .events-page--banner-only .events-body {
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+/* Events — promo cards after banner (no large image strip) */
+.site-page-shell[data-brand-page="events"] .events-promo-strip {
+  padding-bottom: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-head {
+  max-width: 40rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-head h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-head p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.35rem);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .site-page-shell[data-brand-page="events"] .events-promo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-card {
+  border-radius: 20px;
+  padding: clamp(1.25rem, 2.5vw, 1.65rem);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 16px 40px rgba(15, 20, 55, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82) !important;
+  margin-bottom: 0.45rem;
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 900;
+  color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-sub {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+  padding-bottom: 2px;
+}
+
+.site-page-shell[data-brand-page="events"] .events-promo-cta:hover {
+  border-bottom-color: #ffffff;
+}

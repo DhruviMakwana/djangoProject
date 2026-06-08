@@ -655,6 +655,7 @@ class FunGamesCtaSerializer(serializers.ModelSerializer):
 # Movies Page Serializers
 class MovieHeroSerializer(serializers.ModelSerializer):
     formats_list = serializers.SerializerMethodField()
+    banner_image_url = serializers.SerializerMethodField()
 
     class Meta:
         model = MovieHero
@@ -664,6 +665,14 @@ class MovieHeroSerializer(serializers.ModelSerializer):
         if obj.formats:
             return [f.strip() for f in obj.formats.split(',') if f.strip()]
         return []
+
+    def get_banner_image_url(self, obj):
+        if not obj.banner_image_url:
+            return None
+        request = self.context.get('request')
+        if request:
+            return request.build_absolute_uri(obj.banner_image_url.url)
+        return obj.banner_image_url.url
 
 
 class MovieExperienceSerializer(serializers.ModelSerializer):
@@ -715,7 +724,17 @@ class MovieCtaSerializer(serializers.ModelSerializer):
 class ContactInquirySerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactInquiry
-        fields = '__all__'
+        fields = [
+            "id",
+            "name",
+            "email",
+            "phone",
+            "subject",
+            "inquiry_type",
+            "message",
+            "submitted_at",
+        ]
+        read_only_fields = ["id", "submitted_at"]
 
 
 class ContactHeroSerializer(serializers.ModelSerializer):

@@ -1,0 +1,285 @@
+/**
+ * Avinash Magneto Mall — UI implementation (Corporate Identity Guidelines)
+ * Typography on surfaces: navy body on white/cream panels; white on brand gradients (heroes).
+ */
+
+:root {
+  --brand-text-on-light: #1e2a5e;
+  --brand-text-on-light-muted: #5a6294;
+  --brand-heading-on-light: #2b3990;
+  --brand-text-on-gradient: #ffffff;
+  --brand-text-on-gradient-muted: rgba(255, 255, 255, 0.88);
+  --brand-surface-light: rgba(255, 255, 255, 0.94);
+  --brand-surface-light-solid: #ffffff;
+  --site-header-offset: calc(14px + 48px + 14px + 1px);
+  --site-shell-white-band: 0px;
+}
+
+/* Fixed header clearance (global.css adds site-page-gap-top; home/heroes opt out in brand-page-rhythm) */
+.site-page-shell:not(:has(.hero-split)):not(:has(.movies-hero)):not(:has(.events-hero)):not(:has(.events-page-banner)):not(:has(.store-hero-banner)):not(:has(.food-zone-hero-banner)):not(:has(.fun-hero)):not(:has(.fun-page-banner)):not(:has(.offices-page-banner)) {
+  padding-top: calc(var(--site-header-offset) + var(--site-page-gap-top, 0px));
+}
+
+/* —— Light content surfaces (PDF: Avenir Roman, navy text) —— */
+.site-page-shell .about-section,
+.site-page-shell .about-section--muted,
+.site-page-shell .about-metrics,
+.site-page-shell .about-slider-section,
+.site-page-shell .about-cta,
+.site-page-shell .about-split-copy,
+.site-page-shell .about-block-head,
+.site-page-shell .movies-experience,
+.site-page-shell .movies-experience-head,
+.site-page-shell .movies-section-head,
+.site-page-shell .movies-bottom-cta,
+.site-page-shell .events-body,
+.site-page-shell .events-highlights,
+.site-page-shell .events-section-head,
+.site-page-shell .events-footnote,
+.site-page-shell .club-featured-wrap,
+.site-page-shell .club-highlights,
+.site-page-shell .club-cta,
+.site-page-shell .club-section-head,
+.site-page-shell .club-feature-body,
+.site-page-shell .club-highlight-body,
+.site-page-shell .club-venue-body,
+.site-page-shell .club-venue-head,
+.site-page-shell .club-cta-copy,
+.site-page-shell .fun-section-head,
+.site-page-shell .fun-story-body,
+.site-page-shell .fun-cta-inner,
+.site-page-shell .fun-stats-strip,
+.site-page-shell .offices-stats,
+.site-page-shell .offices-services,
+.site-page-shell .offices-split-copy,
+.site-page-shell .offices-feature-body,
+.site-page-shell .offices-service-pill,
+.site-page-shell .food-zone-body,
+.site-page-shell .food-zone-sidebar,
+.site-page-shell .food-zone-main,
+.site-page-shell .fz-card,
+.site-page-shell .store-grid-section,
+.site-page-shell .store-card,
+.site-page-shell .services-grid,
+.site-page-shell .service-card,
+.site-page-shell .privacy-content-wrapper,
+.site-page-shell .privacy-card,
+.site-page-shell .contact-form-wrap,
+.site-page-shell .contact-info-card,
+.site-page-shell .mall-map-body,
+.site-page-shell .mall-map-sidebar,
+.site-page-shell .mall-map-details,
+.site-page-shell .brands-showcase-section,
+.site-page-shell .featured-section,
+.site-page-shell .video-showcase-section,
+.site-page-shell .extra-experiences-section,
+.site-page-shell .hero-split {
+  color: var(--brand-text-on-gradient);
+}
+
+body.light-mode .site-page-shell .dining-interactive-section,
+body.light-mode .site-page-shell .newsletter-section {
+  color: var(--brand-text-on-light);
+}
+
+.site-page-shell .about-section h2,
+.site-page-shell .about-section h3,
+.site-page-shell .about-block-head h2,
+.site-page-shell .about-split-copy h2,
+.site-page-shell .movies-experience-title,
+.site-page-shell .movie-card-title,
+.site-page-shell .club-section-head h2,
+.site-page-shell .club-feature-body h3,
+.site-page-shell .club-highlight-body h3,
+.site-page-shell .club-venue-body h3,
+.site-page-shell .club-venue-head h2,
+.site-page-shell .fun-story-body h2,
+.site-page-shell .offices-feature-body h3,
+.site-page-shell .food-zone-main h2,
+.site-page-shell .fz-card h3,
+.site-page-shell .service-info h3,
+.site-page-shell .privacy-title,
+.site-page-shell .featured-section .luxury-section-heading,
+.site-page-shell .video-showcase-section .section-title {
+  color: var(--brand-text-on-gradient) !important;
+}
+
+body.light-mode .site-page-shell .brands-showcase-section .luxury-section-heading {
+  color: var(--brand-text-on-gradient) !important;
+}
+
+/* offices kickers on gradient → brand-gradient-labels.css */
+
+body.light-mode .site-page-shell .newsletter-title {
+  color: var(--brand-heading-on-light) !important;
+}
+
+.site-page-shell:not([data-brand-page="about"]) .about-split-copy p,
+.site-page-shell .about-block-lead,
+.site-page-shell .movies-section-head p,
+.site-page-shell .movies-experience-lead,
+.site-page-shell .club-section-lead,
+.site-page-shell .club-feature-body p,
+.site-page-shell .club-highlight-body p,
+.site-page-shell .club-venue-body p,
+.site-page-shell .club-venue-lead,
+.site-page-shell .fun-section-head p,
+.site-page-shell .offices-split-copy p,
+.site-page-shell .brand-desc,
+.site-page-shell .service-info p,
+.site-page-shell .privacy-loading-screen,
+.privacy-loading-screen {
+  color: var(--brand-text-on-light);
+}
+
+.privacy-loading-screen {
+  min-height: min(70vh, 600px);
+  display: grid;
+  place-items: center;
+  background: var(--brand-surface-light-solid);
+}
+
+/* Kickers/tags on gradient → brand-gradient-labels.css */
+
+/* —— Heroes on brand gradient / dark scrim (PDF: white type) —— */
+.site-page-shell [class*="-hero"]:not(.hero-split):not(.offices-hero):not(.movies-experience):not(.movies-experience-head):not(.events-hero-showcase),
+.site-page-shell .movies-hero,
+.site-page-shell .events-hero,
+.site-page-shell .about-hero,
+.site-page-shell .club-hero,
+.site-page-shell .fun-hero,
+.site-page-shell .food-zone-hero,
+.site-page-shell .contact-hero,
+.site-page-shell .services-hero,
+.site-page-shell .store-hero,
+.site-page-shell .mall-map-hero,
+.site-page-shell .privacy-hero,
+.site-page-shell .movies-hero-inner,
+.site-page-shell .events-hero-inner,
+.site-page-shell .about-hero-inner,
+.site-page-shell .club-hero-inner,
+.site-page-shell .fun-hero-inner,
+.site-page-shell .contact-hero-inner {
+  color: var(--brand-text-on-gradient);
+}
+
+.site-page-shell .movies-hero h1,
+.site-page-shell .movies-hero h2,
+.site-page-shell [class*="-hero"]:not(.offices-hero):not(.movies-experience):not(.movies-experience-head) h1,
+.site-page-shell [class*="-hero"]:not(.offices-hero):not(.movies-experience):not(.movies-experience-head):not(.events-hero-showcase) h2,
+.site-page-shell .movies-hero-title,
+.site-page-shell .events-hero-title,
+.site-page-shell .about-hero-title,
+.site-page-shell .club-hero-title,
+.site-page-shell .fun-hero-title,
+.site-page-shell .food-zone-hero h1,
+.site-page-shell .contact-hero-title,
+.site-page-shell .services-hero h1,
+.site-page-shell .mall-map-hero-title {
+  color: var(--brand-text-on-gradient) !important;
+}
+
+.site-page-shell .movies-hero p,
+.site-page-shell [class*="-hero"]:not(.offices-hero):not(.movies-experience):not(.movies-experience-head) p,
+.site-page-shell [class*="-hero"]:not(.offices-hero):not(.movies-experience):not(.movies-experience-head) .lead,
+.site-page-shell .movies-hero-lead,
+.site-page-shell .events-hero-lead,
+.site-page-shell .about-hero-lead,
+.site-page-shell .club-hero-lead,
+.site-page-shell .fun-hero-lead,
+.site-page-shell .food-zone-hero p,
+.site-page-shell .contact-hero-lead,
+.site-page-shell .mall-map-hero-lead {
+  color: var(--brand-text-on-gradient-muted) !important;
+}
+
+/* Hero eyebrows/pills on gradient → brand-gradient-labels.css */
+
+/* Photo heroes with light scrim — navy type (offices banner) */
+.site-page-shell .offices-hero,
+.site-page-shell .offices-hero-inner {
+  color: var(--brand-text-on-light);
+}
+
+.site-page-shell .offices-hero-title {
+  color: var(--brand-heading-on-light) !important;
+  text-shadow: none;
+}
+
+.site-page-shell .offices-hero-lead {
+  color: var(--brand-text-on-light-muted) !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-kicker,
+.site-page-shell[data-brand-page="offices"] .offices-hero .offices-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-left-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Event cards / dark image overlays keep light text */
+.site-page-shell .event-card-body,
+.site-page-shell .events-highlight-title,
+.site-page-shell .events-highlight-sub,
+.site-page-shell .movie-card-overlay {
+  color: var(--brand-text-on-gradient);
+}
+
+/* Header & footer — always light surface, navy type (PDF) */
+.header-glass,
+.header-glass .nav-left a,
+.header-glass .nav-right a,
+.header-glass .brand-lockup__wordmark,
+.mobile-nav-overlay .mobile-links a {
+  color: var(--brand-heading-on-light);
+}
+
+footer.site-footer,
+footer.site-footer a,
+footer.site-footer h4,
+footer.site-footer p {
+  color: var(--brand-text-on-light-muted);
+}
+
+footer.site-footer h4,
+footer.site-footer .brand-lockup-wordmark {
+  color: var(--brand-heading-on-light);
+}
+
+/* Data loading state — full viewport white (see page-loader.css) */
+.brand-page-loading {
+  color: var(--brand-text-on-light);
+}
+
+/* Home: brand guidelines override dark-theme text on content */
+body.dark-mode .site-page-shell .home-main.light-mode,
+body.dark-mode .site-page-shell .home-main.dark-mode {
+  color: var(--brand-text-on-gradient);
+}
+
+body.dark-mode .site-page-shell .home-main .featured-section,
+body.dark-mode .site-page-shell .home-main .extra-experiences-section,
+body.dark-mode .site-page-shell .home-main .video-showcase-section,
+body.dark-mode .site-page-shell .home-main .hero-split {
+  color: var(--brand-text-on-gradient) !important;
+  --color-title-text: #ffffff !important;
+  --color-text: rgba(255, 255, 255, 0.92) !important;
+}
+
+body.dark-mode .site-page-shell .home-main .brands-showcase-section,
+body.dark-mode .site-page-shell .home-main .dining-interactive-section,
+body.dark-mode .site-page-shell .home-main .newsletter-section {
+  color: var(--brand-text-on-gradient) !important;
+}
+
+body.dark-mode .site-page-shell .home-main .hero-title,
+body.dark-mode .site-page-shell .home-main .section-title {
+  color: #ffffff !important;
+}
+
+/* Home events showcase: glass box uses navy type (brand-glass-panels.css) */
+body.dark-mode .site-page-shell .events-hero-showcase .events-hero-kicker {
+  color: #ffffff !important;
+}
+
+/* Movies white panels — navy inside opaque cards only (brand-page-contrast.css) */

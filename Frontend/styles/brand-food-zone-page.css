@@ -1,0 +1,85 @@
+/**
+ * Food Zone page — PPT banner (image only, no text overlay)
+ */
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0;
+  padding: 0;
+  overflow: visible !important;
+  border-radius: 0;
+  background: transparent;
+  line-height: 0;
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner img {
+  position: relative;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: top center;
+  display: block !important;
+  vertical-align: top;
+}
+
+/* Filter sidebar — white panel, orange chips */
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar {
+  background: #ffffff !important;
+  border: 1px solid rgba(43, 57, 144, 0.1) !important;
+  box-shadow: 0 12px 36px rgba(43, 57, 144, 0.1) !important;
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-group-title {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-chip,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-chip.cuisine-chip {
+  background: transparent !important;
+  color: #f26522 !important;
+  -webkit-text-fill-color: #f26522 !important;
+  border: 1px solid rgba(242, 101, 34, 0.45) !important;
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-chip:hover,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-chip.active,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-chip.cuisine-chip:hover,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-chip.cuisine-chip.active {
+  background: #f26522 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #f26522 !important;
+  box-shadow: 0 4px 14px rgba(242, 101, 34, 0.25);
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-clear-btn {
+  color: #f26522 !important;
+  -webkit-text-fill-color: #f26522 !important;
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-page--banner-only .food-zone-body {
+  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem)) clamp(3rem, 5vw, 4rem);
+  max-width: var(--site-content-max, 1400px);
+  margin: 0 auto;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-sr-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

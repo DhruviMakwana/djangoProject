@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { loadMoviesPage } from "../services/movies.service";
 import { devConsoleError } from "@/core/utils/devLog";
+import { resolveMoviePoster } from "@/shared/config/moviePosters";
 
 export function useMoviesData() {
   const [data, setData] = useState(null);
@@ -39,7 +40,7 @@ export function useMoviesData() {
         genre: m.genre,
         rating: m.rating,
         duration: m.duration,
-        poster: m.poster || m.poster_url,
+        poster: resolveMoviePoster(m.title, m.poster || m.poster_url),
         times: m.times_list || (m.times ? m.times.split(",").map(t => t.trim()) : []),
         synopsis: m.synopsis,
         category: m.category,

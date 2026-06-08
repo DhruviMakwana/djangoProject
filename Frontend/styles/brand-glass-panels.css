@@ -1,0 +1,96 @@
+/**
+ * Home glass panels — frosted over gradient, white type
+ */
+
+.site-page-shell .events-hero-showcase {
+  background: transparent !important;
+  color: #ffffff;
+}
+
+.site-page-shell .events-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(43, 57, 144, 0.15) 0%,
+    rgba(127, 63, 152, 0.25) 45%,
+    rgba(242, 101, 34, 0.2) 100%
+  ) !important;
+}
+
+.site-page-shell .events-hero-vignette {
+  background: radial-gradient(
+    circle at 70% 40%,
+    transparent 35%,
+    rgba(43, 57, 144, 0.35) 100%
+  ) !important;
+}
+
+.site-page-shell .events-hero-kicker,
+.site-page-shell .events-hero-header-top {
+  color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell .events-hero-glass-box {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 20px 50px rgba(43, 57, 144, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.site-page-shell .events-hero-glass-box .events-hero-headline,
+.site-page-shell .events-hero-glass-box .events-hero-desc-copy,
+.site-page-shell .events-hero-glass-box .events-hero-tag-badge,
+.site-page-shell .events-hero-glass-box .events-hero-btn-secondary {
+  color: #ffffff !important;
+}
+
+.site-page-shell .events-hero-glass-box .events-hero-desc-copy {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell .stage-gradient-veil {
+  background: linear-gradient(
+    90deg,
+    rgba(43, 57, 144, 0.55) 0%,
+    rgba(127, 63, 152, 0.25) 45%,
+    transparent 75%
+  ) !important;
+}
+
+.site-page-shell .flagship-glass-card {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(28px) !important;
+  -webkit-backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.site-page-shell .flagship-glass-card .flagship-brand-title,
+.site-page-shell .flagship-glass-card .flagship-desc-copy {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(43, 57, 144, 0.35);
+}
+
+.site-page-shell .flagship-glass-card .flagship-desc-copy {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell .flagship-glass-card .flagship-category,
+.site-page-shell .flagship-glass-card .flagship-index-counter {
+  color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell .hero-showcase__statbar {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.site-page-shell .hero-showcase__stat span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell .events-hero-thumb-btn .thumb-title {
+  color: #ffffff !important;
+}

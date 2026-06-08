@@ -4,6 +4,12 @@ from tinymce.models import HTMLField
 # Create your models here.
 from django.contrib.auth.models import AbstractUser
 
+BANNER_CONTENT_HELP = (
+    "When checked, title and text appear on the banner. "
+    "When unchecked, only the banner image is shown."
+)
+BANNER_IMAGE_HELP = "Background or full-width banner image (used for image-only mode or as hero backdrop)."
+
 
 class User(AbstractUser):
     phone = models.CharField(max_length=15, blank=True, null=True)
@@ -33,6 +39,10 @@ class HeroSectionHome(models.Model):
     image1_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     image2_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     image3_url = models.FileField(upload_to='uploads/', blank=True, null=True)
+    show_banner_content = models.BooleanField(
+        default=True,
+        help_text=BANNER_CONTENT_HELP + " Home: controls the text column beside the slider.",
+    )
 
     class Meta:
         verbose_name = "1. Hero Section (Home)"
@@ -201,6 +211,8 @@ class EventHero(models.Model):
     eyebrow = models.CharField(max_length=100, default="Festivals & experiences")
     title = models.CharField(max_length=200, default="The city's stage, under our dome")
     lead = models.TextField(default="International-calibre productions, brand-first activations, and family weekends—curated so every visit feels like opening night.")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "7. Event Hero Section"
@@ -271,6 +283,8 @@ class ServiceHero(models.Model):
     tag = models.CharField(max_length=100, default="Signature Amenities")
     title = models.CharField(max_length=200, default="Bespoke Luxury <br /> <span>Services</span>")
     description = models.TextField(default="Elevating your shopping journey with personalized care and seamless convenience. Discover the pinnacle of hospitality at Magneto Mall.")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "11. Service Hero Section"
@@ -307,6 +321,8 @@ class AboutHero(models.Model):
     btn1_link = models.CharField(max_length=200, default="#about-intro")
     btn2_text = models.CharField(max_length=50, default="Partner with us")
     btn2_link = models.CharField(max_length=200, default="/contact")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "13. About Hero Section"
@@ -423,6 +439,8 @@ class ClubroomHero(models.Model):
     btn1_link = models.CharField(max_length=200, default="/contact")
     btn2_text = models.CharField(max_length=100, default="Tonight's lineup")
     btn2_link = models.CharField(max_length=200, default="#club-featured")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "20. Clubroom Hero"
@@ -562,6 +580,8 @@ class OfficesHero(models.Model):
     btn1_link = models.CharField(max_length=200, default="/contact")
     btn2_text = models.CharField(max_length=100, default="View specifications")
     btn2_link = models.CharField(max_length=200, default="#offices-spec")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "26. Offices Hero"
@@ -688,6 +708,8 @@ class StoreHero(models.Model):
     stat2_label = models.CharField(max_length=50, default="Categories")
     stat3_num = models.CharField(max_length=50, default="3")
     stat3_label = models.CharField(max_length=50, default="Floors")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "32. Store Hero Section"
@@ -724,12 +746,14 @@ class FoodZoneHero(models.Model):
     title = models.CharField(max_length=200, default="Food &amp; <span>Dining</span>")
     description = models.TextField(default="From casual bites to fine dining — explore Magneto Mall's curated collection of restaurants, cafés, and bars, each offering a distinct culinary journey.")
     image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
     stat1_num = models.CharField(max_length=50, default="9+")
     stat1_label = models.CharField(max_length=50, default="Restaurants")
     stat2_num = models.CharField(max_length=50, default="5")
     stat2_label = models.CharField(max_length=50, default="Cuisines")
     stat3_num = models.CharField(max_length=50, default="Mon – Sun")
     stat3_label = models.CharField(max_length=50, default="11 AM – 1 AM")
+    show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "33. Food Zone Hero Section"
@@ -795,6 +819,8 @@ class FunGamesHero(models.Model):
     btn1_link = models.CharField(max_length=200, default="/contact")
     btn2_text = models.CharField(max_length=50, default="Explore experiences")
     btn2_link = models.CharField(max_length=200, default="#fun-experiences")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "34. Fun Games Hero"
@@ -904,6 +930,8 @@ class MovieHero(models.Model):
     stat2_label = models.CharField(max_length=50, default="Laser line-up")
     stat3_num = models.CharField(max_length=50, default="24/7")
     stat3_label = models.CharField(max_length=50, default="Online booking")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "35. Movie Hero"
@@ -1034,6 +1062,8 @@ class ContactHero(models.Model):
     btn1_link = models.CharField(max_length=200, default="#contact-form")
     btn2_text = models.CharField(max_length=100, default="View map")
     btn2_link = models.CharField(max_length=200, default="#contact-map")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
         verbose_name = "37. Contact Hero"

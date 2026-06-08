@@ -2,6 +2,10 @@
 
 import { useEffect } from "react";
 import { useFunGamesData } from "../state/useFunGamesData";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import ContentOverBanner from "@/shared/components/ContentOverBanner";
+import { showBannerContent } from "@/shared/utils/bannerDisplay";
 
 export default function FunGamesPage() {
   const { hero, stats, banner, features, story, passes, cta, isLoading } = useFunGamesData();
@@ -29,40 +33,49 @@ export default function FunGamesPage() {
   }, [isLoading]); // Re-run intersection observer if content finishes loading
 
   if (isLoading) {
-    return (
-      <div className="loading-screen" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a', color: '#d4af37' }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: '300', letterSpacing: '2px', textTransform: 'uppercase' }}>Loading Fun & Games...</div>
-      </div>
-    );
+    return <BrandPageLoading label="Loading fun and games" />;
   }
 
+  const imageOnly = hero && !showBannerContent(hero, false);
+
   return (
-    <main className={`fun-page ${!hero ? "no-hero" : ""}`}>
-      {hero && (
-        <section className="fun-hero" aria-label="Fun and Games at Magneto">
-          <div className="fun-hero-bg" aria-hidden="true" />
-          <div className="fun-hero-scrim" aria-hidden="true" />
-          <div className="fun-hero-inner">
-            <span className="fun-kicker">{hero.kicker}</span>
-            <h1 className="fun-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-            <p className="fun-hero-lead">{hero.lead}</p>
-            <div className="fun-hero-actions">
-              <a href={hero.btn1_link} className="fun-btn fun-btn--primary">
-                {hero.btn1_text}
-              </a>
-              <a href={hero.btn2_link} className="fun-btn fun-btn--ghost">
-                {hero.btn2_text}
-              </a>
-            </div>
+    <main className={`fun-page ${!hero ? "no-hero" : ""}${imageOnly ? " fun-page--banner-only" : ""}`}>
+      {imageOnly ? (
+        <PageImageBanner
+          pageId="fun"
+          hero={hero}
+          className="fun-page-banner"
+          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Magneto The Mall"}
+          alt="Fun and Games at Magneto The Mall, Raipur"
+        />
+      ) : hero ? (
+        <ContentOverBanner
+          hero={hero}
+          className="fun-hero"
+          bgClassName="fun-hero-bg"
+          scrimClassName="fun-hero-scrim"
+          innerClassName="fun-hero-inner fun-container"
+          ariaLabel="Fun and Games at Magneto"
+        >
+          <span className="fun-kicker">{hero.kicker}</span>
+          <h1 className="fun-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
+          <p className="fun-hero-lead">{hero.lead}</p>
+          <div className="fun-hero-actions">
+            {hero.btn1_text && (
+              <a href={hero.btn1_link} className="fun-btn fun-btn--gold">{hero.btn1_text}</a>
+            )}
+            {hero.btn2_text && (
+              <a href={hero.btn2_link} className="fun-btn fun-btn--outline">{hero.btn2_text}</a>
+            )}
           </div>
-        </section>
-      )}
+        </ContentOverBanner>
+      ) : null}
 
       {stats && stats.length > 0 && (
         <section className="fun-stats-strip" aria-label="Fun and Games at a glance">
           <ul className="fun-stats-inner">
             {stats.map((s) => (
-              <li key={s.label} className="fun-stat-block">
+              <li key={s.label} className="fun-stat-block fun-stat-card">
                 <strong>{s.value}</strong>
                 <span>{s.label}</span>
               </li>
@@ -72,21 +85,35 @@ export default function FunGamesPage() {
       )}
 
       {banner && (
-        <section className="fun-strip-banner fun-io" aria-labelledby="fun-strip-heading">
-          <div className="fun-strip-banner__inner">
-            <div
-              className="fun-strip-banner__bg"
-              aria-hidden="true"
-              style={{
-                backgroundImage: `url('${banner.image_url}')`,
-              }}
-            />
-            <div className="fun-strip-banner__scrim" aria-hidden="true" />
-            <div className="fun-strip-banner__copy">
+        <section className="fun-intro fun-io" aria-labelledby="fun-intro-heading">
+          <div className="fun-container">
+            <header className="fun-intro-head">
               <span className="fun-kicker">{banner.kicker}</span>
-              <h2 id="fun-strip-heading" dangerouslySetInnerHTML={{ __html: banner.title }} />
+              <h2 id="fun-intro-heading" dangerouslySetInnerHTML={{ __html: banner.title }} />
               <p>{banner.description}</p>
-            </div>
+            </header>
+            <ul className="fun-perk-grid">
+              <li className="fun-perk-card">
+                <span className="fun-perk-icon" aria-hidden="true">🎮</span>
+                <h3>All-ages play</h3>
+                <p>Timezone arcade, Jumpy, and Kool Kidz — toddlers to teens on one gaming deck.</p>
+              </li>
+              <li className="fun-perk-card">
+                <span className="fun-perk-icon" aria-hidden="true">🛍️</span>
+                <h3>Shop · Dine · Play</h3>
+                <p>Retail, food court, and fun under one roof — no extra trip across town.</p>
+              </li>
+              <li className="fun-perk-card">
+                <span className="fun-perk-icon" aria-hidden="true">🎉</span>
+                <h3>Parties &amp; groups</h3>
+                <p>Birthday bashes, school outings, and family weekends with dedicated party lanes.</p>
+              </li>
+              <li className="fun-perk-card">
+                <span className="fun-perk-icon" aria-hidden="true">📍</span>
+                <h3>Easy to find</h3>
+                <p>Enter via Grand Plaza escalators or the east parking bridge — strollers welcome.</p>
+              </li>
+            </ul>
           </div>
         </section>
       )}

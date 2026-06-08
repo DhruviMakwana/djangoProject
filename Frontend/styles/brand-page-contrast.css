@@ -1,0 +1,329 @@
+/**
+ * Visible brand gradient → white type
+ * Opaque white cards / footer / header → navy (exceptions below)
+ */
+
+.site-page-shell {
+  --color-title-text: #ffffff;
+  --color-text: rgba(255, 255, 255, 0.92);
+  --color-text-muted: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.site-page-shell h1,
+.site-page-shell h2,
+.site-page-shell h3,
+.site-page-shell h4,
+.site-page-shell h5,
+.site-page-shell h6 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.site-page-shell p,
+.site-page-shell li,
+.site-page-shell label,
+.site-page-shell .lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Section heads & home blocks on gradient */
+.site-page-shell .events-section-head,
+.site-page-shell .events-section-head h2,
+.site-page-shell .events-section-head p,
+.site-page-shell .events-footnote,
+.site-page-shell .club-section-head,
+.site-page-shell .club-section-head h2,
+.site-page-shell .club-section-lead,
+.site-page-shell .about-block-head,
+.site-page-shell .about-block-head h2,
+.site-page-shell .about-block-lead,
+.site-page-shell .about-split-copy h2,
+.site-page-shell .about-split-copy p,
+.site-page-shell .movies-section-head,
+.site-page-shell .movies-section-head h2,
+.site-page-shell .movies-section-head p,
+.site-page-shell .movies-category-head h2,
+.site-page-shell .movies-category-lead,
+.site-page-shell .fun-section-head h2,
+.site-page-shell .fun-section-head p,
+.site-page-shell .offices-split-copy h2,
+.site-page-shell .offices-split-copy p,
+.site-page-shell .brands-showcase-section .luxury-section-heading,
+.site-page-shell .brands-showcase-section .brands-subtitle,
+.site-page-shell .brands-showcase-section .spotlight-header span,
+.site-page-shell .featured-section .luxury-section-heading,
+.site-page-shell .video-showcase-section .section-title,
+.site-page-shell .video-showcase-section .video-pills span,
+.site-page-shell .video-showcase-section .video-showcase-text,
+.site-page-shell .mall-map-sidebar,
+.site-page-shell .mall-map-body > p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.site-page-shell .events-section-head p,
+.site-page-shell .movies-section-head p,
+.site-page-shell .club-section-lead,
+.site-page-shell .about-block-lead,
+.site-page-shell .about-block-lead--on-light,
+.site-page-shell .about-split-copy p,
+.site-page-shell .brands-showcase-section .brands-subtitle,
+.site-page-shell .video-showcase-section .video-pills span {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Accent labels on gradient → white; white panels → orange (brand-gradient-labels.css) */
+
+/* Home glass panels — gradient shows through */
+.site-page-shell .events-hero-glass-box,
+.site-page-shell .events-hero-glass-box .events-hero-headline,
+.site-page-shell .events-hero-glass-box .events-hero-desc-copy,
+.site-page-shell .events-hero-glass-box .events-hero-tag-badge,
+.site-page-shell .events-hero-glass-box .events-hero-btn-secondary,
+.site-page-shell .events-hero-thumb-btn .thumb-title,
+.site-page-shell .flagship-glass-card,
+.site-page-shell .flagship-glass-card .flagship-brand-title,
+.site-page-shell .flagship-glass-card .flagship-desc-copy,
+.site-page-shell .events-hero-kicker,
+.site-page-shell .events-hero-showcase {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.site-page-shell .events-hero-glass-box .events-hero-desc-copy,
+.site-page-shell .flagship-glass-card .flagship-desc-copy,
+.site-page-shell .events-hero-thumb-btn .thumb-title {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88);
+}
+
+.site-page-shell .events-hero-glass-box .events-hero-tag-badge {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.site-page-shell .events-hero-glass-box .events-hero-btn-secondary {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.site-page-shell .hero-showcase__statbar,
+.site-page-shell .hero-showcase__stat span {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell .hero-showcase__stat strong {
+  color: var(--color-primary, #f26522) !important;
+}
+
+/* Photo / dark heroes */
+.site-page-shell [class*="-hero"]:not(.hero-split):not(.offices-hero),
+.site-page-shell .movies-hero,
+.site-page-shell .events-hero:not(.events-hero-showcase),
+.site-page-shell .about-hero,
+.site-page-shell .club-hero,
+.site-page-shell .fun-hero,
+.site-page-shell .food-zone-hero,
+.site-page-shell .contact-hero,
+.site-page-shell .services-hero,
+.site-page-shell .store-hero,
+.site-page-shell .mall-map-hero,
+.site-page-shell .privacy-hero {
+  color: #ffffff;
+}
+
+.site-page-shell .offices-hero,
+.site-page-shell .offices-hero-title,
+.site-page-shell .offices-hero-lead {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.site-page-shell .offices-hero-lead {
+  color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Dark image card overlays */
+.site-page-shell .event-card-body,
+.site-page-shell .movie-card-overlay,
+.site-page-shell .exp-glass-content {
+  color: #ffffff !important;
+}
+
+/* —— Opaque white surfaces → navy type —— */
+.site-page-shell .movie-card,
+.site-page-shell .movie-card .movie-card-body,
+.site-page-shell .movie-card .movie-card-title,
+.site-page-shell .movie-card .movie-card-desc,
+.site-page-shell .movie-card .movie-card-meta,
+.site-page-shell .movie-card .movie-card-duration,
+.site-page-shell .brand-surface-panel,
+.site-page-shell .brand-surface-panel h2,
+.site-page-shell .brand-surface-panel h3,
+.site-page-shell .brand-surface-panel p,
+.site-page-shell .brand-surface-panel li,
+.site-page-shell .store-card,
+.site-page-shell .store-card h3,
+.site-page-shell .store-card p,
+.site-page-shell .service-card,
+.site-page-shell .service-card .service-info h3,
+.site-page-shell .service-card .service-info p,
+.site-page-shell .fz-card,
+.site-page-shell .fz-card h3,
+.site-page-shell .fz-card p,
+.site-page-shell .fun-perk-card,
+.site-page-shell .fun-perk-card h3,
+.site-page-shell .fun-perk-card p,
+.site-page-shell .fun-pass-card,
+.site-page-shell .fun-pass-card h3,
+.site-page-shell .fun-pass-card p,
+.site-page-shell .fun-card,
+.site-page-shell .fun-card .fun-card-body,
+.site-page-shell .fun-card .fun-card-body h3,
+.site-page-shell .fun-card .fun-card-body p,
+.site-page-shell .club-feature-card,
+.site-page-shell .club-feature-card .club-feature-body,
+.site-page-shell .club-feature-card .club-feature-body h3,
+.site-page-shell .club-feature-card .club-feature-body p,
+.site-page-shell .club-highlight-card,
+.site-page-shell .club-highlight-card .club-highlight-body,
+.site-page-shell .club-highlight-card .club-highlight-body h3,
+.site-page-shell .club-highlight-card .club-highlight-body p,
+.site-page-shell .events-feature-card,
+.site-page-shell .events-feature-card .events-feature-content,
+.site-page-shell .events-feature-card .events-feature-content h3,
+.site-page-shell .events-feature-card .events-feature-content p,
+.site-page-shell .about-pillar,
+.site-page-shell .about-pillar-body,
+.site-page-shell .about-pillar-body h3,
+.site-page-shell .about-pillar-body p,
+.site-page-shell:not([data-brand-page="privacy"]) .privacy-card,
+.site-page-shell:not([data-brand-page="privacy"]) .privacy-card p,
+.site-page-shell:not([data-brand-page="privacy"]) .privacy-title,
+.site-page-shell .contact-panel,
+.site-page-shell .contact-panel h2,
+.site-page-shell .contact-panel h3,
+.site-page-shell .contact-panel p,
+.site-page-shell .contact-panel .contact-panel-note,
+.site-page-shell .contact-panel label,
+.site-page-shell .contact-panel input,
+.site-page-shell .contact-panel textarea,
+.site-page-shell .contact-panel select,
+.site-page-shell .contact-map,
+.site-page-shell .contact-map h3,
+.site-page-shell .contact-map p,
+.site-page-shell .contact-stat-card,
+.site-page-shell .contact-stat-card strong,
+.site-page-shell .contact-stat-card span,
+.site-page-shell .contact-departments,
+.site-page-shell .contact-departments h2,
+.site-page-shell .contact-departments h3,
+.site-page-shell .contact-departments p,
+.site-page-shell .contact-dept-title,
+.site-page-shell .contact-dept-lead,
+.site-page-shell .contact-dept-name,
+.site-page-shell .contact-dept-desc,
+.site-page-shell .contact-dept-body,
+.site-page-shell .contact-form-wrap,
+.site-page-shell .contact-form-wrap label,
+.site-page-shell .contact-form-wrap input,
+.site-page-shell .contact-form-wrap textarea,
+.site-page-shell .contact-form-wrap select,
+.site-page-shell .contact-info-card,
+.site-page-shell .contact-info-card h3,
+.site-page-shell .contact-info-card p,
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight,
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-title,
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-synopsis,
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-meta span {
+  --color-title-text: #2b3990;
+  --color-text: #1e2a5e;
+  --color-text-muted: #5a6294;
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e;
+}
+
+.site-page-shell .movie-card .movie-card-title,
+.site-page-shell .brand-surface-panel h2,
+.site-page-shell .brand-surface-panel h3,
+.site-page-shell .brand-surface-panel .movies-experience-title,
+.site-page-shell .store-card h3,
+.site-page-shell .fz-card h3,
+.site-page-shell .club-feature-card .club-feature-body h3,
+.site-page-shell .events-feature-card .events-feature-content h3,
+.site-page-shell .about-pillar-body h3,
+.site-page-shell:not([data-brand-page="privacy"]) .privacy-title,
+.site-page-shell .contact-info-card h3,
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-title {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990;
+}
+
+.site-page-shell .movie-card .movie-card-desc,
+.site-page-shell .brand-surface-panel p,
+.site-page-shell .club-feature-card .club-feature-body p,
+.site-page-shell .events-feature-card .events-feature-content p,
+.site-page-shell .about-pillar-body p,
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-synopsis {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294;
+}
+
+.site-page-shell .movie-card .movie-card-genre,
+.site-page-shell .brand-surface-panel .movies-kicker-light,
+.site-page-shell .events-feature-card .events-feature-tag,
+.site-page-shell .club-feature-card .club-feature-tag {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522);
+}
+
+/* Footer — light bar, navy type */
+footer.site-footer {
+  --color-title-text: #2b3990;
+  --color-text: #1e2a5e;
+  --color-text-muted: #5a6294;
+  --color-footer-bg: #fbfbfb !important;
+  background: #fbfbfb !important;
+  color: #1e2a5e !important;
+}
+
+footer.site-footer h4,
+footer.site-footer .brand-lockup-wordmark {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990;
+}
+
+footer.site-footer a,
+footer.site-footer p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294;
+}
+
+/* Dark mode toggle — same white-on-gradient */
+body.dark-mode .site-page-shell {
+  --color-title-text: #ffffff;
+  --color-text: rgba(255, 255, 255, 0.92);
+  --color-text-muted: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body.dark-mode .site-page-shell .events-section-head h2,
+body.dark-mode .site-page-shell .events-section-head p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+body.dark-mode .site-page-shell .events-section-head p {
+  color: rgba(255, 255, 255, 0.86) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.86);
+}
+
+body.dark-mode .site-page-shell .home-main .featured-section .section-title,
+body.dark-mode .site-page-shell .home-main .video-showcase-section .section-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}

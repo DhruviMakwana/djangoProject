@@ -1,0 +1,73 @@
+"""
+Magneto Mall — full site seed (all pages, one place).
+
+Run from magneto_backend/ (after migrate on live server):
+    python manage.py migrate
+    python manage.py seed_site
+
+Steps:
+  1. Presentation copy (home, about, events, contact)
+  2. Official CMS (home hero, store, food, movies, map)
+  3. Scraped tenants (stores, food, fun & games, clubroom, map pins)
+  4. Offices page
+  5. Gallery images across sections
+  6. Contact page
+  7. Guest services
+  8. Privacy policy
+"""
+from magneto_app.seed_contact import run as seed_contact
+from magneto_app.seed_hero_banners import (
+    backfill_hero_banners,
+    ensure_demo_page_banners,
+    ensure_movie_hero_fields,
+)
+from magneto_app.seed_images import run as seed_images
+from magneto_app.seed_offices import run as seed_offices
+from magneto_app.seed_official_cms import apply_official_cms
+from magneto_app.seed_presentation import run as seed_presentation
+from magneto_app.seed_privacy import run as seed_privacy
+from magneto_app.seed_scraped import run as seed_scraped
+from magneto_app.seed_services import run as seed_services
+
+
+def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
+    stdout.write(style.MIGRATE_HEADING("Magneto Mall — full site seed"))
+    stdout.write("Populates every page with official Magneto content.\n")
+
+    steps = []
+    if not skip_presentation:
+        steps.append((1, "Presentation copy (PPT)", lambda: seed_presentation(stdout, style)))
+    else:
+        stdout.write(style.WARNING("Skipped step 1 — presentation copy"))
+
+    steps.append((2, "Official CMS content", lambda: apply_official_cms(stdout, style)))
+
+    if not skip_scraped:
+        steps.append((3, "Scraped tenants", lambda: seed_scraped(stdout, style)))
+    else:
+        stdout.write(style.WARNING("Skipped step 3 — scraped tenants"))
+
+    steps.extend([
+        (4, "Offices page", lambda: seed_offices(stdout, style)),
+        (5, "Official gallery images", lambda: seed_images(stdout, style)),
+        (6, "Contact page", lambda: seed_contact(stdout, style)),
+        (7, "Guest services", lambda: seed_services(stdout, style, restore_defaults=True)),
+        (8, "Privacy policy", lambda: seed_privacy(stdout, style)),
+    ])
+
+    for number, label, fn in steps:
+        stdout.write(style.MIGRATE_LABEL(f"Step {number}: {label}"))
+        try:
+            fn()
+        except Exception as exc:
+            stdout.write(style.WARNING(f"  Warning — {exc}"))
+        else:
+            stdout.write(style.SUCCESS(f"  Step {number} complete"))
+
+    stdout.write(style.MIGRATE_LABEL("Final: hero banner images (CMS)"))
+    ensure_movie_hero_fields(stdout, style)
+    backfill_hero_banners(stdout, style)
+    ensure_demo_page_banners(stdout, style)
+
+    stdout.write("")
+    stdout.write(style.SUCCESS("Done — all site pages are populated."))

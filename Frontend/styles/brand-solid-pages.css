@@ -1,0 +1,233 @@
+/**
+ * Solid brand surfaces (orange · purple · white) — replaces page gradients.
+ * White type on orange/purple; navy/purple type on white panels.
+ */
+
+:root {
+  --brand-surface-orange: #f26522;
+  --brand-surface-purple: #7f3f98;
+  --brand-surface-white: #ffffff;
+  --brand-heading-on-solid: #ffffff;
+  --brand-heading-on-light: #2b3990;
+}
+
+/* Page shells — solid backgrounds only */
+.site-page-shell[data-brand-page="home"],
+body[data-brand-page="home"] {
+  --brand-page-background: var(--brand-surface-purple);
+}
+
+.site-page-shell[data-brand-page="about"],
+body[data-brand-page="about"] {
+  --brand-page-background: var(--brand-surface-purple);
+}
+
+.site-page-shell[data-brand-page="events"],
+body[data-brand-page="events"] {
+  --brand-page-background: var(--brand-surface-orange);
+}
+
+.site-page-shell[data-brand-page="store"],
+body[data-brand-page="store"] {
+  --brand-page-background: var(--brand-surface-purple);
+}
+
+.site-page-shell[data-brand-page="food-zone"],
+body[data-brand-page="food-zone"] {
+  --brand-page-background: var(--brand-surface-orange);
+}
+
+.site-page-shell[data-brand-page="movies"],
+body[data-brand-page="movies"] {
+  --brand-page-background: var(--brand-surface-purple);
+}
+
+.site-page-shell[data-brand-page="clubroom"],
+body[data-brand-page="clubroom"] {
+  --brand-page-background: var(--brand-surface-purple);
+}
+
+.site-page-shell[data-brand-page="fun-games"],
+body[data-brand-page="fun-games"] {
+  --brand-page-background: var(--brand-surface-orange);
+}
+
+.site-page-shell[data-brand-page="offices"],
+body[data-brand-page="offices"] {
+  --brand-page-background: var(--brand-surface-orange, #f26522);
+}
+
+.site-page-shell[data-brand-page="contact"],
+body[data-brand-page="contact"] {
+  --brand-page-background: var(--brand-surface-purple);
+}
+
+.site-page-shell[data-brand-page="services"],
+body[data-brand-page="services"] {
+  --brand-page-background: var(--brand-surface-white);
+}
+
+.site-page-shell[data-brand-page="mall-map"],
+body[data-brand-page="mall-map"] {
+  --brand-page-background: var(--brand-surface-white);
+}
+
+.site-page-shell[data-brand-page="privacy"],
+body[data-brand-page="privacy"] {
+  --brand-page-background: var(--brand-surface-white);
+}
+
+/* Solid page colour — header is opaque white; no white band (prevents scroll gap) */
+.site-page-shell,
+body[data-brand-page] {
+  background-color: var(--brand-page-background) !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: scroll;
+}
+
+/* White panels on solid pages */
+.site-page-shell .brand-surface-panel,
+.site-page-shell .events-feature-card,
+.site-page-shell .home-events-card,
+.site-page-shell .service-card,
+.site-page-shell .privacy-card,
+.site-page-shell .store-card,
+.site-page-shell .fz-card,
+.site-page-shell .movie-card .movie-card-body,
+.site-page-shell .contact-panel,
+.site-page-shell .contact-departments {
+  background: var(--brand-surface-white) !important;
+  color: var(--brand-heading-on-light) !important;
+}
+
+.site-page-shell .brand-surface-panel h2,
+.site-page-shell .brand-surface-panel h3,
+.site-page-shell .home-events-card h3,
+.site-page-shell .store-card h3,
+.site-page-shell .fz-card h3,
+.site-page-shell .service-card h3 {
+  color: var(--brand-heading-on-light) !important;
+  -webkit-text-fill-color: var(--brand-heading-on-light) !important;
+}
+
+/* Orange/purple section bands — white type */
+.site-page-shell .home-events-band--purple,
+.site-page-shell .home-events-band--orange,
+.site-page-shell .events-hero:not(.events-hero-showcase),
+.site-page-shell .store-hero,
+.site-page-shell .food-zone-hero {
+  color: #ffffff !important;
+}
+
+.site-page-shell .home-events-band--purple h2,
+.site-page-shell .home-events-band--orange h2,
+.site-page-shell .home-events-band--purple p,
+.site-page-shell .home-events-band--orange p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Services / privacy / mall-map — white page, purple headings */
+.site-page-shell[data-brand-page="services"] h1,
+.site-page-shell[data-brand-page="services"] h2,
+.site-page-shell[data-brand-page="privacy"] h1,
+.site-page-shell[data-brand-page="privacy"] h2,
+.site-page-shell[data-brand-page="mall-map"] h1,
+.site-page-shell[data-brand-page="mall-map"] h2 {
+  color: var(--brand-heading-on-light) !important;
+  -webkit-text-fill-color: var(--brand-heading-on-light) !important;
+}
+
+.site-page-shell[data-brand-page="services"],
+.site-page-shell[data-brand-page="privacy"],
+.site-page-shell[data-brand-page="mall-map"] {
+  color: #1e2a5e;
+}
+
+/* Store luxury banner — see brand-store-page.css */
+
+/* Home events card grid (replaces full-bleed slideshow) */
+.home-events-band {
+  padding: var(--section-space-y) var(--site-gutter-x);
+}
+
+.home-events-band--purple {
+  background: var(--brand-surface-purple) !important;
+}
+
+.home-events-band--orange {
+  background: var(--brand-surface-orange) !important;
+}
+
+.home-events-band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-events-band-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.home-events-band-head a {
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-events-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .home-events-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-events-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(43, 57, 144, 0.1);
+  box-shadow: 0 8px 24px rgba(43, 57, 144, 0.1);
+}
+
+.home-events-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.home-events-card-body {
+  padding: 12px 14px;
+}
+
+.home-events-card-body h3 {
+  font-size: 0.95rem;
+  margin: 0 0 4px;
+}
+
+.home-events-card-body p {
+  font-size: 0.8rem;
+  margin: 0;
+  color: #5a6294 !important;
+}
+
+/* Single home hero banner — no tiny rotating tiles */
+.hero-showcase__main-image:not(.is-active) {
+  display: none;
+}

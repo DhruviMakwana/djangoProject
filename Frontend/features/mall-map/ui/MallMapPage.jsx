@@ -212,7 +212,7 @@ export default function MallMapPage() {
           onClick={toggleTheme} 
           aria-label="Toggle dark/light theme"
         >
-          {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
+          {theme === 'light' ? '🌙' : '☀️'}
         </button>
       </div>
 

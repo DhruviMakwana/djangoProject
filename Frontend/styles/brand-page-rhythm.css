@@ -1,0 +1,383 @@
+/**
+ * Movies, Events, Fun & Games — section gaps so brand gradient shows between panels.
+ */
+
+:root {
+  --brand-section-gap: clamp(1.25rem, 2.75vw, 2rem);
+  --brand-section-inset-x: var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  --brand-panel-radius: 20px;
+  --brand-panel-bg: transparent;
+  --brand-panel-shadow: none;
+  --site-shell-white-band: 0px;
+  --site-content-pad-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+.site-page-shell,
+body[data-brand-page] {
+  background-color: var(--brand-page-background, #ffffff) !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: scroll;
+}
+
+/* Home + clubroom — hero handles header offset (no shell gap) */
+.site-page-shell:has(.hero-split),
+.site-page-shell[data-brand-page="home"],
+.site-page-shell:has(.club-hero),
+.site-page-shell[data-brand-page="clubroom"] {
+  padding-top: 0;
+  --site-shell-white-band: 0;
+}
+
+/* Banner / hero pages — sit flush below fixed header, full image visible */
+.site-page-shell:has(.movies-hero),
+.site-page-shell:has(.events-hero),
+.site-page-shell:has(.events-page-banner),
+.site-page-shell:has(.store-hero-banner),
+.site-page-shell:has(.food-zone-hero-banner),
+.site-page-shell:has(.offices-page-banner),
+.site-page-shell:has(.fun-hero),
+.site-page-shell:has(.fun-page-banner),
+.site-page-shell:has(.about-hero),
+.site-page-shell:has(.contact-hero),
+.site-page-shell:has(.services-hero),
+.site-page-shell:has(.movies-page.no-hero),
+.site-page-shell:has(.events-page.no-hero) {
+  --site-shell-white-band: 0;
+  padding-top: var(--site-header-offset);
+}
+
+/* Banner pages — content flush under fixed header (no scroll white line) */
+.site-page-shell:has(.events-page-banner) > main,
+.site-page-shell:has(.offices-page-banner) > main,
+.site-page-shell:has(.fun-page-banner) > main,
+.site-page-shell:has(.food-zone-hero-banner) > main,
+.site-page-shell:has(.store-hero-banner) > main,
+.site-page-shell:has(.about-hero) > main {
+  margin-top: 0;
+}
+
+/* Breathing room between header clearance and first in-page content */
+.site-page-shell:has(.events-page-banner) .events-promo-strip,
+.site-page-shell:has(.offices-page-banner) .offices-stats,
+.site-page-shell:has(.fun-page-banner) .fun-stats-strip,
+.site-page-shell:has(.food-zone-hero-banner) .food-zone-body,
+.site-page-shell:has(.store-hero-banner) .store-grid-section,
+.site-page-shell:has(.about-hero) .about-metrics {
+  padding-top: calc(var(--site-content-pad-top) + clamp(0.5rem, 1vw, 0.75rem));
+}
+
+/* —— Movies —— */
+.site-page-shell[data-brand-page="movies"] .movies-hero + .movies-cinema-notice {
+  margin-top: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-cinema-notice + .movies-experience {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience {
+  padding-left: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
+  padding-right: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience .movies-container.brand-surface-panel {
+  background: #ffffff !important;
+  border-radius: var(--brand-panel-radius, 20px) !important;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.5rem, 3vw, 2rem) !important;
+  width: 100% !important;
+  max-width: var(--site-content-max, 1400px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-shadow: 0 18px 48px rgba(43, 57, 144, 0.1);
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience .movies-experience-head {
+  text-align: left;
+  margin: 0 0 2rem;
+  max-width: 42rem;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience .movies-experience-title {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience .movies-experience-lead {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience .movies-kicker-light {
+  color: #f26522 !important;
+  -webkit-text-fill-color: #f26522 !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-hero + .movies-experience {
+  margin-top: clamp(0.5rem, 1.25vw, 1rem);
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience + .movies-body {
+  margin-top: clamp(0.5rem, 1.25vw, 1rem);
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience,
+.site-page-shell[data-brand-page="movies"] .movies-body {
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-experience .movies-container,
+.site-page-shell[data-brand-page="movies"] .movies-body > .movies-container {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: clamp(1rem, 2vw, 1.35rem);
+  padding-bottom: clamp(1rem, 2vw, 1.35rem);
+  padding-left: 0;
+  padding-right: 0;
+  margin-bottom: clamp(0.5rem, 1.25vw, 1rem);
+}
+
+/* Experience block uses a white panel — keep header navy (see rules above) */
+
+.site-page-shell[data-brand-page="movies"] .movies-body > .movies-container .movies-section-head {
+  padding-bottom: 1rem;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-body > .movies-container .movies-spotlight {
+  margin-top: 0;
+}
+
+/* Spotlight lives inside first panel — keep card compact */
+.site-page-shell[data-brand-page="movies"] .movies-body > .movies-container.brand-surface-panel > .movies-spotlight {
+  max-width: 100%;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-category-section {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--brand-section-gap);
+  border-radius: var(--brand-panel-radius);
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-marquee {
+  margin-top: var(--brand-section-gap);
+  margin-bottom: var(--brand-section-gap);
+  border-radius: var(--brand-panel-radius);
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-page.no-hero .movies-experience {
+  padding-top: calc(var(--site-header-offset) + clamp(1.5rem, 3vw, 2.5rem));
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-page.no-hero .movies-experience .movies-container {
+  margin-top: 0;
+}
+
+/* White panels — navy type (never white on white) */
+/* Movies section heads on gradient → white (brand-page-contrast.css) */
+.site-page-shell[data-brand-page="movies"] .brand-surface-panel,
+.site-page-shell[data-brand-page="movies"] .brand-surface-panel h2,
+.site-page-shell[data-brand-page="movies"] .brand-surface-panel p,
+.site-page-shell[data-brand-page="movies"] .movie-card,
+.site-page-shell[data-brand-page="movies"] .movie-card .movie-card-title,
+.site-page-shell[data-brand-page="movies"] .movie-card .movie-card-desc {
+  color: var(--brand-text-on-light);
+}
+
+.site-page-shell[data-brand-page="movies"] .brand-surface-panel .movies-experience-title,
+.site-page-shell[data-brand-page="movies"] .movie-card .movie-card-title,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-title {
+  color: var(--brand-heading-on-light) !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .brand-surface-panel p,
+.site-page-shell[data-brand-page="movies"] .movie-card .movie-card-desc {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* Movies kickers on gradient → brand-gradient-labels.css */
+
+body.dark-mode .site-page-shell[data-brand-page="movies"] .movies-experience .movies-container,
+body.dark-mode .site-page-shell[data-brand-page="movies"] .movies-body > .movies-container,
+body.dark-mode .site-page-shell[data-brand-page="movies"] .movies-category-section {
+  --color-title-text: var(--brand-heading-on-light);
+  --color-text: var(--brand-text-on-light);
+  --color-text-muted: var(--brand-text-on-light-muted);
+}
+
+/* Offices hero — white type on photo (readable on scrim) */
+.site-page-shell[data-brand-page="offices"] .offices-stats {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 8px 28px rgba(43, 57, 144, 0.55);
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-lead {
+  color: rgba(255, 255, 255, 0.95) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
+  font-size: clamp(1.12rem, 2vw, 1.22rem);
+  line-height: 1.78;
+  text-shadow: 0 4px 18px rgba(43, 57, 144, 0.45);
+  max-width: 38rem;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-hero .offices-kicker,
+.site-page-shell[data-brand-page="offices"] .offices-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-left-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+body.dark-mode .site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-title,
+body.dark-mode .site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-lead {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* —— Events —— */
+.site-page-shell[data-brand-page="events"] .events-hero + .events-highlights {
+  margin-top: clamp(0.5rem, 1.25vw, 1rem);
+}
+
+.site-page-shell[data-brand-page="events"] .events-highlights + .events-body {
+  margin-top: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-highlights,
+.site-page-shell[data-brand-page="events"] .events-body {
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-scroll-wrap {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-highlights {
+  padding-bottom: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-body {
+  padding-top: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-highlights .events-container {
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-body > .events-container {
+  padding: clamp(0.25rem, 0.75vw, 0.5rem) 0 clamp(0.75rem, 1.5vw, 1rem);
+  margin-bottom: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-body .events-scroll-wrap {
+  margin-top: clamp(0.35rem, 0.75vw, 0.65rem);
+  padding-top: clamp(0.5rem, 1vw, 0.75rem);
+}
+
+/* —— Offices —— */
+.site-page-shell[data-brand-page="offices"] .offices-services-head h2,
+.site-page-shell[data-brand-page="offices"] .offices-services-head p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-services-head p {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-services-head .offices-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-left-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Offices — bottom CTA: white card only on gradient */
+.site-page-shell[data-brand-page="offices"] .offices-cta,
+.site-page-shell .offices-page .offices-cta {
+  background: transparent !important;
+  border-top: none !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-cta-box,
+.site-page-shell .offices-page .offices-cta-box {
+  background: linear-gradient(135deg, #ffffff 0%, #fdf8f2 55%, #fffefb 100%) !important;
+  background-color: #ffffff !important;
+  background-image: linear-gradient(135deg, #ffffff 0%, #fdf8f2 55%, #fffefb 100%) !important;
+  border: 1px solid rgba(242, 101, 34, 0.22) !important;
+  box-shadow: 0 20px 50px rgba(43, 57, 144, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-cta-box h2,
+.site-page-shell .offices-page .offices-cta-box h2 {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-cta-box p,
+.site-page-shell .offices-page .offices-cta-box p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-body .events-scroll-wrap {
+  margin-top: clamp(0.35rem, 0.75vw, 0.65rem);
+  padding: clamp(0.5rem, 1vw, 0.75rem) var(--events-pad-x);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.site-page-shell[data-brand-page="events"] .events-page.no-hero .events-highlights,
+.site-page-shell[data-brand-page="events"] .events-page.no-hero .events-body {
+  padding-top: calc(var(--site-header-offset) + var(--brand-section-gap));
+}
+
+/* —— Fun & Games (CTA card margin — School groups row) —— */
+.site-page-shell[data-brand-page="fun-games"] .fun-cta {
+  margin-top: var(--brand-section-gap);
+  margin-bottom: var(--brand-section-gap);
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-cta-inner {
+  background: linear-gradient(135deg, #ffffff 0%, #fdf8f2 55%, #fffefb 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 20px 50px rgba(43, 57, 144, 0.08) !important;
+  border: 1px solid rgba(242, 101, 34, 0.22) !important;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-section + .fun-cta,
+.site-page-shell[data-brand-page="fun-games"] .fun-section--muted + .fun-cta {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}

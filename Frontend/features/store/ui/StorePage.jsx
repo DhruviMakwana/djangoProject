@@ -2,19 +2,35 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useStoreData } from "../state/useStoreData";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { resolveStoreBrandLogo } from "@/shared/config/storeBrandLogos";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import ContentOverBanner from "@/shared/components/ContentOverBanner";
+import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import "@/styles/academia-public-pages.css";
-
-const ArrowIcon = () => (
-  <svg viewBox="0 0 24 24" strokeWidth="2.5">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-  </svg>
-);
 
 export default function StorePage() {
   const { hero, brands, heroSlides, categories, floors, isLoading } = useStoreData();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeFloor, setActiveFloor] = useState("All Floors");
   const [activeSlide, setActiveSlide] = useState(0);
+  const [brokenImages, setBrokenImages] = useState({});
+
+  const markImageBroken = (id) => {
+    setBrokenImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  };
+
+  const brandLogo = (brand) => {
+    if (brokenImages[`logo-${brand.id}`]) return null;
+
+    const manifestLogo = resolveStoreBrandLogo(brand.name);
+    if (manifestLogo) {
+      return resolveImageUrl(manifestLogo, "store", brand.id) || manifestLogo;
+    }
+
+    return null;
+  };
 
   const filtered = useMemo(() => {
     return brands.filter((b) => {
@@ -31,6 +47,8 @@ export default function StorePage() {
     setActiveFloor("All Floors");
   };
 
+  const resolveCardClasses = () => "st-card";
+
   useEffect(() => {
     if (!heroSlides || heroSlides.length === 0) return;
     const timer = window.setTimeout(() => {
@@ -45,29 +63,39 @@ export default function StorePage() {
   const nextSlide = () => setActiveSlide((current) => (current + 1) % (heroSlides?.length || 1));
 
   if (isLoading) {
-    return (
-      <div className="loading-screen" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a', color: '#d4af37' }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: '300', letterSpacing: '2px', textTransform: 'uppercase' }}>Loading Store Directory...</div>
-      </div>
-    );
+    return <BrandPageLoading label="Loading store" />;
   }
 
+  const contentOnBanner = hero && showBannerContent(hero, false);
+
   return (
-    <main className={`store-page ${!hero ? "no-hero" : ""}`}>
-      {/* DARK EDITORIAL HERO */}
-      {hero && (
-        <section className="store-hero">
-          {/* Giant watermark */}
-          <div className="store-hero-watermark" aria-hidden="true">M</div>
-
-          {/* Left content */}
-          <div className="store-hero-left">
+    <main
+      className={`store-page ${!hero ? "no-hero" : ""}${
+        hero && !contentOnBanner ? " store-page--banner-only" : ""
+      }${contentOnBanner ? " store-page--content-banner" : ""}`}
+    >
+      {hero && !contentOnBanner ? (
+        <PageImageBanner
+          pageId="store"
+          hero={hero}
+          className="store-hero-banner"
+          srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
+          alt="Luxury Experience — premium retail brands at Magneto The Mall, Raipur"
+        />
+      ) : (
+        hero && (
+          <ContentOverBanner
+            hero={hero}
+            className="store-hero store-hero--over-banner"
+            bgClassName="store-hero-bg"
+            scrimClassName="store-hero-scrim"
+            innerClassName="store-hero-inner store-container"
+            ariaLabel="Luxury retail at Magneto The Mall"
+          >
             <span className="st-tag">{hero.tagline}</span>
-            <h1 dangerouslySetInnerHTML={{ __html: hero.title }} />
+            <h1 className="store-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
             <div className="store-hero-divider" />
-            <p>{hero.description}</p>
-
-            {/* Stat row */}
+            <p className="store-hero-lead">{hero.description}</p>
             <div className="store-hero-stats">
               <div className="st-hero-stat">
                 <strong className="st-hero-stat-num">{hero.stat1_num}</strong>
@@ -82,62 +110,43 @@ export default function StorePage() {
                 <span className="st-hero-stat-label">{hero.stat3_label}</span>
               </div>
             </div>
-          </div>
+          </ContentOverBanner>
+        )
+      )}
 
-          {/* Right image collage */}
-          {heroSlides && heroSlides.length > 0 && (
-            <div className="store-hero-right">
-              <div className="store-hero-slider" aria-label="Featured store highlights">
-                {heroSlides.map((slide, index) => (
-                  <article
-                    key={slide.id}
-                    className={`store-hero-slide${index === activeSlide ? " active" : ""}`}
-                    aria-hidden={index !== activeSlide}
-                  >
-                    <img src={slide.image} alt={slide.name} className="store-hero-slide-image" />
-                    <div className="store-hero-slide-overlay" />
-                    <div className="store-hero-slide-content">
-                      <span className="store-hero-slide-category">{slide.category}</span>
-                      <h2>{slide.name}</h2>
-                      <p>{slide.description}</p>
-                      <div className="store-hero-slide-meta">
-                        <span>Featured tenant</span>
-                        <strong>{slide.floor}</strong>
-                      </div>
+      {contentOnBanner && heroSlides && heroSlides.length > 0 && (
+        <section className="store-featured-strip" aria-label="Featured store highlights">
+          <div className="store-container">
+            <div className="store-hero-slider">
+              {heroSlides.map((slide, index) => (
+                <article
+                  key={slide.id}
+                  className={`store-hero-slide${index === activeSlide ? " active" : ""}`}
+                  aria-hidden={index !== activeSlide}
+                >
+                  <img src={slide.image} alt={slide.name} className="store-hero-slide-image" />
+                  <div className="store-hero-slide-overlay" />
+                  <div className="store-hero-slide-content">
+                    <span className="store-hero-slide-category">{slide.category}</span>
+                    <h2>{slide.name}</h2>
+                    <p>{slide.description}</p>
+                    <div className="store-hero-slide-meta">
+                      <span>Featured tenant</span>
+                      <strong>{slide.floor}</strong>
                     </div>
-                  </article>
-                ))}
-
-                <div className="store-hero-slider-controls">
-                  <button type="button" onClick={previousSlide} aria-label="Previous feature">
-                    ‹
-                  </button>
-                  <button type="button" onClick={nextSlide} aria-label="Next feature">
-                    ›
-                  </button>
-                </div>
-
-                <div className="store-hero-slider-dots" aria-label="Featured store slides">
-                  {heroSlides.map((slide, index) => (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      className={index === activeSlide ? "active" : ""}
-                      onClick={() => goToSlide(index)}
-                      aria-label={`Show ${slide.name}`}
-                      aria-pressed={index === activeSlide}
-                    />
-                  ))}
-                </div>
+                  </div>
+                </article>
+              ))}
+              <div className="store-hero-slider-controls">
+                <button type="button" onClick={previousSlide} aria-label="Previous feature">‹</button>
+                <button type="button" onClick={nextSlide} aria-label="Next feature">›</button>
               </div>
             </div>
-          )}
+          </div>
         </section>
       )}
 
-      {/* BODY */}
       <div className="store-body">
-        {/* SIDEBAR */}
         <aside className="store-sidebar">
           <div className="st-filter-group">
             <p className="st-filter-group-title">Category</p>
@@ -172,50 +181,50 @@ export default function StorePage() {
           </div>
 
           {hasFilters && (
-            <button className="st-clear-btn" onClick={clearAll}>
-              ✕ Clear Filters
+            <button type="button" className="st-clear-btn" onClick={clearAll}>
+              Clear filters
             </button>
           )}
         </aside>
 
-        {/* MAIN GRID */}
-        <div className="store-main">
-          <div className="st-results-bar">
-            <p className="st-count">
-              <span>{filtered.length}</span> brand{filtered.length !== 1 ? "s" : ""} available
-            </p>
+        <section className="store-grid-section">
+          <header className="store-grid-header">
+            <h2>All brands</h2>
+            <p>{filtered.length} boutique{filtered.length !== 1 ? "s" : ""} on display</p>
+          </header>
+          <div className="store-grid">
+            {filtered.map((brand) => {
+              const logo = brandLogo(brand);
+              return (
+                <article key={brand.id} className={resolveCardClasses(brand)}>
+                  <div className="st-card-media">
+                    <img
+                      src={resolveImageUrl(brand.image_url, "store", brand.id)}
+                      alt={brand.name}
+                      loading="lazy"
+                      onError={() => markImageBroken(brand.id)}
+                    />
+                    {logo && (
+                      <img
+                        className="st-card-logo"
+                        src={logo}
+                        alt=""
+                        loading="lazy"
+                        onError={() => markImageBroken(`logo-${brand.id}`)}
+                      />
+                    )}
+                  </div>
+                  <div className="st-card-body">
+                    <span className="st-card-cat">{brand.category}</span>
+                    <h3>{brand.name}</h3>
+                    <p>{brand.tagline}</p>
+                    <span className="st-card-floor">{brand.floor}</span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-
-          <div className="st-grid">
-            {filtered.map((brand) => (
-              <article
-                key={brand.id}
-                className={`st-card${brand.size === "featured" ? " featured" : brand.size === "wide" ? " wide" : ""}`}
-              >
-                {/* Background image */}
-                <img
-                  src={brand.image}
-                  alt={brand.name}
-                  className="st-card-img"
-                />
-
-                {/* Top badges */}
-                <span className="st-card-cat">{brand.category}</span>
-                <span className="st-card-floor">{brand.floor}</span>
-
-                {/* Content */}
-                <div className="st-card-content">
-                  <div className="st-card-accent" />
-                  <h3 className="st-card-brand">{brand.name}</h3>
-                  <p className="st-card-tagline">{brand.tagline}</p>
-                  <a href="#" className="st-card-cta">
-                    Visit Store <ArrowIcon />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+        </section>
       </div>
     </main>
   );

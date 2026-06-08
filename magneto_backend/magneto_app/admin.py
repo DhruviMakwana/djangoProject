@@ -1,4 +1,5 @@
 from django.contrib import admin
+from .models import BANNER_CONTENT_HELP
 from .models import (
     User,
     HeroSectionHome,
@@ -71,6 +72,20 @@ from .models import (
     FloorPlan
 )
 
+BANNER_FIELDSET = (
+    "Banner display",
+    {
+        "fields": ("show_banner_content", "banner_image_url"),
+        "description": BANNER_CONTENT_HELP,
+    },
+)
+HOME_BANNER_FIELDSET = (
+    "Banner display",
+    {
+        "fields": ("show_banner_content",),
+        "description": BANNER_CONTENT_HELP + " Home: controls the text column beside the slider.",
+    },
+)
 
 
 @admin.register(User)
@@ -81,7 +96,13 @@ class UserAdmin(admin.ModelAdmin):
 
 @admin.register(HeroSectionHome)
 class HeroSectionHomeAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tagline', 'stat1_number', 'stat2_number', 'stat3_number']
+    list_display = ['title', 'tagline', 'show_banner_content', 'stat1_number', 'stat2_number', 'stat3_number']
+    fieldsets = (
+        HOME_BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("tagline", "title", "subtitle", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+        ("Stats", {"fields": ("stat1_number", "stat1_label", "stat2_number", "stat2_label", "stat3_number", "stat3_label")}),
+        ("Slider images", {"fields": ("image1_url", "image2_url", "image3_url")}),
+    )
 
 
 @admin.register(IconicBoutiqueSection)
@@ -143,7 +164,8 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
 
 @admin.register(EventHero)
 class EventHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'eyebrow', 'season']
+    list_display = ['title', 'eyebrow', 'show_banner_content', 'season']
+    fieldsets = (BANNER_FIELDSET, ("Hero copy", {"fields": ("season", "live_text", "eyebrow", "title", "lead")}))
 
 
 @admin.register(EventHighlight)
@@ -166,7 +188,8 @@ class UpcomingEventAdmin(admin.ModelAdmin):
 
 @admin.register(ServiceHero)
 class ServiceHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tag']
+    list_display = ['title', 'tag', 'show_banner_content']
+    fieldsets = (BANNER_FIELDSET, ("Hero copy", {"fields": ("tag", "title", "description")}))
 
 
 @admin.register(ServiceItem)
@@ -177,7 +200,11 @@ class ServiceItemAdmin(admin.ModelAdmin):
 
 @admin.register(AboutHero)
 class AboutHeroAdmin(admin.ModelAdmin):
-    list_display = ['eyebrow', 'pill', 'title']
+    list_display = ['eyebrow', 'pill', 'title', 'show_banner_content']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("eyebrow", "pill", "title", "lead", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+    )
 
 
 @admin.register(AboutMetric)
@@ -217,7 +244,11 @@ class AboutCtaAdmin(admin.ModelAdmin):
 # Clubroom Page
 @admin.register(ClubroomHero)
 class ClubroomHeroAdmin(admin.ModelAdmin):
-    list_display = ['title_prefix', 'title_glow', 'pill1', 'pill2']
+    list_display = ['title_prefix', 'title_glow', 'show_banner_content', 'pill1', 'pill2']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("pill1", "pill2", "title_prefix", "title_glow", "lead", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+    )
 
 
 @admin.register(ClubroomMarqueeItem)
@@ -268,7 +299,11 @@ class ClubroomCtaAdmin(admin.ModelAdmin):
 # Offices Page
 @admin.register(OfficesHero)
 class OfficesHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker']
+    list_display = ['title', 'kicker', 'show_banner_content']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("kicker", "title", "lead", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+    )
 
 
 @admin.register(OfficesStat)
@@ -313,7 +348,11 @@ class OfficesCtaAdmin(admin.ModelAdmin):
 # Store Page
 @admin.register(StoreHero)
 class StoreHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tagline', 'stat1_num', 'stat2_num', 'stat3_num']
+    list_display = ['title', 'tagline', 'show_banner_content', 'stat1_num', 'stat2_num', 'stat3_num']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("tagline", "title", "description", "stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
+    )
 
 
 @admin.register(StoreBrand)
@@ -326,7 +365,11 @@ class StoreBrandAdmin(admin.ModelAdmin):
 # Food Zone Page
 @admin.register(FoodZoneHero)
 class FoodZoneHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tagline', 'stat1_num', 'stat2_num', 'stat3_num']
+    list_display = ['title', 'tagline', 'show_banner_content', 'stat1_num', 'stat2_num', 'stat3_num']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("tagline", "title", "description", "image_url", "stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
+    )
 
 
 @admin.register(FoodZoneRestaurant)
@@ -339,7 +382,11 @@ class FoodZoneRestaurantAdmin(admin.ModelAdmin):
 # Fun & Games Page
 @admin.register(FunGamesHero)
 class FunGamesHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker']
+    list_display = ['title', 'kicker', 'show_banner_content']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("kicker", "title", "lead", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+    )
 
 
 @admin.register(FunGamesStat)
@@ -378,7 +425,11 @@ class FunGamesCtaAdmin(admin.ModelAdmin):
 # Movies Page
 @admin.register(MovieHero)
 class MovieHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'eyebrow', 'formats']
+    list_display = ['title', 'eyebrow', 'show_banner_content', 'formats']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("eyebrow", "title", "lead", "formats", "stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
+    )
 
 
 @admin.register(MovieExperience)
@@ -423,7 +474,11 @@ class ContactInquiryAdmin(admin.ModelAdmin):
 
 @admin.register(ContactHero)
 class ContactHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'season_text', 'languages_text']
+    list_display = ['title', 'show_banner_content', 'season_text', 'languages_text']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("season_text", "languages_text", "eyebrow", "title", "lead", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+    )
 
 
 @admin.register(ContactMarqueeItem)
@@ -443,7 +498,8 @@ class ContactReachInfoAdmin(admin.ModelAdmin):
     list_display = ['reach_title', 'address', 'phone', 'email']
 
 
-@admin.register(ContactDepartment)
+# ContactDepartment — NOT used on frontend (Studios section removed from Contact page).
+# @admin.register(ContactDepartment)
 class ContactDepartmentAdmin(admin.ModelAdmin):
     list_display = ['title', 'kicker', 'order', 'cta_text']
     list_editable = ['order']

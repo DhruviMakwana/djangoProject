@@ -1,0 +1,429 @@
+/**
+ * Opaque white / cream UI — navy & brand blue text (fixes white-on-white from gradient shell)
+ */
+
+/* —— Store & Food Zone filters —— */
+.site-page-shell .st-filter-item.active {
+  background: #ffffff !important;
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+  border: 1px solid rgba(43, 57, 144, 0.18);
+  font-weight: 700;
+}
+
+.site-page-shell .st-filter-item.active .st-filter-dot {
+  background: var(--color-primary, #f26522) !important;
+  opacity: 1;
+}
+
+.site-page-shell .fz-filter-chip.active {
+  background: #ffffff !important;
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+  border-color: rgba(43, 57, 144, 0.22) !important;
+}
+
+.site-page-shell:not([data-brand-page="food-zone"]) .fz-filter-chip.cuisine-chip.active {
+  background: var(--color-primary, #f26522) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: var(--color-primary, #f26522) !important;
+}
+
+/* Event date badges on white pills */
+.site-page-shell .events-feature-date .day,
+.site-page-shell .events-page .event-card-date .day {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell .events-feature-date .mon,
+.site-page-shell .events-page .event-card-date .mon {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell .events-page .event-card-date {
+  color: #2b3990 !important;
+}
+
+.site-page-shell .fun-pass-card,
+.site-page-shell .fun-pass-card h3,
+.site-page-shell .fun-pass-card p,
+.site-page-shell .fun-perk-card,
+.site-page-shell .fun-perk-card h3,
+.site-page-shell .fun-perk-card p,
+.site-page-shell .fun-card,
+.site-page-shell .fun-card .fun-card-body,
+.site-page-shell .fun-card .fun-card-body h3,
+.site-page-shell .fun-card .fun-card-body p,
+.site-page-shell .fun-card .fun-card-tag {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell .fun-pass-card h3,
+.site-page-shell .fun-perk-card h3,
+.site-page-shell .fun-card .fun-card-body h3 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell .fun-pass-card p,
+.site-page-shell .fun-perk-card p,
+.site-page-shell .fun-card .fun-card-body p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell .fun-card .fun-card-tag {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+/* Movies — section head on gradient (not inside white spotlight card) */
+.site-page-shell .movies-body > .movies-container.brand-surface-panel > .movies-section-head,
+.site-page-shell .movies-body > .movies-container.brand-surface-panel > .movies-section-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell .movies-body > .movies-container.brand-surface-panel > .movies-section-head p {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell .movies-body > .movies-container.brand-surface-panel > .movies-section-head .movies-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Movies — spotlight block (on gradient): white type */
+.site-page-shell[data-brand-page="movies"] .movies-spotlight,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-tag,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-title,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-meta,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-meta span,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-synopsis,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movie-time-pill {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-synopsis,
+.site-page-shell[data-brand-page="movies"] .movies-spotlight .movies-spotlight-meta {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-spotlight {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Movies — category heads on gradient (not white band panels) */
+.site-page-shell[data-brand-page="movies"] .movies-category-section:not(.movies-category-section--band) .movies-category-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-category-section:not(.movies-category-section--band) .movies-category-lead {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-category-section--band .movies-category-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="movies"] .movies-category-section--band .movies-category-lead {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Fun — heads on gradient; cards use rules above */
+.site-page-shell[data-brand-page="fun-games"] .fun-section-head,
+.site-page-shell[data-brand-page="fun-games"] .fun-section-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-section-head p {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Fun kickers on gradient → brand-gradient-labels.css */
+
+/* —— Offices stats, services, CTA —— */
+.site-page-shell .offices-stat,
+.site-page-shell .offices-stat strong,
+.site-page-shell .offices-stat span,
+.site-page-shell .offices-service-pill,
+.site-page-shell .offices-service-pill h3,
+.site-page-shell .offices-service-pill p,
+.site-page-shell .offices-feature-card .offices-feature-body,
+.site-page-shell .offices-feature-card .offices-feature-body h3,
+.site-page-shell .offices-feature-card .offices-feature-body p,
+.site-page-shell .offices-cta-box,
+.site-page-shell .offices-cta-box h2,
+.site-page-shell .offices-cta-box p {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell .offices-stat strong,
+.site-page-shell .offices-service-pill h3,
+.site-page-shell .offices-feature-body h3,
+.site-page-shell .offices-cta-box h2 {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+.site-page-shell .offices-stat span,
+.site-page-shell .offices-service-pill p,
+.site-page-shell .offices-feature-body p,
+.site-page-shell .offices-cta-box p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* —— Clubroom & About CTA (white boxes) —— */
+.site-page-shell .club-cta-inner,
+.site-page-shell .club-cta-copy h2,
+.site-page-shell .club-cta-copy p,
+.site-page-shell .about-cta-inner,
+.site-page-shell .about-cta-copy h2,
+.site-page-shell .about-cta-copy p {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell .club-cta-copy h2,
+.site-page-shell .about-cta-copy h2 {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+.site-page-shell .club-cta-copy p,
+.site-page-shell .about-cta-copy p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* —— Movies experience grid cards (white tiles) —— */
+.site-page-shell .movies-experience-grid li,
+.site-page-shell .movies-experience-grid li h3,
+.site-page-shell .movies-experience-grid li p {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell .movies-experience-grid li h3 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell .movies-experience-grid li p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* Service cards */
+.site-page-shell .service-card .service-info h3 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+/* Offices CTA — white bordered card only (section stays on page gradient) */
+.site-page-shell .offices-cta,
+.site-page-shell .offices-page .offices-cta {
+  background: transparent !important;
+  border-top: none !important;
+}
+
+.site-page-shell .offices-cta-box,
+.site-page-shell .offices-page .offices-cta-box {
+  background: #ffffff !important;
+  background-image: linear-gradient(135deg, #ffffff 0%, #fdf8f2 55%, #fffefb 100%) !important;
+}
+
+.site-page-shell .offices-cta-box h2,
+.site-page-shell .offices-page .offices-cta-box h2 {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+.site-page-shell .offices-cta-box p,
+.site-page-shell .offices-page .offices-cta-box p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* Fun — last CTA (white card, dark type) */
+.site-page-shell[data-brand-page="fun-games"] .fun-cta-inner,
+.site-page-shell[data-brand-page="fun-games"] .fun-cta-inner h2,
+.site-page-shell[data-brand-page="fun-games"] .fun-cta-inner p {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-cta-inner h2 {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-cta-inner p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* About — metrics & post-hero sections (white panels) */
+.site-page-shell[data-brand-page="about"] .about-metrics,
+.site-page-shell[data-brand-page="about"] .about-metric,
+.site-page-shell[data-brand-page="about"] .about-metric-value,
+.site-page-shell[data-brand-page="about"] .about-metric-label {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-metric-value {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-metric-label {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* About — post-banner copy on gradient (white subtitles) */
+.site-page-shell[data-brand-page="about"] .about-split-copy h2,
+.site-page-shell[data-brand-page="about"] .about-section .about-block-head h2,
+.site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-split-copy p,
+.site-page-shell[data-brand-page="about"] .about-section .about-block-lead,
+.site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-lead,
+.site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-lead--on-light {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* About — Highlights pillar cards (white tiles, dark type) */
+.site-page-shell[data-brand-page="about"] .about-pillar,
+.site-page-shell[data-brand-page="about"] .about-pillar-body,
+.site-page-shell[data-brand-page="about"] .about-pillar-body h3,
+.site-page-shell[data-brand-page="about"] .about-pillar-body p {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-pillar-body h3 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-pillar-body p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* Privacy — all readable type on brand gradient (white) */
+.site-page-shell[data-brand-page="privacy"] .privacy-page-container,
+.site-page-shell[data-brand-page="privacy"] .privacy-content-wrapper,
+.site-page-shell[data-brand-page="privacy"] .privacy-header-nav,
+.site-page-shell[data-brand-page="privacy"] .privacy-hero,
+.site-page-shell[data-brand-page="privacy"] .privacy-title,
+.site-page-shell[data-brand-page="privacy"] .privacy-eyebrow,
+.site-page-shell[data-brand-page="privacy"] .privacy-back-link,
+.site-page-shell[data-brand-page="privacy"] .privacy-back-link .arrow,
+.site-page-shell[data-brand-page="privacy"] .last-updated,
+.site-page-shell[data-brand-page="privacy"] .privacy-card,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content h2,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content h3,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content p,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content li,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content blockquote,
+.site-page-shell[data-brand-page="privacy"] .privacy-disclaimer,
+.site-page-shell[data-brand-page="privacy"] .privacy-actions {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content p,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content li,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content blockquote,
+.site-page-shell[data-brand-page="privacy"] .privacy-disclaimer {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content h2,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content h3 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-bottom-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content a {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-back-link:hover {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-card {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Scoped overrides to style Movie Category Band panels dark/glassmorphic */
+.site-page-shell[data-brand-page="movies"] .movies-category-section--band {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Scoped overrides to style Movie Poster Ratings text white */
+.site-page-shell[data-brand-page="movies"] .movies-spotlight-rating,
+.site-page-shell[data-brand-page="movies"] .movie-card-rating {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Clubroom — solid brand shell; section heads on gradient (white), cards stay white panels */
+.site-page-shell[data-brand-page="clubroom"] .club-page {
+  background: transparent !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-section-head,
+.site-page-shell[data-brand-page="clubroom"] .club-section-head h2,
+.site-page-shell[data-brand-page="clubroom"] .club-section-lead,
+.site-page-shell[data-brand-page="clubroom"] .club-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-section-lead {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Contact page → brand-contact-page.css */
+

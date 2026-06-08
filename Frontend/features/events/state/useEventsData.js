@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { loadEventsPage } from "../services/events.service";
 import { devConsoleError } from "@/core/utils/devLog";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { MALL_PHOTOS } from "@/shared/config/mallPhotos";
 
 export function useEventsData() {
   const [eventData, setEventData] = useState(null);
@@ -44,8 +46,25 @@ export function useEventsData() {
 
   const hero = eventData?.hero || null;
   const highlights = eventData?.highlights || [];
-  const featured = eventData?.featured || [];
-  const upcoming = eventData?.upcoming || [];
+  const featured = (eventData?.featured || []).map((f, idx) => ({
+    ...f,
+    img_url: resolveImageUrl(f.img_url || f.image_url, "about", idx),
+    image_url: resolveImageUrl(f.img_url || f.image_url, "about", idx),
+  }));
+  const upcoming = (eventData?.upcoming || []).map((e, idx) => {
+    const title = (e.title || "").toLowerCase();
+    const seasonalFallback =
+      title.includes("atrium") || title.includes("décor") || title.includes("decor")
+        ? MALL_PHOTOS.atriumMultiHero
+        : null;
+    const resolved =
+      resolveImageUrl(e.img_url || e.image_url, "about", idx) || seasonalFallback;
+    return {
+      ...e,
+      img_url: resolved,
+      image_url: resolved,
+    };
+  });
 
   return {
     isLoading,

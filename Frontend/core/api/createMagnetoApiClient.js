@@ -22,8 +22,30 @@ export function createMagnetoApiClient(opts) {
     if (response.status === 204) return undefined;
     const parsedBody = await readResponseBodyAsJson(response);
     if (!response.ok) {
-      const errorMessage = parsedBody.detail || parsedBody.error || response.statusText;
-      throw new Error(errorMessage || `Request failed (${response.status})`);
+      if (parsedBody.detail) {
+        throw new Error(
+          typeof parsedBody.detail === "string"
+            ? parsedBody.detail
+            : JSON.stringify(parsedBody.detail)
+        );
+      }
+      if (parsedBody.error) {
+        throw new Error(
+          typeof parsedBody.error === "string" ? parsedBody.error : JSON.stringify(parsedBody.error)
+        );
+      }
+      const fieldMessages = [];
+      for (const [field, value] of Object.entries(parsedBody)) {
+        const msgs = Array.isArray(value) ? value : [String(value)];
+        for (const msg of msgs) {
+          if (!msg) continue;
+          fieldMessages.push(field === "non_field_errors" ? msg : `${field.replace(/_/g, " ")}: ${msg}`);
+        }
+      }
+      if (fieldMessages.length > 0) {
+        throw new Error(fieldMessages.join(" "));
+      }
+      throw new Error(response.statusText || `Request failed (${response.status})`);
     }
     return parsedBody;
   }

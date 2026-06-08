@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { loadFunGamesPage } from "../services/fun-games.service";
 import { devConsoleError } from "@/core/utils/devLog";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { funImageForTitle } from "@/shared/config/mallPhotos";
 
 export function useFunGamesData() {
   const [data, setData] = useState(null);
@@ -33,18 +35,25 @@ export function useFunGamesData() {
 
   const features = useMemo(() => {
     if (data?.features && data.features.length > 0) {
-      return data.features.map(f => ({
+      return data.features.map((f, idx) => ({
         title: f.title,
         tag: f.tag,
         text: f.text,
-        image: f.img_url || f.image_url
+        image:
+          funImageForTitle(f.title) ||
+          resolveImageUrl(f.img_url || f.image_url, "fun", idx),
       }));
     }
     return [];
   }, [data]);
 
   const story = useMemo(() => {
-    return data?.story || null;
+    const s = data?.story;
+    if (!s) return null;
+    return {
+      ...s,
+      image_url: resolveImageUrl(s.img_url || s.image_url, "fun", 0),
+    };
   }, [data]);
 
   const passes = useMemo(() => {

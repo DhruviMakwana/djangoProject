@@ -2,6 +2,10 @@
 
 import { useEffect } from "react";
 import { useClubroomData } from "../state/useClubroomData";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 
 export default function ClubroomPage() {
   const {
@@ -40,28 +44,24 @@ export default function ClubroomPage() {
   }, [isLoading]);
 
   if (isLoading) {
-    return (
-      <div className="loading-screen" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a', color: '#d4af37' }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: '300', letterSpacing: '2px', textTransform: 'uppercase' }}>Loading Club Room...</div>
-      </div>
-    );
+    return <BrandPageLoading label="Loading clubroom" />;
   }
 
   const displayHero = hero;
   const displayMarquee = marqueeItems ? marqueeItems.map(item => item.text).filter(Boolean) : [];
   const displayFeaturedHeader = featuredHeader;
-  const displayFeatured = featuredNights ? featuredNights.map(fn => ({
+  const displayFeatured = featuredNights ? featuredNights.map((fn, idx) => ({
     id: fn.id,
     title: fn.title,
     tag: fn.tag,
     desc: fn.description,
-    image: fn.img_url
+    image: resolveImageUrl(fn.img_url, "clubroom", idx),
   })) : [];
   const displayHighlightsHeader = highlightsHeader;
-  const displayHighlights = highlights ? highlights.map(h => ({
+  const displayHighlights = highlights ? highlights.map((h, idx) => ({
     title: h.title,
     text: h.text,
-    image: h.img_url
+    image: resolveImageUrl(h.img_url, "clubroom", idx + 1),
   })) : [];
   const displayVenueSections = venueSections ? venueSections.map(sec => ({
     id: sec.id,
@@ -78,11 +78,25 @@ export default function ClubroomPage() {
   })) : [];
   const displayCta = cta;
 
+  const imageOnly = displayHero && !showBannerContent(displayHero, true);
+
   return (
-    <main className="club-page">
-      {displayHero && (
+    <main className={`club-page${imageOnly ? " club-page--banner-only" : ""}`}>
+      {imageOnly ? (
+        <PageImageBanner
+          pageId="clubroom"
+          hero={displayHero}
+          className="clubroom-page-banner page-image-banner"
+          srHeading={`${displayHero.title_prefix || "Magneto"} ${displayHero.title_glow || "Club Room"}`}
+          alt="Magneto Club Room at Magneto The Mall, Raipur"
+        />
+      ) : displayHero ? (
         <section className="club-hero" aria-label="Magneto Club Room">
-          <div className="club-hero-bg" aria-hidden="true" />
+          <div
+            className="club-hero-bg"
+            aria-hidden="true"
+            style={heroBgStyle(displayHero)}
+          />
           <div className="club-hero-scrim" aria-hidden="true" />
           <div className="club-hero-neon club-hero-neon--a" aria-hidden="true" />
           <div className="club-hero-neon club-hero-neon--b" aria-hidden="true" />
@@ -109,7 +123,7 @@ export default function ClubroomPage() {
             </div>
           </div>
         </section>
-      )}
+      ) : null}
 
       {displayMarquee.length > 0 && (
         <section className="club-marquee club-io" aria-label="Nightlife services and amenities">

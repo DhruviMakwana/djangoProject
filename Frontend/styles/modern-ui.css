@@ -2,9 +2,9 @@
 /* ================= INTERACTIVE DINING CAROUSEL ================= */
 .dining-interactive-section {
   padding: 80px 0 40px 0;
-  background: var(--color-dining-bg);
+  background: transparent;
   overflow: hidden;
-  border-top: 1px solid var(--color-border);
+  border-top: none;
 }
 
 .dining-layout {
@@ -31,6 +31,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   transition: transform 1s ease;
 }
 
@@ -158,16 +159,16 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--color-gold);
+  color: var(--brand-blue, #1c75bc);
   text-decoration: none;
-  border-bottom: 1px solid var(--color-gold);
+  border-bottom: 1px solid var(--brand-blue, #1c75bc);
   padding-bottom: 4px;
   transition: all 0.3s ease;
 }
 
 .view-all-link:hover {
-  color: var(--color-title-text);
-  border-color: var(--color-title-text);
+  color: var(--brand-navy, #2b3990);
+  border-color: var(--brand-navy, #2b3990);
 }
 
 /* Bottom Overlapping Carousel */
@@ -194,14 +195,14 @@
 }
 
 .small-dining-card {
+  position: relative;
   width: 280px;
-  height: 280px;
-  background: var(--color-card-bg);
+  height: 240px;
+  background: #111;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px var(--color-card-shadow);
-  display: flex;
-  flex-direction: column;
+  display: block;
   cursor: pointer;
   transition: all 0.3s ease;
   border: 1px solid var(--color-border);
@@ -220,8 +221,10 @@
 }
 
 .small-card-img-wrapper {
-  height: 200px;
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -229,6 +232,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   transition: transform 0.5s ease;
 }
 
@@ -237,35 +241,37 @@
 }
 
 .small-card-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
   display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 20px;
-  flex: 1;
-  background: var(--color-card-bg);
+  align-items: flex-end;
+  gap: 10px;
+  padding: 2.25rem 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
 }
 
 .small-card-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(212, 175, 55, 0.15);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  color: var(--color-gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
+  display: none;
+}
+
+.site-page-shell .small-dining-card .small-card-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
 .small-card-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--color-title-text) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
   font-family: var(--font-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 @keyframes scrollDiningInteractive {

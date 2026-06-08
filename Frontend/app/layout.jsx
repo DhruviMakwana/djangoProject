@@ -4,9 +4,10 @@ import Header from "../shared/layouts/header";
 import Footer from "../shared/layouts/footer";
 import FloatingActions from "../shared/layouts/FloatingActions";
 import MallMapFloating from "../shared/layouts/MallMapFloating";
-import LoaderSplash from "../shared/layouts/LoaderSplash";
-import PageTransitionLoader from "../shared/layouts/PageTransitionLoader";
 import BrandPageShell from "../shared/layouts/BrandPageShell";
+import ClientLayoutChrome from "../shared/layouts/ClientLayoutChrome";
+import { rootMetadata } from "../shared/seo/siteMetadata";
+import { getSiteJsonLd } from "../shared/seo/structuredData";
 
 const avenir = Nunito_Sans({
   subsets: ["latin"],
@@ -14,25 +15,19 @@ const avenir = Nunito_Sans({
   variable: "--font-avenir",
 });
 
-export const metadata = {
-  title: "Avinash Magneto Mall",
-  description: "Magneto Mall — shopping, dining, entertainment & more",
-  icons: {
-    icon: [
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-64.png", sizes: "64x64", type: "image/png" },
-    ],
-    apple: [{ url: "/favicon-180.png", sizes: "180x180", type: "image/png" }],
-  },
-};
+export const metadata = rootMetadata;
 
 export default function RootLayout({ children }) {
+  const jsonLd = getSiteJsonLd();
+
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className={`${avenir.className} ${avenir.variable} light-mode`}>
-        <LoaderSplash />
-        <PageTransitionLoader />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <ClientLayoutChrome />
         <Header />
         <BrandPageShell>{children}</BrandPageShell>
         <FloatingActions />

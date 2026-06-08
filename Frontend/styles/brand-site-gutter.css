@@ -1,0 +1,232 @@
+/**
+ * Sitewide content column — one horizontal inset (no section + container stack).
+ * width: min(1400px, 100% - 2×gutter) — matches Fun & Games CTA / home hero edge.
+ */
+
+:root,
+.site-page-shell {
+  --site-gutter-x: clamp(2rem, 5vw, 4rem);
+  --site-content-max: 1400px;
+  --site-column-width: min(var(--site-content-max), calc(100% - 2 * var(--site-gutter-x)));
+  --section-pad-x: var(--site-gutter-x);
+  --brand-section-inset-x: var(--site-gutter-x);
+  --movies-pad-x: var(--site-gutter-x);
+  --events-pad-x: var(--site-gutter-x);
+  --about-pad-x: var(--site-gutter-x);
+  --club-pad-x: var(--site-gutter-x);
+  --offices-pad-x: var(--site-gutter-x);
+  --fun-pad-x: var(--site-gutter-x);
+  --contact-pad-x: var(--site-gutter-x);
+}
+
+/* Shared content column — edge aligns across sections (no inner gutter on wrappers) */
+.site-page-shell :is(
+    .movies-container,
+    .events-container,
+    .about-container:not(.about-cta-inner),
+    .club-container:not(.club-cta-inner),
+    .fun-container:not(.fun-cta-inner),
+    .offices-container:not(.offices-cta-box),
+    .mall-map-container,
+    .contact-container,
+    .movies-hero-inner,
+    .events-hero-inner,
+    .about-hero-inner,
+    .club-hero-inner,
+    .fun-hero-inner,
+    .offices-hero-inner,
+    .contact-hero-inner,
+    .fun-stats-inner,
+    .fun-intro .fun-container,
+    .movies-grid,
+    .store-body,
+    .food-zone-body,
+    .services-grid,
+    .privacy-page-container
+  ) {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Section wrappers — vertical spacing only */
+.site-page-shell :is(
+    .fun-hero,
+    .fun-stats-strip,
+    .fun-intro,
+    .fun-section,
+    .movies-hero,
+    .movies-experience,
+    .movies-body,
+    .events-hero,
+    .events-highlights,
+    .events-body,
+    .about-hero,
+    .about-strip,
+    .about-section,
+    .club-hero,
+    .club-section,
+    .offices-hero,
+    .offices-section,
+    .offices-stats,
+    .offices-services,
+    .contact-hero,
+    .fun-cta,
+    .offices-cta,
+    .about-cta,
+    .club-cta
+  ) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Movies category rows — same column (no extra section inset) */
+.site-page-shell[data-brand-page="movies"] .movies-category-section {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  max-width: none !important;
+  width: 100%;
+}
+
+/* Movies marquee — align with site column like other sections */
+.site-page-shell[data-brand-page="movies"] .movies-marquee {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Clubroom — one shared column (matches Reserve Magneto Clubroom CTA) */
+.site-page-shell[data-brand-page="clubroom"] :is(
+    .club-marquee,
+    .club-featured-wrap,
+    .club-highlights,
+    .club-venues,
+    .club-venue-section,
+    .club-cta
+  ) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] :is(
+    .club-marquee-inner,
+    .club-container:not(.club-cta-inner)
+  ) {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-cta-inner {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: clamp(2rem, 3.5vw, 2.75rem) !important;
+  box-sizing: border-box !important;
+}
+
+.site-page-shell .services-hero-inner {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-split {
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
+}
+
+/* Stay Connected — matches dining column (1500 + 60px) */
+.site-page-shell[data-brand-page="home"] .newsletter-section {
+  width: min(1500px, calc(100% - 120px)) !important;
+  max-width: 1500px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .site-page-shell[data-brand-page="home"] .newsletter-section {
+    width: min(1500px, calc(100% - 60px)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-page-shell[data-brand-page="home"] .newsletter-section {
+    width: min(1500px, calc(100% - 40px)) !important;
+  }
+}
+
+.site-page-shell .dining-layout {
+  width: min(1500px, calc(100% - 120px)) !important;
+  max-width: 1500px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .site-page-shell .dining-layout {
+    width: min(1500px, calc(100% - 60px)) !important;
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+}
+
+@media (max-width: 968px) {
+  .site-page-shell .dining-layout {
+    width: min(1500px, calc(100% - 60px)) !important;
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+  }
+}
+
+.site-page-shell .fz-hero-inner {
+  width: var(--site-column-width) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.site-page-shell .store-hero-left {
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
+}
+
+/* Bottom CTA cards — column width + inner padding (content must not touch border) */
+.site-page-shell :is(
+    .fun-cta-inner,
+    .club-cta-inner,
+    .offices-cta-box,
+    .about-cta-inner
+  ) {
+  width: var(--site-column-width) !important;
+  max-width: var(--site-content-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: clamp(2rem, 3.5vw, 2.75rem) !important;
+  box-sizing: border-box !important;
+}

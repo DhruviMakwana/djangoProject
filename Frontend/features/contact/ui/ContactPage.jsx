@@ -3,12 +3,20 @@
 import { useState } from "react";
 import { useContactData } from "../state/useContactData";
 import { submitContactInquiry } from "../services/contact.service";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import { SITE_CONTACT } from "@/shared/config/siteContact";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import "@/styles/academia-public-pages.css";
 
 export default function ContactPage() {
-  const { hero, marquee, stats, reachInfo, departments, bottomCta } = useContactData();
+  const { isLoading, hero, marquee, stats, reachInfo, bottomCta } = useContactData();
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  if (isLoading) {
+    return <BrandPageLoading label="Loading contact" />;
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -38,11 +46,21 @@ export default function ContactPage() {
     }
   }
 
+  const imageOnly = hero && !showBannerContent(hero, true);
+
   return (
-    <main className="contact-page">
-      {hero && (
+    <main className={`contact-page${imageOnly ? " contact-page--banner-only" : ""}`}>
+      {imageOnly ? (
+        <PageImageBanner
+          pageId="contact"
+          hero={hero}
+          className="contact-page-banner page-image-banner"
+          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Contact Magneto The Mall"}
+          alt="Contact Magneto The Mall, Raipur"
+        />
+      ) : hero ? (
         <section className="contact-hero" aria-label="Contact Magneto Mall">
-          <div className="contact-hero-bg" />
+          <div className="contact-hero-bg" style={heroBgStyle(hero)} />
           <div className="contact-hero-scrim" aria-hidden="true" />
           <div className="contact-hero-bokeh" aria-hidden="true" />
           <div className="contact-hero-grain" aria-hidden="true" />
@@ -65,7 +83,7 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
-      )}
+      ) : null}
 
       {marquee && marquee.length > 0 && (
         <div className="contact-marquee" aria-hidden="true">
@@ -123,9 +141,12 @@ export default function ContactPage() {
                     <span className="contact-form-kicker">{reachInfo.form_kicker}</span>
                     <h3 className="contact-panel-title contact-panel-title--form">{reachInfo.form_title}</h3>
                     <p className="contact-panel-sub">{reachInfo.form_subtitle}</p>
+                    <p className="contact-panel-note">
+                      Submissions are saved securely for our guest services team—they are not shown publicly on this page.
+                    </p>
                   </div>
-                  <form className="contact-form" onSubmit={handleSubmit}>
-                    <div className="contact-form-row contact-form-row--triple">
+                  <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                    <div className="contact-form-row contact-form-row--pair">
                       <label className="contact-field">
                         <span>Full name</span>
                         <input type="text" name="name" required autoComplete="name" placeholder="As on your ID or badge" />
@@ -134,11 +155,11 @@ export default function ContactPage() {
                         <span>Email</span>
                         <input type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
                       </label>
-                      <label className="contact-field">
-                        <span>Phone</span>
-                        <input type="tel" name="phone" autoComplete="tel" placeholder="Include country code" />
-                      </label>
                     </div>
+                    <label className="contact-field">
+                      <span>Phone</span>
+                      <input type="tel" name="phone" autoComplete="tel" placeholder="Include country code" />
+                    </label>
                     <label className="contact-field">
                       <span>Subject</span>
                       <input type="text" name="subject" required maxLength={200} placeholder="Short summary for our inbox" />
@@ -169,7 +190,7 @@ export default function ContactPage() {
                     </button>
                     {status === "sent" && (
                       <p className="contact-feedback" role="status">
-                        Thank you—your message has been received.
+                        Thank you—your inquiry has been saved. Our team will review it and reply using the contact details you provided.
                       </p>
                     )}
                     {status === "error" && (
@@ -181,9 +202,9 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <aside className="contact-aside" aria-label="Location and map">
+              <aside className="contact-aside" aria-label="Location and contact details">
                 <div className="contact-aside-stack">
-                  <div className="contact-panel contact-details-panel contact-io">
+                  <div id="contact-reach" className="contact-panel contact-details-panel contact-io">
                     <span className="contact-aside-kicker">{reachInfo.reach_kicker}</span>
                     <h3 className="contact-panel-title contact-panel-title--aside">{reachInfo.reach_title}</h3>
                     <ul className="contact-details-list">
@@ -228,60 +249,30 @@ export default function ContactPage() {
                     </ul>
                   </div>
 
-                  <div id="contact-map" className="contact-map contact-io">
+                  <div id="contact-map" className="contact-panel contact-map contact-io">
                     <div className="contact-map-head">
-                      <span className="contact-map-kicker">{reachInfo.map_kicker}</span>
-                      <h3 className="contact-map-title">{reachInfo.map_title}</h3>
+                      <span className="contact-map-kicker">{reachInfo.map_kicker || "Arrival"}</span>
+                      <h3 className="contact-map-title">{reachInfo.map_title || "Getting here"}</h3>
                       <p className="contact-map-lead">{reachInfo.map_lead}</p>
                     </div>
-                    {reachInfo.map_iframe_src && (
-                      <div className="contact-map-frame">
-                        <iframe
-                          title="Map preview — Magneto Mall area"
-                          src={reachInfo.map_iframe_src}
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                    <p className="contact-map-note">Map data © OpenStreetMap contributors</p>
+                    <div className="contact-map-frame">
+                      <iframe
+                        title="Magneto The Mall on Google Maps"
+                        src={reachInfo.map_iframe_src || SITE_CONTACT.googleMapsEmbed}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                      />
+                    </div>
+                    <p className="contact-map-note">
+                      <a href={SITE_CONTACT.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                        Open in Google Maps
+                      </a>
+                    </p>
                   </div>
                 </div>
               </aside>
             </div>
-          </div>
-        </section>
-      )}
-
-      {departments && departments.length > 0 && (
-        <section className="contact-departments" aria-labelledby="contact-dept-heading">
-          <div className="contact-container">
-            <header className="contact-dept-head contact-io">
-              <span className="contact-kicker">Studios</span>
-              <h2 id="contact-dept-heading" className="contact-dept-title">
-                Dedicated teams for every reason you write
-              </h2>
-              <p className="contact-dept-lead">
-                Choose the lane that matches your request—each studio shares notes internally so you never repeat yourself.
-              </p>
-            </header>
-            <ul className="contact-dept-grid">
-              {departments.map((d, index) => (
-                <li key={d.id || index} className={`contact-dept-card contact-io contact-io--delay-${Math.min(index, 3)}`}>
-                  <div className="contact-dept-media">
-                    <img src={d.image_url} alt={d.alt_text || ""} loading="lazy" width={640} height={420} />
-                    <div className="contact-dept-scrim" aria-hidden="true" />
-                  </div>
-                  <div className="contact-dept-body">
-                    <span className="contact-dept-kicker">{d.kicker}</span>
-                    <h3 className="contact-dept-name">{d.title}</h3>
-                    <p className="contact-dept-desc">{d.description}</p>
-                    <a className="contact-dept-cta" href={d.cta_link}>
-                      {d.cta_text}
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       )}

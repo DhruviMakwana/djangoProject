@@ -1,0 +1,182 @@
+/**
+ * Contact page — brand navy shell, hero on gradient, white content bands
+ */
+
+.site-page-shell[data-brand-page="contact"] {
+  min-height: 100vh;
+}
+
+body[data-brand-page="contact"] {
+  background: var(--brand-navy, #2b3990);
+}
+
+/* Hero + main connect block — white type on navy */
+.site-page-shell[data-brand-page="contact"] .contact-hero .contact-hero-eyebrow,
+.site-page-shell[data-brand-page="contact"] .contact-hero .contact-hero-title,
+.site-page-shell[data-brand-page="contact"] .contact-hero .contact-hero-lead,
+.site-page-shell[data-brand-page="contact"] .contact-hero .contact-hero-accent,
+.site-page-shell[data-brand-page="contact"] .contact-body-head .contact-kicker,
+.site-page-shell[data-brand-page="contact"] .contact-body-head .contact-body-title,
+.site-page-shell[data-brand-page="contact"] .contact-body-head .contact-body-lead {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-body-head .contact-body-lead {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-hero .contact-hero-eyebrow {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Stats + marquee on navy */
+.site-page-shell[data-brand-page="contact"] .contact-stats,
+.site-page-shell[data-brand-page="contact"] .contact-marquee {
+  background: transparent !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-marquee-group span {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-marquee-group span:nth-child(odd) {
+  color: #ffffff !important;
+}
+
+/* Form / map / body — transparent band on navy */
+.site-page-shell[data-brand-page="contact"] .contact-body {
+  background: transparent !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-panel,
+.site-page-shell[data-brand-page="contact"] .contact-form-panel,
+.site-page-shell[data-brand-page="contact"] .contact-details-panel,
+.site-page-shell[data-brand-page="contact"] .contact-map {
+  background: #ffffff !important;
+  border: 1px solid rgba(43, 57, 144, 0.14) !important;
+  box-shadow: 0 16px 42px rgba(43, 57, 144, 0.12) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-panel-title,
+.site-page-shell[data-brand-page="contact"] .contact-detail strong,
+.site-page-shell[data-brand-page="contact"] .contact-field > span {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-form-kicker,
+.site-page-shell[data-brand-page="contact"] .contact-aside-kicker,
+.site-page-shell[data-brand-page="contact"] .contact-map-kicker {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-panel-sub,
+.site-page-shell[data-brand-page="contact"] .contact-panel-note,
+.site-page-shell[data-brand-page="contact"] .contact-map-lead,
+.site-page-shell[data-brand-page="contact"] .contact-detail p,
+.site-page-shell[data-brand-page="contact"] .contact-map-note {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-field input,
+.site-page-shell[data-brand-page="contact"] .contact-field textarea,
+.site-page-shell[data-brand-page="contact"] .contact-select {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-stat-card {
+  background: #ffffff !important;
+  border-color: rgba(43, 57, 144, 0.12) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-stat-value {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-stat-label {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+/* Departments band — cream panel, navy type (not white-on-white) */
+.site-page-shell[data-brand-page="contact"] .contact-departments {
+  background: linear-gradient(180deg, #faf8f5 0%, #ffffff 55%, #faf8f5 100%) !important;
+  border-top: 1px solid rgba(43, 57, 144, 0.08) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-departments .contact-kicker,
+.site-page-shell[data-brand-page="contact"] .contact-dept-kicker {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-dept-title {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-dept-lead {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-dept-name {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-dept-desc {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-dept-cta {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+/* Bottom CTA — brand card on cream */
+.site-page-shell[data-brand-page="contact"] .contact-bottom-cta {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-bottom-inner {
+  background: linear-gradient(135deg, var(--brand-navy, #2b3990) 0%, #1e2f7a 100%) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-bottom-copy .contact-kicker--on-dark,
+.site-page-shell[data-brand-page="contact"] .contact-bottom-title,
+.site-page-shell[data-brand-page="contact"] .contact-bottom-text {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-bottom-text {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-hero-inner,
+.site-page-shell[data-brand-page="contact"] .contact-container {
+  padding-left: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
+  padding-right: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
+  box-sizing: border-box;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-hero-scrim {
+  background:
+    linear-gradient(125deg, rgba(12, 10, 8, 0.75) 0%, rgba(43, 57, 144, 0.45) 42%, rgba(242, 101, 34, 0.12) 100%),
+    linear-gradient(180deg, rgba(12, 10, 8, 0.15) 0%, rgba(12, 10, 8, 0.72) 100%) !important;
+}
+
+.site-page-shell[data-brand-page="contact"] .contact-body-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}

@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { loadHomePage, subscribeNewsletter } from "../services/home.service";
 import { devConsoleError } from "@/core/utils/devLog";
+import { PAGE_HERO_BANNERS } from "@/shared/config/pageHeroBanners";
+import { HOME_HERO_SLIDES } from "@/shared/config/mallPhotos";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 
 export function useHomeData() {
   const [homeData, setHomeData] = useState(null);
@@ -36,11 +39,21 @@ export function useHomeData() {
   };
 
   const heroSection = homeData?.hero_section || null;
-  const heroImages = heroSection ? [
-    heroSection.image1 || heroSection.image1_url,
-    heroSection.image2 || heroSection.image2_url,
-    heroSection.image3 || heroSection.image3_url
-  ].filter(Boolean) : [];
+  const heroBannerSources = heroSection
+    ? [
+        heroSection.image1 || heroSection.image1_url,
+        heroSection.image2 || heroSection.image2_url,
+        heroSection.image3 || heroSection.image3_url,
+      ].filter(Boolean)
+    : [];
+
+  const heroBanners = (
+    heroBannerSources.length
+      ? heroBannerSources.map((src, idx) => resolveImageUrl(src, "home", idx))
+      : HOME_HERO_SLIDES
+  ).filter(Boolean);
+
+  const heroBanner = heroBanners[0] || PAGE_HERO_BANNERS.home;
 
   const iconicSection = homeData?.iconic_boutiques_section || null;
   const iconicBrands = homeData?.iconic_boutique_brands || [];
@@ -91,12 +104,21 @@ export function useHomeData() {
   }, [theme]);
 
   useEffect(() => {
-    if (!upcomingEvents.length) return;
+    const count = Math.min(upcomingEvents.length, 4);
+    if (!count) return;
     const timer = setInterval(() => {
-      setActiveEventIndex((current) => (current + 1) % upcomingEvents.length);
+      setActiveEventIndex((current) => (current + 1) % count);
     }, 5000);
     return () => clearInterval(timer);
   }, [upcomingEvents.length]);
+
+  useEffect(() => {
+    if (!iconicBrands.length) return;
+    const timer = setInterval(() => {
+      setActiveBrandIndex((current) => (current + 1) % iconicBrands.length);
+    }, 6500);
+    return () => clearInterval(timer);
+  }, [homeData?.iconic_boutique_brands?.length]);
 
   return {
     isLoading,
@@ -105,7 +127,8 @@ export function useHomeData() {
     subStatus,
     handleSubscribe,
     heroSection,
-    heroImages,
+    heroBanner,
+    heroBanners,
     iconicSection,
     iconicBrands,
     extraSection,

@@ -2,18 +2,22 @@
 
 import React, { useState, useEffect } from 'react';
 import '@/styles/modern-ui.css';
+import { resolveImageUrl } from '@/shared/utils/resolveImageUrl';
+import { diningImageForTitle } from '@/shared/config/diningSpotImages';
 
 export default function DiningCarousel({ sectionData, items }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const carouselItems = items && items.length > 0 ? items.map(item => ({
+  const carouselItems = items && items.length > 0 ? items.map((item, idx) => ({
     id: item.id,
     title: item.title,
     tag: item.tag,
     desc: item.description || item.desc,
-    img: item.img_url || item.img,
-    link: item.link || '#'
+    img:
+      diningImageForTitle(item.title, idx) ||
+      resolveImageUrl(item.image_url || item.img_url || item.img, "food", idx),
+    link: item.link || '/food-zone'
   })) : [];
 
   // Auto-play logic
@@ -62,7 +66,7 @@ export default function DiningCarousel({ sectionData, items }) {
             <p className="dining-section-desc">
               {sectionData.subtitle}
             </p>
-            <a href="#" className="view-all-link">View All</a>
+            <a href="/food-zone" className="view-all-link">View All</a>
           </div>
 
           {/* Bottom Carousel Track */}

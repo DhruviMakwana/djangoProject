@@ -1,13 +1,16 @@
-/* Magneto Mall — page loader (white background, logo mark only) */
+/* Magneto Mall — loading states (full-screen white, no purple flash) */
 
 .magneto-loader-overlay {
   position: fixed;
   inset: 0;
   z-index: 6000;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  width: 100%;
   padding: 1.5rem;
-  background: #ffffff;
+  background: #ffffff !important;
   opacity: 1;
   visibility: visible;
   transition:
@@ -23,23 +26,27 @@
   pointer-events: none;
 }
 
-.magneto-loader-overlay--splash {
-  z-index: 6500;
-}
-
-.magneto-loader-route {
-  min-height: min(70vh, 560px);
-  display: grid;
-  place-items: center;
-  padding: 4rem 1.5rem 2rem;
-  background: #ffffff;
+.magneto-loader-route,
+.brand-page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 5500;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #ffffff !important;
+  box-sizing: border-box;
 }
 
 .magneto-loader {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
 }
 
@@ -51,19 +58,24 @@
 }
 
 .magneto-loader__logo {
-  width: auto;
+  display: block;
+  width: min(78vw, 300px);
   height: auto;
-  max-width: min(42vw, 160px);
+  min-height: 52px;
+  max-height: 80px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 24px rgba(43, 57, 144, 0.12));
+  background: transparent;
 }
 
-.magneto-loader--compact .magneto-loader__logo {
-  max-width: min(36vw, 120px);
+.magneto-loader--compact .magneto-loader__logo,
+.magneto-loader--full .magneto-loader__logo {
+  width: min(78vw, 300px);
+  max-height: 80px;
 }
 
 .magneto-loader--inline .magneto-loader__logo {
-  max-width: 72px;
+  width: min(48vw, 180px);
+  max-height: 48px;
 }
 
 @keyframes magnetoLoaderLogoPulse {
@@ -73,7 +85,7 @@
     opacity: 0.92;
   }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.04);
     opacity: 1;
   }
 }
@@ -85,11 +97,5 @@
 
   .magneto-loader-overlay {
     transition-duration: 0.15s;
-  }
-}
-
-@media (max-width: 640px) {
-  .magneto-loader__logo {
-    max-width: min(48vw, 132px);
   }
 }

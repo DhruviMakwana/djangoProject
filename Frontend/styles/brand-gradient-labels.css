@@ -1,0 +1,92 @@
+/**
+ * Accent labels (kickers, tags, eyebrows): white on brand gradient;
+ * brand orange kept inside opaque white / cream panels only.
+ */
+
+/* —— On page gradient (transparent sections) —— */
+.site-page-shell :is(
+  .about-kicker,
+  .about-kicker--light,
+  .about-kicker--dark,
+  .movies-kicker,
+  .movies-kicker-light,
+  .movies-kicker-dark,
+  .movies-category-eyebrow,
+  .movies-hero-eyebrow,
+  .events-kicker,
+  .events-hero-eyebrow,
+  .events-highlight-eyebrow,
+  .events-hero-kicker,
+  .club-kicker,
+  .club-hero-pill,
+  .fun-kicker,
+  .fun-hero-title-accent,
+  .offices-kicker,
+  .section-tag,
+  .hero-tagline,
+  .luxury-badge-pill,
+  .mall-map-kicker,
+  .fz-tag,
+  .st-tag,
+  .privacy-eyebrow,
+  .flagship-category,
+  .exp-index-pill,
+  .movies-hero-badge,
+  .events-hero-tag-badge,
+  .spot-cat,
+  .spotlight-thumb-card.active .spot-cat,
+  .spotlight-thumb-card.active .spot-name
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell :is(
+  .fun-kicker,
+  .offices-kicker,
+  .movies-hero-eyebrow,
+  .st-tag,
+  .mall-map-kicker
+) {
+  border-left-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Contact — white labels only on hero + connect header (see brand-contact-page.css) */
+.site-page-shell[data-brand-page="contact"] .contact-hero .contact-hero-eyebrow,
+.site-page-shell[data-brand-page="contact"] .contact-body-head .contact-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Home newsletter card — cream panel, not gradient */
+.site-page-shell .newsletter-copy .section-tag {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+/* —— Opaque white / cream panels — keep orange accent tags —— */
+.site-page-shell .fun-card .fun-card-tag,
+.site-page-shell .fun-pass-card .fun-card-tag,
+.site-page-shell .fz-card .fz-card-badge,
+.site-page-shell .brand-surface-panel .movies-kicker-light,
+.site-page-shell .movie-card .movie-card-genre,
+.site-page-shell .events-feature-card .events-feature-tag,
+.site-page-shell .club-feature-card .club-feature-tag,
+.site-page-shell .flagship-ribbon-pill .ribbon-cat,
+.site-page-shell .flagship-ribbon-pill.selected .ribbon-cat,
+.site-page-shell .spotlight-thumb-card:not(.active) .spot-cat,
+.site-page-shell .spotlight-thumb-card:not(.active) .spot-name {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
+.site-page-shell .flagship-ribbon-pill.selected .ribbon-cat,
+.site-page-shell .flagship-ribbon-pill.selected .ribbon-name {
+  color: #1a1a1a !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+}
+
+.site-page-shell .spotlight-thumb-card:not(.active) .spot-name {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}

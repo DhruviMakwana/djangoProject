@@ -1,9 +1,14 @@
 import HomePage from "@/features/home/ui/HomePage";
+import { pageMetadata } from "@/shared/seo/siteMetadata";
 
-export const metadata = {
-  title: "Magneto Mall",
-  description: "Experience premium retail, dining, and workspace in the heart of the city.",
-};
+export const metadata = pageMetadata({
+  title: "Shopping, Dining & PVR Cinemas",
+  description:
+    "Discover Central India's international mall — 120+ premium brands, a 30,000 sq ft food court, PVR Cinemas, events, and family fun on G.E. Road, Raipur. Open daily 11 AM – 10 PM.",
+  keywords: ["Central India mall", "luxury shopping Raipur", "Magneto events"],
+  path: "/",
+  ogImage: "/images/ppt/slide02_1.jpg",
+});
 
 export default function Page() {
   return <HomePage />;

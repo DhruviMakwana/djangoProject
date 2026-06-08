@@ -1,0 +1,125 @@
+/** Shared SEO constants — Magneto The Mall, Raipur */
+
+export const SITE_NAME = "Magneto The Mall Raipur";
+export const SITE_URL = "https://www.magnetothemall.com";
+export const SITE_LOCALE = "en_IN";
+export const SITE_DESCRIPTION =
+  "Avinash Magneto The Mall on G.E. Road, Raipur — 120+ brands, food court, PVR Cinemas, events, and family entertainment. Open 11 AM – 10 PM daily.";
+
+export const DEFAULT_OG_IMAGE = "/images/official/store-shopping-banner.jpg";
+
+export const DEFAULT_KEYWORDS = [
+  "Magneto The Mall",
+  "Magneto Mall Raipur",
+  "Avinash Magneto Mall",
+  "shopping mall G.E. Road Raipur",
+  "PVR Magneto Mall",
+];
+
+/** All public routes for sitemap.xml */
+export const PUBLIC_ROUTES = [
+  { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/about", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/store", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/food-zone", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/movies", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/events", priority: 0.85, changeFrequency: "weekly" },
+  { path: "/fun-games", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/clubroom", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/offices", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/mall-map", priority: 0.75, changeFrequency: "monthly" },
+  { path: "/services", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.85, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+];
+
+export function absoluteUrl(path = "") {
+  if (!path || path === "/") return SITE_URL;
+  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+function socialImages(imagePath = DEFAULT_OG_IMAGE) {
+  const url = imagePath.startsWith("http") ? imagePath : absoluteUrl(imagePath);
+  return [{ url, width: 1200, height: 630, alt: SITE_NAME }];
+}
+
+/** Root layout metadata (Next.js app/layout.jsx) */
+export const rootMetadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Magneto The Mall Raipur | Shopping, Dining & Entertainment",
+    template: "%s | Magneto The Mall Raipur",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: SITE_LOCALE,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Magneto The Mall Raipur | Shopping, Dining & Entertainment",
+    description: SITE_DESCRIPTION,
+    images: socialImages(),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Magneto The Mall Raipur | Shopping, Dining & Entertainment",
+    description: SITE_DESCRIPTION,
+    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
+  },
+  icons: {
+    icon: [{ url: "/images/store-logos/magneto-the-mall.png", type: "image/png" }],
+    apple: [{ url: "/images/store-logos/magneto-the-mall.png", sizes: "180x180" }],
+  },
+};
+
+/** Per-page metadata (Next.js page.jsx exports) */
+export function pageMetadata({
+  title,
+  description,
+  keywords = [],
+  path = "",
+  noIndex = false,
+  ogImage = DEFAULT_OG_IMAGE,
+}) {
+  const url = absoluteUrl(path || "/");
+  const fullTitle = `${title} | ${SITE_NAME}`;
+
+  return {
+    title,
+    description,
+    keywords: [...new Set([...DEFAULT_KEYWORDS, ...keywords])],
+    alternates: { canonical: url },
+    robots: noIndex
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url,
+      siteName: SITE_NAME,
+      locale: SITE_LOCALE,
+      type: "website",
+      images: socialImages(ogImage),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [ogImage.startsWith("http") ? ogImage : absoluteUrl(ogImage)],
+    },
+  };
+}

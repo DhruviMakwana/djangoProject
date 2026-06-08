@@ -1,10 +1,30 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useAboutData } from "../state/useAboutData";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 
 export default function AboutPage() {
   const { hero, metrics, splits, strip, pillars, gallery, cta, isLoading } = useAboutData();
+
+  const galleryItems = useMemo(() => {
+    const seen = new Set();
+    return (gallery || [])
+      .map((g, idx) => ({
+        ...g,
+        src: resolveImageUrl(g.img_url || g.image_url, "about", idx),
+      }))
+      .filter((g) => {
+        if (!g.src || seen.has(g.src)) return false;
+        if (/store-gallery-\d+\.jpe?g/i.test(g.src)) return false;
+        seen.add(g.src);
+        return true;
+      })
+      .slice(0, 8);
+  }, [gallery]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,18 +49,24 @@ export default function AboutPage() {
   }, [isLoading]);
 
   if (isLoading) {
-    return (
-      <div className="loading-screen" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a', color: '#d4af37' }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: '300', letterSpacing: '2px', textTransform: 'uppercase' }}>Loading About Magneto Mall...</div>
-      </div>
-    );
+    return <BrandPageLoading label="Loading about" />;
   }
 
+  const imageOnly = hero && !showBannerContent(hero, true);
+
   return (
-    <main className="about-page">
-      {hero && (
+    <main className={`about-page${imageOnly ? " about-page--banner-only" : ""}`}>
+      {imageOnly ? (
+        <PageImageBanner
+          pageId="about"
+          hero={hero}
+          className="about-page-banner page-image-banner"
+          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "About Magneto The Mall"}
+          alt="About Magneto The Mall, Raipur"
+        />
+      ) : hero ? (
         <section className="about-hero" aria-label="About Magneto Mall">
-          <div className="about-hero-bg" aria-hidden="true" />
+          <div className="about-hero-bg" aria-hidden="true" style={heroBgStyle(hero)} />
           <div className="about-hero-scrim" aria-hidden="true" />
           <div className="about-hero-mesh" aria-hidden="true" />
           <div className="about-hero-inner">
@@ -51,16 +77,13 @@ export default function AboutPage() {
             <h1 className="about-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
             <p className="about-hero-lead">{hero.lead}</p>
             <div className="about-hero-actions">
-              <a href={hero.btn1_link} className="about-hero-btn about-hero-btn--primary">
-                {hero.btn1_text}
-              </a>
-              <a href={hero.btn2_link} className="about-hero-btn about-hero-btn--ghost">
-                {hero.btn2_text}
+              <a href="/contact" className="about-hero-btn about-hero-btn--primary">
+                Contact us
               </a>
             </div>
           </div>
         </section>
-      )}
+      ) : null}
 
       {metrics && metrics.length > 0 && (
         <section className="about-metrics about-io" aria-label="Magneto in numbers">
@@ -91,7 +114,7 @@ export default function AboutPage() {
                   </div>
                   <figure className="about-split-figure">
                     <div className="about-split-frame">
-                      <img src={s.img_url || s.image_url} alt={s.title} loading="lazy" />
+                      <img src={resolveImageUrl(s.img_url || s.image_url, "about", idx)} alt={s.title} loading="lazy" />
                     </div>
                   </figure>
                 </>
@@ -99,7 +122,7 @@ export default function AboutPage() {
                 <>
                   <figure className="about-split-figure">
                     <div className="about-split-frame">
-                      <img src={s.img_url || s.image_url} alt={s.title} loading="lazy" />
+                      <img src={resolveImageUrl(s.img_url || s.image_url, "about", idx)} alt={s.title} loading="lazy" />
                     </div>
                   </figure>
                   <div className="about-split-copy">
@@ -117,7 +140,11 @@ export default function AboutPage() {
 
       {strip && (
         <section className="about-strip about-io" aria-label="The Magneto experience">
-          <div className="about-strip-bg" aria-hidden="true" />
+          <div
+            className="about-strip-bg"
+            aria-hidden="true"
+            style={{ backgroundImage: 'url("/images/mall/atrium-multilevel-hero.jpg")' }}
+          />
           <div className="about-strip-scrim" aria-hidden="true" />
           <div className="about-container about-strip-inner">
             <span className="about-kicker about-kicker--light">{strip.kicker}</span>
@@ -141,7 +168,7 @@ export default function AboutPage() {
               {pillars.map((p, idx) => (
                 <li key={p.id || idx} className="about-pillar about-io">
                   <div className="about-pillar-media">
-                    <img src={p.img_url || p.image_url || p.image} alt="" loading="lazy" />
+                    <img src={resolveImageUrl(p.img_url || p.image_url || p.image, "about", idx)} alt="" loading="lazy" />
                     <div className="about-pillar-icon" aria-hidden="true">
                       {p.icon ? (
                         p.icon.trim().startsWith("<svg") ? (
@@ -165,20 +192,24 @@ export default function AboutPage() {
         </section>
       )}
 
-      {gallery && gallery.length > 0 && (
+      {galleryItems.length > 0 && (
         <section className="about-section about-section--gallery" aria-labelledby="about-gallery-heading">
           <div className="about-container">
             <header className="about-block-head about-block-head--on-light about-io">
               <span className="about-kicker about-kicker--dark">On the ground</span>
-              <h2 id="about-gallery-heading">Architectural moments</h2>
+              <h2 id="about-gallery-heading">Life inside Magneto</h2>
               <p className="about-block-lead about-block-lead--on-light">
-                A glimpse of the volumes, materials, and terraces that make Magneto a reference project in the region.
+                Shopping atriums, dining decks, offices, and entertainment — a curated look at the mall experience.
               </p>
             </header>
-            <div className="about-mosaic about-io">
-              {gallery.map((g) => (
-                <figure key={g.id} className={`about-mosaic-item ${g.is_tall ? 'about-mosaic-item--tall' : ''}`}>
-                  <img src={g.img_url || g.image_url} alt={g.alt_text || ""} loading="lazy" />
+            <div className="about-showcase about-io">
+              {galleryItems.map((g, idx) => (
+                <figure
+                  key={g.id}
+                  className={`about-showcase-item${idx === 0 ? " about-showcase-item--hero" : ""}`}
+                >
+                  <img src={g.src} alt={g.alt_text || "Magneto The Mall"} loading="lazy" />
+                  {g.alt_text ? <figcaption className="about-showcase-caption">{g.alt_text}</figcaption> : null}
                 </figure>
               ))}
             </div>

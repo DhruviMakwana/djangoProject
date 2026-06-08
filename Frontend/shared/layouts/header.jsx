@@ -32,9 +32,14 @@ export default function Header() {
 
         {/* CENTER LOGO — Corporate Identity Guidelines: mark + wordmark, Avenir Black */}
         <div className="nav-center">
-          <a href="/" className="brand-lockup" aria-label="Magneto Mall home">
-            <img src="/brand/logo-mark.png" alt="" className="brand-lockup__mark" width={48} height={48} />
-            <span className="brand-lockup__wordmark">Magneto Mall</span>
+          <a href="/" className="brand-lockup" aria-label="avinash Magneto Mall home">
+            <img
+              src="/brand/avinash-magneto-logo.png"
+              alt="avinash Magneto Mall"
+              className="brand-lockup__logo"
+              width={220}
+              height={56}
+            />
           </a>
         </div>
 

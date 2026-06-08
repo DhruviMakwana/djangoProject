@@ -1,13 +1,9 @@
 "use client";
 
-import Image from "next/image";
-
-/** Logo mark only — no text (Corporate Identity Guidelines). */
+/** Full avinash Magneto Mall logo on white splash — no tiny default sizing */
 export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
   const isCompact = variant === "compact";
   const isInline = variant === "inline";
-
-  const size = isInline ? 72 : isCompact ? 120 : 160;
 
   return (
     <div
@@ -17,13 +13,13 @@ export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
       aria-label={label}
     >
       <div className="magneto-loader__logo-stage">
-        <Image
-          src="/brand/logo-mark.png"
+        <img
+          src="/brand/avinash-magneto-logo.png"
           alt=""
-          width={size}
-          height={size}
-          priority
           className="magneto-loader__logo"
+          width={280}
+          height={64}
+          decoding="async"
         />
       </div>
     </div>

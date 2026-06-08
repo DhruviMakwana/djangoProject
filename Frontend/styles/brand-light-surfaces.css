@@ -1,0 +1,186 @@
+/**
+ * Opaque white / cream surfaces → navy + brand blue (not white type)
+ * Applies in light mode; dark mode keeps light text on dark section fills
+ */
+
+body.light-mode .site-page-shell .brands-carousel-section,
+body.light-mode .site-page-shell .newsletter-section {
+  --color-title-text: #2b3990;
+  --color-text: #1e2a5e;
+  --color-text-muted: #5a6294;
+  color: #1e2a5e;
+}
+
+/* World-Class Brands — page gradient visible, white header copy */
+body.light-mode .site-page-shell .brands-showcase-section {
+  --color-title-text: #ffffff;
+  --color-text: rgba(255, 255, 255, 0.92);
+  --color-text-muted: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.92);
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Dining — gradient visible: white header copy */
+.site-page-shell .dining-interactive-section .dining-section-title,
+.site-page-shell .dining-interactive-section .dining-section-desc,
+.site-page-shell .dining-interactive-section .view-all-link {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell .dining-interactive-section .dining-section-desc {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-page-shell .dining-interactive-section .view-all-link {
+  border-bottom-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.site-page-shell .dining-interactive-section .view-all-link:hover {
+  color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom-color: var(--color-primary, #f26522) !important;
+}
+
+body.light-mode .site-page-shell .dining-interactive-section {
+  --color-title-text: #ffffff;
+  --color-text: rgba(255, 255, 255, 0.92);
+  --color-text-muted: rgba(255, 255, 255, 0.88);
+}
+
+/* World-Class Brands header — white on brand gradient */
+.site-page-shell .brands-showcase-section .luxury-section-heading,
+body.light-mode .site-page-shell .brands-showcase-section .luxury-section-heading,
+body.light-mode .site-page-shell .brands-carousel-section .luxury-section-heading {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell .brands-showcase-section .brands-subtitle,
+body.light-mode .site-page-shell .brands-showcase-section .brands-subtitle {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-page-shell .brands-showcase-section .spotlight-header span,
+body.light-mode .site-page-shell .brands-showcase-section .spotlight-header span {
+  color: rgba(255, 255, 255, 0.85) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Brand ribbon + spotlight cards (white pills) */
+body.light-mode .site-page-shell .flagship-ribbon-pill .ribbon-name,
+body.light-mode .site-page-shell .spotlight-thumb-card .spot-name {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+body.light-mode .site-page-shell .flagship-ribbon-pill.selected .ribbon-name {
+  color: #1a1a1a !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+}
+
+body.light-mode .site-page-shell .spotlight-thumb-card.active .spot-cat,
+body.light-mode .site-page-shell .spotlight-thumb-card.active .spot-name {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* YouTube / video section — pill tags on gradient */
+.site-page-shell .video-showcase-section .video-pills span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+body.light-mode .site-page-shell .small-dining-card .small-card-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Stay Connected — cream newsletter card */
+body.light-mode .site-page-shell .newsletter-card,
+body.light-mode .site-page-shell .newsletter-copy {
+  --color-title-text: #2b3990;
+  --color-text: #1e2a5e;
+  --color-text-muted: #5a6294;
+}
+
+body.light-mode .site-page-shell .newsletter-title {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+body.light-mode .site-page-shell .newsletter-copy p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+body.light-mode .site-page-shell .newsletter-copy .section-tag {
+  color: var(--brand-blue, #1c75bc) !important;
+  -webkit-text-fill-color: var(--brand-blue, #1c75bc) !important;
+}
+
+body.light-mode .site-page-shell .newsletter-marquee-item {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+/* Hero split — main title on brand gradient */
+body.light-mode .site-page-shell .hero-split .hero-title,
+.site-page-shell .hero-split .hero-title,
+.site-page-shell .hero-split .hero-title * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body.light-mode .site-page-shell .hero-split .hero-subtitle {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* hero-tagline on gradient → brand-gradient-labels.css */
+
+/* Other pages — white cards / panels site-wide (light mode) */
+body.light-mode .site-page-shell .brand-surface-panel,
+body.light-mode .site-page-shell .brand-surface-panel h1,
+body.light-mode .site-page-shell .brand-surface-panel h2,
+body.light-mode .site-page-shell .brand-surface-panel h3,
+body.light-mode .site-page-shell .brand-surface-panel p,
+body.light-mode .site-page-shell .movie-card,
+body.light-mode .site-page-shell .movie-card .movie-card-title,
+body.light-mode .site-page-shell .movie-card .movie-card-desc,
+body.light-mode .site-page-shell .store-card,
+body.light-mode .site-page-shell .service-card,
+body.light-mode .site-page-shell .fz-card,
+body.light-mode .site-page-shell .club-feature-card,
+body.light-mode .site-page-shell .club-highlight-card,
+body.light-mode .site-page-shell .events-feature-card .events-feature-content,
+body.light-mode .site-page-shell .privacy-card,
+body.light-mode .site-page-shell .contact-form-wrap,
+body.light-mode .site-page-shell .contact-info-card,
+body.light-mode .site-page-shell:not([data-brand-page="movies"]) .movies-spotlight {
+  color: #1e2a5e !important;
+  -webkit-text-fill-color: #1e2a5e;
+}
+
+body.light-mode .site-page-shell .brand-surface-panel h2,
+body.light-mode .site-page-shell .brand-surface-panel h3,
+body.light-mode .site-page-shell .movie-card .movie-card-title,
+body.light-mode .site-page-shell .store-card h3,
+body.light-mode .site-page-shell .fz-card h3,
+body.light-mode .site-page-shell .club-feature-card .club-feature-body h3,
+body.light-mode .site-page-shell .newsletter-title {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+body.light-mode .site-page-shell .brand-surface-panel p,
+body.light-mode .site-page-shell .movie-card .movie-card-desc,
+body.light-mode .site-page-shell .club-feature-card .club-feature-body p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}

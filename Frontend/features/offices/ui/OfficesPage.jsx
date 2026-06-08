@@ -2,6 +2,12 @@
 
 import { useEffect } from "react";
 import { useOfficesData } from "../state/useOfficesData";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { pickGalleryImage } from "@/shared/config/galleryImages";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import ContentOverBanner from "@/shared/components/ContentOverBanner";
+import { showBannerContent } from "@/shared/utils/bannerDisplay";
 
 export default function OfficesPage() {
   const {
@@ -40,56 +46,67 @@ export default function OfficesPage() {
   }, [isLoading]);
 
   if (isLoading) {
-    return (
-      <div className="loading-screen" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0a0a0a', color: '#d4af37' }}>
-        <div style={{ fontSize: '1.25rem', fontWeight: '300', letterSpacing: '2px', textTransform: 'uppercase' }}>Loading Offices...</div>
-      </div>
-    );
+    return <BrandPageLoading label="Loading offices" />;
   }
 
   const displayHero = hero;
   const displayStats = stats || [];
-  const displaySplits = splits ? splits.map(sp => ({
+  const displaySplits = splits ? splits.map((sp, idx) => ({
     kicker: sp.kicker,
     title: sp.title,
     para1: sp.para1,
     para2: sp.para2,
-    image: sp.img_url || sp.image_url,
+    image: resolveImageUrl(sp.img_url || sp.image_url, "offices", idx) || pickGalleryImage("offices", idx),
     is_reverse: sp.is_reverse
   })) : [];
   const displayOperationsHeader = operationsHeader;
   const displayServices = services || [];
   const displayInventoryHeader = inventoryHeader;
-  const displaySuites = suites ? suites.map(s => ({
+  const displaySuites = suites ? suites.map((s, idx) => ({
     title: s.title,
     text: s.text,
-    image: s.img_url || s.image_url
+    image: resolveImageUrl(s.img_url || s.image_url, "offices", idx) || pickGalleryImage("offices", idx + 1),
   })) : [];
   const displayCta = cta;
 
+  const imageOnly = displayHero && !showBannerContent(displayHero, false);
+
   return (
-    <main className="offices-page">
-      {displayHero && (
-        <section className="offices-hero" aria-label="Magneto Offices">
-          <div className="offices-hero-bg" aria-hidden="true" />
-          <div className="offices-hero-scrim" aria-hidden="true" />
-          <div className="offices-hero-inner">
-            <span className="offices-kicker">{displayHero.kicker}</span>
-            <h1 className="offices-hero-title">{displayHero.title}</h1>
-            <p className="offices-hero-lead">
-              {displayHero.lead}
-            </p>
-            <div className="offices-hero-actions">
+    <main className={`offices-page${imageOnly ? " offices-page--banner-only" : ""}`}>
+      {imageOnly ? (
+        <PageImageBanner
+          pageId="offices"
+          hero={displayHero}
+          className="offices-page-banner"
+          srHeading={displayHero.title || "Magneto Offices & Workspaces, Raipur"}
+          alt="Magneto Offices and workspaces at Magneto The Mall, Raipur"
+        />
+      ) : displayHero ? (
+        <ContentOverBanner
+          hero={displayHero}
+          className="offices-hero"
+          bgClassName="offices-hero-bg"
+          scrimClassName="offices-hero-scrim"
+          innerClassName="offices-hero-inner offices-container"
+          ariaLabel="Magneto Offices"
+        >
+          <span className="offices-kicker">{displayHero.kicker}</span>
+          <h1 className="offices-hero-title">{displayHero.title}</h1>
+          <p className="offices-hero-lead">{displayHero.lead}</p>
+          <div className="offices-hero-actions">
+            {displayHero.btn1_text && (
               <a href={displayHero.btn1_link} className="offices-btn offices-btn--primary">
                 {displayHero.btn1_text}
               </a>
+            )}
+            {displayHero.btn2_text && (
               <a href={displayHero.btn2_link} className="offices-btn offices-btn--ghost">
                 {displayHero.btn2_text}
               </a>
-            </div>
+            )}
           </div>
-        </section>
-      )}
+        </ContentOverBanner>
+      ) : null}
 
       {displayStats.length > 0 && (
         <section className="offices-stats" aria-label="Office highlights">

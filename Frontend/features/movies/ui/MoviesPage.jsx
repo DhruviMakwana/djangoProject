@@ -2,6 +2,25 @@
 
 import { useEffect, useMemo } from "react";
 import { useMoviesData } from "../state/useMoviesData";
+import PageImageBanner from "@/shared/components/PageImageBanner";
+import HeroBackdrop from "@/shared/components/HeroBackdrop";
+import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import { PVR_BOOKMYSHOW_URL, PVR_BOOK_LABEL, resolveBookMyShowUrl } from "@/shared/config/pvrCinema";
+import { experienceVisual } from "@/shared/utils/movieExperienceIcon";
+
+function ExperienceIcon({ exp }) {
+  const visual = experienceVisual(exp);
+  if (visual.type === "mark") {
+    return (
+      <span className={visual.className} aria-hidden="true">
+        {visual.label}
+      </span>
+    );
+  }
+  return (
+    <span className="movies-exp-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: visual.html }} />
+  );
+}
 
 function MovieCardArticle({ m, spotlightId }) {
   const anchor = m.id === spotlightId ? `movie-${m.id}-grid` : `movie-${m.id}`;
@@ -19,19 +38,14 @@ function MovieCardArticle({ m, spotlightId }) {
         </div>
         <h3 className="movie-card-title">{m.title}</h3>
         <p className="movie-card-desc">{m.synopsis}</p>
-        <div className="movie-card-times" aria-label="Showtimes">
-          {m.times.map((t, j) => (
-            <span key={t} className={`movie-time-pill${j === 0 ? " highlight" : ""}`}>
-              {t}
-            </span>
-          ))}
-        </div>
         <div className="movie-card-cta-row">
-          <a href="/contact" className="movie-card-cta">
-            Book now
-          </a>
-          <a href={`#${anchor}`} className="movie-card-cta-secondary">
-            View details
+          <a
+            href={PVR_BOOKMYSHOW_URL}
+            className="movie-card-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {PVR_BOOK_LABEL}
           </a>
         </div>
       </div>
@@ -53,6 +67,9 @@ export default function MoviesPage() {
     }
     return [];
   }, [marquee]);
+
+  const bookUrl = resolveBookMyShowUrl(cta?.btn_link);
+  const bookLabel = cta?.btn_text || PVR_BOOK_LABEL;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -76,11 +93,21 @@ export default function MoviesPage() {
     return () => obs.disconnect();
   }, [isLoading]);
 
+  const imageOnly = hero && !showBannerContent(hero, true);
+
   return (
-    <main className="movies-page">
-      {hero && (
+    <main className={`movies-page${!hero ? " no-hero" : ""}${imageOnly ? " movies-page--banner-only" : ""}`}>
+      {imageOnly ? (
+        <PageImageBanner
+          pageId="movies"
+          hero={hero}
+          className="movies-page-banner page-image-banner"
+          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Magneto Cinemas at Magneto The Mall"}
+          alt="Magneto Cinemas at Magneto The Mall, Raipur"
+        />
+      ) : hero ? (
         <section className="movies-hero" aria-label="Magneto Cinemas">
-          <div className="movies-hero-bg" aria-hidden="true" />
+          <HeroBackdrop hero={hero} className="movies-hero-bg" />
           <div className="movies-hero-vignette" aria-hidden="true" />
           <div className="movies-hero-grain" aria-hidden="true" />
           <div className="movies-hero-inner">
@@ -97,11 +124,16 @@ export default function MoviesPage() {
             <h1 className="movies-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
             <p className="movies-hero-lead">{hero.lead}</p>
             <div className="movies-hero-actions">
-              <a href="#now-showing" className="movies-hero-btn primary">
-                View showtimes
+              <a
+                href={bookUrl}
+                className="movies-hero-btn primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {bookLabel}
               </a>
-              <a href="/contact" className="movies-hero-btn ghost">
-                Private hire
+              <a href="#now-showing" className="movies-hero-btn ghost">
+                Browse movies
               </a>
             </div>
             <ul className="movies-hero-stats" aria-label="Cinema highlights">
@@ -120,10 +152,24 @@ export default function MoviesPage() {
             </ul>
           </div>
         </section>
-      )}
+      ) : null}
+
+      <section className="movies-cinema-notice movies-io" aria-label="Cinema information">
+        <div className="movies-container">
+          <p className="movies-cinema-notice-text">
+            <strong>Cinema Info*</strong> Showtimes change frequently. For the latest schedules and seat
+            availability, book directly on{" "}
+            <a href={bookUrl} target="_blank" rel="noopener noreferrer">
+              BookMyShow — PVR Magneto Mall
+            </a>
+            . You can also contact{" "}
+            <a href="/contact">PVR at Magneto The Mall</a> for assistance.
+          </p>
+        </div>
+      </section>
 
       <section className="movies-experience movies-io" aria-label="Premium cinema experience">
-        <div className="movies-container">
+        <div className="movies-container brand-surface-panel">
           <header className="movies-experience-head">
             <span className="movies-kicker-light">The experience</span>
             <h2 className="movies-experience-title">Designed like a private screening room</h2>
@@ -133,14 +179,20 @@ export default function MoviesPage() {
           </header>
           <ul className="movies-experience-grid">
             {experiences.map((exp, idx) => (
-              <li key={idx}>
-                <span
-                  className="movies-exp-icon"
-                  aria-hidden="true"
-                  dangerouslySetInnerHTML={{ __html: exp.icon_svg }}
-                />
+              <li key={idx} className="movies-experience-card">
+                <ExperienceIcon exp={exp} />
                 <h3>{exp.title}</h3>
                 <p>{exp.text}</p>
+                {exp.title?.toLowerCase().includes("bookmyshow") && (
+                  <a
+                    href={bookUrl}
+                    className="movies-exp-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {bookLabel} →
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -148,7 +200,7 @@ export default function MoviesPage() {
       </section>
 
       <div className="movies-body" id="now-showing">
-        <div className="movies-container">
+        <div className="movies-container brand-surface-panel">
           <header className="movies-section-head movies-io">
             <span className="movies-kicker">Spotlight</span>
             <h2>Director&apos;s pick - this week only</h2>
@@ -171,19 +223,14 @@ export default function MoviesPage() {
                   <span>Magneto Hall - Screen 1</span>
                 </p>
                 <p className="movies-spotlight-synopsis">{spotlight.synopsis}</p>
-                <div className="movies-spotlight-times" aria-label="Showtimes">
-                  {spotlight.times.map((t, j) => (
-                    <span key={t} className={`movie-time-pill${j === 0 ? " highlight" : ""}`}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
                 <div className="movies-cta-row">
-                  <a href="/contact" className="movies-btn-primary">
-                    Book now
-                  </a>
-                  <a href={`#movie-${spotlight.id}-grid`} className="movies-btn-secondary">
-                    View details
+                  <a
+                    href={bookUrl}
+                    className="movies-btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {bookLabel}
                   </a>
                 </div>
               </div>
@@ -241,7 +288,7 @@ export default function MoviesPage() {
           </section>
         )}
 
-        <div className="movies-container">
+        <div className="movies-container brand-surface-panel">
           {cta && (
             <section className="movies-bottom-cta movies-io" aria-label="Book with concierge">
               <div className="movies-bottom-cta-copy">
@@ -249,8 +296,13 @@ export default function MoviesPage() {
                 <h2 dangerouslySetInnerHTML={{ __html: cta.title }} />
                 <p>{cta.text}</p>
               </div>
-              <a href={cta.btn_link} className="movies-btn-primary movies-btn-primary--wide">
-                {cta.btn_text}
+              <a
+                href={bookUrl}
+                className="movies-btn-primary movies-btn-primary--wide"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {bookLabel}
               </a>
             </section>
           )}
