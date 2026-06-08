@@ -41,9 +41,19 @@ def get_or_create_file(source_value, category, default_filename):
         if os.path.exists(source_path):
             shutil.copy2(source_path, target_path)
             return f"uploads/{category}/{filename}"
-        else:
-            # Fallback if frontend file doesn't exist, just save the path string
-            return source_value.lstrip('/')
+
+        # Reuse an existing media copy (e.g. PPT slides already seeded under another category)
+        media_root = settings.MEDIA_ROOT
+        for root, _dirs, files in os.walk(os.path.join(media_root, "uploads")):
+            if filename in files:
+                shutil.copy2(os.path.join(root, filename), target_path)
+                return f"uploads/{category}/{filename}"
+
+        print(
+            f"  [seed] Missing public asset: {source_value} "
+            f"(commit Frontend/public or run extract_ppt_assets.py)"
+        )
+        return None
             
     # 3. If it's an external URL
     if source_value.startswith('http://') or source_value.startswith('https://'):

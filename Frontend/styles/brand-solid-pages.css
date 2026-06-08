@@ -74,7 +74,7 @@ body[data-brand-page="mall-map"] {
 
 .site-page-shell[data-brand-page="privacy"],
 body[data-brand-page="privacy"] {
-  --brand-page-background: var(--brand-surface-white);
+  --brand-page-background: var(--brand-surface-purple);
 }
 
 /* Solid page colour — header is opaque white; no white band (prevents scroll gap) */
@@ -92,7 +92,7 @@ body[data-brand-page] {
 .site-page-shell .events-feature-card,
 .site-page-shell .home-events-card,
 .site-page-shell .service-card,
-.site-page-shell .privacy-card,
+.site-page-shell:not([data-brand-page="privacy"]) .privacy-card,
 .site-page-shell .store-card,
 .site-page-shell .fz-card,
 .site-page-shell .movie-card .movie-card-body,

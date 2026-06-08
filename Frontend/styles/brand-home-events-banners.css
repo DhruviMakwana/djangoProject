@@ -329,3 +329,86 @@
 .site-page-shell[data-brand-page="events"] .events-promo-cta:hover {
   border-bottom-color: #ffffff;
 }
+
+/* Upcoming events — image on top, copy on orange band (matches PPT calendar layout) */
+.site-page-shell[data-brand-page="events"] .events-upcoming-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 44px rgba(15, 20, 55, 0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 52px rgba(15, 20, 55, 0.18);
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(12, 10, 8, 0.35);
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  flex: 1 1 auto;
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.site-page-shell[data-brand-page="events"] .events-upcoming-date {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.78) !important;
+}

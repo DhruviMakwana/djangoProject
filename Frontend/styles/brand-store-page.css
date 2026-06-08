@@ -58,10 +58,57 @@
   -webkit-text-fill-color: #ffffff !important;
 }
 
-.site-page-shell[data-brand-page="store"] .store-featured-strip {
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem));
+/* Optional CMS caption — simple text above banner image */
+.site-page-shell[data-brand-page="store"] .store-hero-caption {
   max-width: var(--site-content-max, 1400px);
   margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, 1.5rem) var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem)) 0.75rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.site-page-shell[data-brand-page="store"] .store-hero-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.5rem;
+}
+
+.site-page-shell[data-brand-page="store"] .store-hero-caption-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="store"] .store-hero-caption-lead {
+  margin: 0 auto;
+  max-width: 42rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* White content stage — brand grid + filters */
+.site-page-shell[data-brand-page="store"] .store-content-band {
+  background: #ffffff !important;
+  border-radius: 28px 28px 0 0;
+  margin-top: clamp(-0.5rem, -1vw, 0);
+  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
+    clamp(3rem, 5vw, 4rem);
+  max-width: var(--site-content-max, 1400px);
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 -12px 40px rgba(43, 57, 144, 0.08);
+}
+
+.site-page-shell[data-brand-page="store"] .store-grid-header h2,
+.site-page-shell[data-brand-page="store"] .store-grid-header p {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
 }
 
 .site-page-shell[data-brand-page="store"] .store-hero-banner img {
@@ -77,9 +124,6 @@
 }
 
 .site-page-shell[data-brand-page="store"] .store-page--banner-only .store-body {
-  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem)) clamp(3rem, 5vw, 4rem);
-  max-width: var(--site-content-max, 1400px);
-  margin: 0 auto;
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 

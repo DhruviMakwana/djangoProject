@@ -4,9 +4,7 @@ import "@/styles/academia-public-pages.css";
 import { useFoodZoneData } from "../state/useFoodZoneData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageImageBanner from "@/shared/components/PageImageBanner";
-import ContentOverBanner from "@/shared/components/ContentOverBanner";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import HeroImageBanner from "@/shared/components/HeroImageBanner";
 
 // SVG icon helpers
 const ClockIcon = () => (
@@ -52,45 +50,17 @@ export default function FoodZonePage() {
     return <BrandPageLoading label="Loading food zone" />;
   }
 
-  const imageOnly = hero && !showBannerContent(hero, false);
-
   return (
-    <main className={`food-zone-page ${!hero ? "no-hero" : ""}${imageOnly ? " food-zone-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageImageBanner
+    <main className={`food-zone-page ${!hero ? "no-hero" : " food-zone-page--banner-only"}`}>
+      {hero ? (
+        <HeroImageBanner
           pageId="food-zone"
           hero={hero}
           className="food-zone-hero-banner"
+          defaultShowContent={false}
           srHeading="Food Zone at Magneto The Mall, Raipur — Dining & Food Court on G.E. Road"
           alt="Culinary Experience — dining and food court at Magneto The Mall, Raipur"
         />
-      ) : hero ? (
-        <ContentOverBanner
-          hero={hero}
-          className="food-zone-hero"
-          bgClassName="fz-hero-bg"
-          scrimClassName="fz-hero-overlay"
-          innerClassName="fz-hero-inner"
-          ariaLabel="Food and dining at Magneto The Mall"
-        >
-          <span className="fz-tag">{hero.tagline}</span>
-          <h1 dangerouslySetInnerHTML={{ __html: hero.title }} />
-          <p>{hero.description}</p>
-          <div className="fz-hero-stats">
-            <div className="fz-stat-pill">
-              <strong>{hero.stat1_num}</strong>
-              <span>{hero.stat1_label}</span>
-            </div>
-            <div className="fz-stat-pill">
-              <strong>{hero.stat2_num}</strong>
-              <span>{hero.stat2_label}</span>
-            </div>
-            <div className="fz-stat-pill">
-              <strong>{hero.stat3_num}</strong>
-              <span>{hero.stat3_label}</span>
-            </div>
-          </div>
-        </ContentOverBanner>
       ) : null}
 
       {/* BODY */}

@@ -1,0 +1,58 @@
+/**
+ * Privacy policy — purple brand shell + glass card (readable white type)
+ */
+
+.site-page-shell[data-brand-page="privacy"],
+body[data-brand-page="privacy"] {
+  --brand-page-background: var(--brand-surface-purple, #7f3f98);
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-page-container {
+  background: transparent !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  padding-top: calc(var(--site-header-offset, 88px) + clamp(2rem, 4vw, 3rem));
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-bg-glow {
+  opacity: 0.22;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 24px 56px rgba(12, 16, 48, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content p,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content li {
+  color: rgba(255, 255, 255, 0.92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content h2,
+.site-page-shell[data-brand-page="privacy"] .privacy-dynamic-content h3 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-disclaimer {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.site-page-shell[data-brand-page="privacy"] .privacy-contact-btn {
+  background: var(--brand-surface-orange, #f26522) !important;
+  color: #ffffff !important;
+  border: none;
+}

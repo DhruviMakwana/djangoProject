@@ -35,7 +35,9 @@ body[data-brand-page] {
 .site-page-shell:has(.events-hero),
 .site-page-shell:has(.events-page-banner),
 .site-page-shell:has(.store-hero-banner),
+.site-page-shell:has(.store-hero-block),
 .site-page-shell:has(.food-zone-hero-banner),
+.site-page-shell:has(.food-zone-hero-block),
 .site-page-shell:has(.offices-page-banner),
 .site-page-shell:has(.fun-hero),
 .site-page-shell:has(.fun-page-banner),
@@ -54,6 +56,7 @@ body[data-brand-page] {
 .site-page-shell:has(.fun-page-banner) > main,
 .site-page-shell:has(.food-zone-hero-banner) > main,
 .site-page-shell:has(.store-hero-banner) > main,
+.site-page-shell:has(.store-hero-block) > main,
 .site-page-shell:has(.about-hero) > main {
   margin-top: 0;
 }

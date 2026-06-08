@@ -429,7 +429,7 @@ class Command(BaseCommand):
             (
                 "Exhibitions & In-House Events",
                 "Culture",
-                ppt(16, 3),
+                ppt(14, 2),
                 "Curated exhibitions and pop-up experiences across the atrium — art, makers, and mall-first launches.",
                 1,
             ),
@@ -457,7 +457,7 @@ class Command(BaseCommand):
             (
                 "CSR Activities",
                 "Community",
-                ppt(18, 3),
+                ppt(18, 4),
                 "Community impact programmes and giving-back initiatives at Magneto.",
                 5,
             ),

@@ -16,9 +16,10 @@ from magneto_app.models import (
 
 PPT = "/images/ppt"
 OFFICIAL = "/images/official"
-FOOD_ZONE_BANNER = f"{PPT}/slide08_1.jpg"
+# PPT slide07 = Culinary Experience (chef); slide08 = Jewellery Experience (store)
+FOOD_ZONE_BANNER = f"{PPT}/slide07_1.png"
+STORE_BANNER = f"{PPT}/slide08_1.jpg"
 EVENTS_BANNER = f"{PPT}/slide09_1.jpg"
-STORE_BANNER = "/images/mall/stores-nykaa-blackberrys.jpg"
 OFFICES_BANNER = f"{OFFICIAL}/offices-gallery-07.jpg"
 
 
@@ -37,20 +38,27 @@ def _set_banner(hero, public_path, category, name, force=False):
 
 
 def ensure_demo_page_banners(stdout, style):
-    """Keep each page on its own demo banner image (food slide08 ≠ events slide09)."""
+    """Keep each page on its own PPT banner (food slide07 ≠ store slide08 ≠ events slide09)."""
     updates = [
-        (FoodZoneHero, FOOD_ZONE_BANNER, "food_zone", "ppt_food_banner", "Food Zone -> slide08"),
-        (EventHero, EVENTS_BANNER, "events", "ppt_events_banner", None),
-        (StoreHero, STORE_BANNER, "store", "mall_store_banner", None),
-        (FunGamesHero, FUN_TIMEZONE, "fun_games", "hero_banner", "Fun & Games banner"),
-        (OfficesHero, OFFICES_BANNER, "offices", "hero_bg", "Offices banner"),
+        (FoodZoneHero, FOOD_ZONE_BANNER, "food_zone", "slide07_1", "Food Zone -> slide07 culinary", True),
+        (EventHero, EVENTS_BANNER, "events", "ppt_events_banner", None, False),
+        (StoreHero, STORE_BANNER, "store", "slide08_1", "Store -> slide08 jewellery", True),
+        (FunGamesHero, FUN_TIMEZONE, "fun_games", "hero_banner", "Fun & Games banner", False),
+        (OfficesHero, OFFICES_BANNER, "offices", "hero_bg", "Offices banner", False),
     ]
-    for model, path, category, name, log in updates:
+    for model, path, category, name, log, image_only in updates:
         hero = model.objects.first()
         if not hero:
             continue
         hero.banner_image_url = _media(path, category, name)
-        hero.save(update_fields=["banner_image_url"])
+        fields = ["banner_image_url"]
+        if image_only:
+            hero.show_banner_content = False
+            fields.append("show_banner_content")
+            if hasattr(hero, "image_url"):
+                hero.image_url = hero.banner_image_url
+                fields.append("image_url")
+        hero.save(update_fields=fields)
         if log:
             stdout.write(f"  {log}")
 
@@ -67,7 +75,7 @@ def backfill_hero_banners(stdout, style):
         (FoodZoneHero, FOOD_ZONE_BANNER, "food_zone", "ppt_food_banner"),
         (FunGamesHero, FUN_TIMEZONE, "fun_games", "hero_banner"),
         (OfficesHero, OFFICES_BANNER, "offices", "hero_bg"),
-        (StoreHero, STORE_BANNER, "store", "mall_store_banner"),
+        (StoreHero, STORE_BANNER, "store", "slide08_1"),
     ]
     updated = 0
     for model, path, category, name in rows:

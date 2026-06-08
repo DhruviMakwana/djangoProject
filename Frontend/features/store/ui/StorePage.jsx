@@ -1,20 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useStoreData } from "../state/useStoreData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { resolveStoreBrandLogo } from "@/shared/config/storeBrandLogos";
-import PageImageBanner from "@/shared/components/PageImageBanner";
-import ContentOverBanner from "@/shared/components/ContentOverBanner";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import HeroImageBanner from "@/shared/components/HeroImageBanner";
 import "@/styles/academia-public-pages.css";
 
 export default function StorePage() {
-  const { hero, brands, heroSlides, categories, floors, isLoading } = useStoreData();
+  const { hero, brands, categories, floors, isLoading } = useStoreData();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeFloor, setActiveFloor] = useState("All Floors");
-  const [activeSlide, setActiveSlide] = useState(0);
   const [brokenImages, setBrokenImages] = useState({});
 
   const markImageBroken = (id) => {
@@ -47,106 +44,40 @@ export default function StorePage() {
     setActiveFloor("All Floors");
   };
 
-  const resolveCardClasses = () => "st-card";
+  const resolveCardClasses = (brand) => {
+    const classes = ["st-card", "st-card--lux"];
+    if (brand.size === "featured") classes.push("featured");
+    if (brand.size === "wide") classes.push("wide");
+    if (brand.size === "compact") classes.push("compact");
+    return classes.join(" ");
+  };
 
-  useEffect(() => {
-    if (!heroSlides || heroSlides.length === 0) return;
-    const timer = window.setTimeout(() => {
-      setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 4500);
-
-    return () => window.clearTimeout(timer);
-  }, [activeSlide, heroSlides]);
-
-  const goToSlide = (index) => setActiveSlide(index);
-  const previousSlide = () => setActiveSlide((current) => (current - 1 + (heroSlides?.length || 0)) % (heroSlides?.length || 1));
-  const nextSlide = () => setActiveSlide((current) => (current + 1) % (heroSlides?.length || 1));
+  const brandInitials = (name) =>
+    String(name || "M")
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
 
   if (isLoading) {
     return <BrandPageLoading label="Loading store" />;
   }
 
-  const contentOnBanner = hero && showBannerContent(hero, false);
-
   return (
-    <main
-      className={`store-page ${!hero ? "no-hero" : ""}${
-        hero && !contentOnBanner ? " store-page--banner-only" : ""
-      }${contentOnBanner ? " store-page--content-banner" : ""}`}
-    >
-      {hero && !contentOnBanner ? (
-        <PageImageBanner
+    <main className={`store-page ${!hero ? "no-hero" : " store-page--banner-only"}`}>
+      {hero ? (
+        <HeroImageBanner
           pageId="store"
           hero={hero}
           className="store-hero-banner"
+          defaultShowContent={false}
           srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
-          alt="Luxury Experience — premium retail brands at Magneto The Mall, Raipur"
+          alt="Jewellery and luxury retail at Magneto The Mall, Raipur"
         />
-      ) : (
-        hero && (
-          <ContentOverBanner
-            hero={hero}
-            className="store-hero store-hero--over-banner"
-            bgClassName="store-hero-bg"
-            scrimClassName="store-hero-scrim"
-            innerClassName="store-hero-inner store-container"
-            ariaLabel="Luxury retail at Magneto The Mall"
-          >
-            <span className="st-tag">{hero.tagline}</span>
-            <h1 className="store-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-            <div className="store-hero-divider" />
-            <p className="store-hero-lead">{hero.description}</p>
-            <div className="store-hero-stats">
-              <div className="st-hero-stat">
-                <strong className="st-hero-stat-num">{hero.stat1_num}</strong>
-                <span className="st-hero-stat-label">{hero.stat1_label}</span>
-              </div>
-              <div className="st-hero-stat">
-                <strong className="st-hero-stat-num">{hero.stat2_num}</strong>
-                <span className="st-hero-stat-label">{hero.stat2_label}</span>
-              </div>
-              <div className="st-hero-stat">
-                <strong className="st-hero-stat-num">{hero.stat3_num}</strong>
-                <span className="st-hero-stat-label">{hero.stat3_label}</span>
-              </div>
-            </div>
-          </ContentOverBanner>
-        )
-      )}
+      ) : null}
 
-      {contentOnBanner && heroSlides && heroSlides.length > 0 && (
-        <section className="store-featured-strip" aria-label="Featured store highlights">
-          <div className="store-container">
-            <div className="store-hero-slider">
-              {heroSlides.map((slide, index) => (
-                <article
-                  key={slide.id}
-                  className={`store-hero-slide${index === activeSlide ? " active" : ""}`}
-                  aria-hidden={index !== activeSlide}
-                >
-                  <img src={slide.image} alt={slide.name} className="store-hero-slide-image" />
-                  <div className="store-hero-slide-overlay" />
-                  <div className="store-hero-slide-content">
-                    <span className="store-hero-slide-category">{slide.category}</span>
-                    <h2>{slide.name}</h2>
-                    <p>{slide.description}</p>
-                    <div className="store-hero-slide-meta">
-                      <span>Featured tenant</span>
-                      <strong>{slide.floor}</strong>
-                    </div>
-                  </div>
-                </article>
-              ))}
-              <div className="store-hero-slider-controls">
-                <button type="button" onClick={previousSlide} aria-label="Previous feature">‹</button>
-                <button type="button" onClick={nextSlide} aria-label="Next feature">›</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <div className="store-body">
+      <div className="store-body store-content-band">
         <aside className="store-sidebar">
           <div className="st-filter-group">
             <p className="st-filter-group-title">Category</p>
@@ -192,33 +123,39 @@ export default function StorePage() {
             <h2>All brands</h2>
             <p>{filtered.length} boutique{filtered.length !== 1 ? "s" : ""} on display</p>
           </header>
-          <div className="store-grid">
+          <div className="st-grid st-grid--editorial">
             {filtered.map((brand) => {
               const logo = brandLogo(brand);
               return (
                 <article key={brand.id} className={resolveCardClasses(brand)}>
-                  <div className="st-card-media">
-                    <img
-                      src={resolveImageUrl(brand.image_url, "store", brand.id)}
-                      alt={brand.name}
-                      loading="lazy"
-                      onError={() => markImageBroken(brand.id)}
-                    />
-                    {logo && (
+                  {brand.size === "featured" ? (
+                    <span className="st-lux-badge">Signature</span>
+                  ) : null}
+                  <div className="st-lux-stage">
+                    {logo ? (
                       <img
-                        className="st-card-logo"
+                        className="st-lux-logo"
                         src={logo}
-                        alt=""
+                        alt={brand.name}
                         loading="lazy"
                         onError={() => markImageBroken(`logo-${brand.id}`)}
                       />
+                    ) : (
+                      <div className="st-lux-logo-fallback" aria-hidden="true">
+                        <span>{brandInitials(brand.name)}</span>
+                      </div>
                     )}
                   </div>
-                  <div className="st-card-body">
-                    <span className="st-card-cat">{brand.category}</span>
-                    <h3>{brand.name}</h3>
-                    <p>{brand.tagline}</p>
-                    <span className="st-card-floor">{brand.floor}</span>
+                  <div className="st-lux-plaque">
+                    <p className="st-lux-category">{brand.category}</p>
+                    <h3 className="st-lux-name">{brand.name}</h3>
+                    <p className="st-lux-tagline">{brand.tagline}</p>
+                    <span className="st-lux-floor">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 00-1-1h-2a1 1 0 00-1 1v5m4 0H9" />
+                      </svg>
+                      {brand.floor}
+                    </span>
                   </div>
                 </article>
               );

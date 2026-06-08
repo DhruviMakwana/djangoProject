@@ -9,11 +9,30 @@ function resolvePptPublicPath(src) {
   const base = match[1].toLowerCase();
   if (base === "slide07_1") return "/images/ppt/slide07_1.png";
   if (base === "slide06_1") return "/images/ppt/slide06_1.jpg";
+  if (base === "slide08_1") return "/images/ppt/slide08_1.jpg";
   if (base === "slide09_1") return "/images/ppt/slide09_1.jpg";
+  if (base === "slide10_1") return "/images/ppt/slide10_1.jpg";
   if (base === "slide02_1") return "/images/ppt/slide02_1.jpg";
   const extMatch = String(src).match(/\.(jpe?g|png|webp)$/i);
   const ext = extMatch ? extMatch[0].toLowerCase() : ".png";
   return `/images/ppt/${base}${ext}`;
+}
+
+/** Map broken CMS paths (e.g. /media/images/ppt/...) to real media or public PPT assets. */
+function normalizeMediaBannerPath(pathname) {
+  if (!pathname || !pathname.startsWith("/media/")) return null;
+
+  // Always trust seeded CMS uploads (do not swap to a different public PPT file).
+  if (pathname.startsWith("/media/uploads/")) {
+    return pathname;
+  }
+
+  const basename = pathname.split("/").pop()?.split("?")[0] || "";
+  if (pathname.includes("/images/ppt/")) {
+    return resolvePptPublicPath(basename) || `/images/ppt/${basename}`;
+  }
+
+  return pathname;
 }
 
 function looksBrokenPath(src) {
@@ -43,9 +62,8 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
     }
     try {
       const parsed = new URL(trimmed);
-      if (parsed.pathname.startsWith("/media/")) {
-        return parsed.pathname;
-      }
+      const mediaPath = normalizeMediaBannerPath(parsed.pathname);
+      if (mediaPath) return mediaPath;
     } catch {
       /* keep absolute URL */
     }
@@ -53,7 +71,7 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
   }
 
   if (trimmed.startsWith("/media/")) {
-    return trimmed;
+    return normalizeMediaBannerPath(trimmed) || trimmed;
   }
 
   if (trimmed.startsWith("/images/")) {
@@ -61,12 +79,11 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
   }
 
   const pptPath = resolvePptPublicPath(trimmed);
-  if (pptPath) {
+  if (pptPath && !trimmed.includes("uploads/")) {
     return pptPath;
   }
 
-  // CMS uploads named like slide08_1.jpg → serve demo PPT assets from /images/ppt/
-  if (/slide\d+_\d+/i.test(trimmed)) {
+  if (/slide\d+_\d+/i.test(trimmed) && !trimmed.includes("uploads/")) {
     const fromUpload = resolvePptPublicPath(trimmed);
     if (fromUpload) return fromUpload;
   }
@@ -91,7 +108,17 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
     return fallbackPool ? pickGalleryImage(fallbackPool, fallbackIndex) : null;
   }
 
-  if (trimmed.startsWith("uploads/") || trimmed.startsWith("images/")) {
+  if (trimmed.startsWith("uploads/")) {
+    return `/media/${trimmed.replace(/^\//, "")}`;
+  }
+
+  if (trimmed.startsWith("images/ppt/")) {
+    const pptPath = resolvePptPublicPath(trimmed);
+    if (pptPath) return pptPath;
+    return `/media/${trimmed.replace(/^\//, "")}`;
+  }
+
+  if (trimmed.startsWith("images/")) {
     return `/media/${trimmed.replace(/^\//, "")}`;
   }
 

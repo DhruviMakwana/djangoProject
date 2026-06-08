@@ -44,7 +44,8 @@ from magneto_app.models import (
 )
 
 PPT = "/images/ppt"
-FOOD_ZONE_BANNER = f"{PPT}/slide08_1.jpg"
+FOOD_ZONE_BANNER = f"{PPT}/slide07_1.png"
+STORE_BANNER = f"{PPT}/slide08_1.jpg"
 OFFICIAL = "/images/official"
 
 MOVIE_POSTERS = {
@@ -221,7 +222,7 @@ def apply_official_cms(stdout, style):
         )
     stdout.write(style.SUCCESS("  Home dining carousel"))
 
-    store_banner = media(STORES_NYKAA, "store", "mall_store_banner")
+    store_banner = media(STORE_BANNER, "store", "slide08_1")
     sh = StoreHero.objects.first()
     store_fields = {
         "tagline": "Luxury Experience",
@@ -266,7 +267,7 @@ def apply_official_cms(stdout, style):
         stdout.write(f"  Store brands: kept {StoreBrand.objects.count()} existing")
 
     fz = FoodZoneHero.objects.first()
-    food_banner = media(FOOD_ZONE_BANNER, "food_zone", "ppt_food_banner")
+    food_banner = media(FOOD_ZONE_BANNER, "food_zone", "slide07_1")
     fz_fields = {
         "tagline": "Food Court & Dining",
         "title": "Flavours from <span>every corner</span>",

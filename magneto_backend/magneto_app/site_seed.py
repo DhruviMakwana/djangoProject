@@ -5,6 +5,9 @@ Run from magneto_backend/ (after migrate on live server):
     python manage.py migrate
     python manage.py seed_site
 
+Images ship in Frontend/public/ — seed_site copies them into media/uploads/
+(no local PPT file required for other developers or the server).
+
 Steps:
   1. Presentation copy (home, about, events, contact)
   2. Official CMS (home hero, store, food, movies, map)
@@ -21,6 +24,7 @@ from magneto_app.seed_hero_banners import (
     ensure_demo_page_banners,
     ensure_movie_hero_fields,
 )
+from magneto_app.seed_public_assets import sync_public_assets
 from magneto_app.seed_images import run as seed_images
 from magneto_app.seed_offices import run as seed_offices
 from magneto_app.seed_official_cms import apply_official_cms
@@ -64,10 +68,11 @@ def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
         else:
             stdout.write(style.SUCCESS(f"  Step {number} complete"))
 
-    stdout.write(style.MIGRATE_LABEL("Final: hero banner images (CMS)"))
+    stdout.write(style.MIGRATE_LABEL("Final: sync images from Frontend/public"))
     ensure_movie_hero_fields(stdout, style)
     backfill_hero_banners(stdout, style)
     ensure_demo_page_banners(stdout, style)
+    sync_public_assets(stdout, style)
 
     stdout.write("")
     stdout.write(style.SUCCESS("Done — all site pages are populated."))
