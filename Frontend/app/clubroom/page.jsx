@@ -2,10 +2,10 @@ import ClubroomPage from "@/features/clubroom/ui/ClubroomPage";
 import { pageMetadata } from "@/shared/seo/siteMetadata";
 
 export const metadata = pageMetadata({
-  title: "Clubroom — Guest Rooms & Stays",
+  title: "Office & Space — Club Room & Workspaces",
   description:
-    "Magneto Clubroom guest rooms and hotel-style stays at Magneto The Mall, Raipur — comfortable accommodation steps from shopping, dining, and entertainment.",
-  keywords: ["Magneto Clubroom", "guest rooms Raipur", "hotel near Magneto Mall"],
+    "Magneto Office & Space — Club Room stays, guest rooms, and Magneto Offizo workspaces on G.E. Road, Raipur.",
+  keywords: ["Magneto Office Space", "Magneto Clubroom", "office space Raipur", "Magneto Offizo"],
   path: "/clubroom",
 });
 

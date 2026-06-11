@@ -1,3 +1,25 @@
+/* Office & Space — one page, one brand blue (#1c75bc) for clubroom + workspaces */
+
+.site-page-shell[data-brand-page="clubroom"] .club-page {
+  background: var(--brand-blue, #1c75bc) !important;
+  background-image: none !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-marquee {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-marquee-group span {
+  color: rgba(255, 255, 255, 0.92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-cta {
+  background: transparent !important;
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
 /* Clubroom — venue section subtitles on brand gradient */
 .site-page-shell[data-brand-page="clubroom"] .club-venue-head h2 {
   color: #ffffff !important;
@@ -243,4 +265,170 @@
   .site-page-shell[data-brand-page="clubroom"] .club-showcase-card:hover .club-showcase-card__img {
     transform: none;
   }
+}
+
+/* Workspaces — same blue surface as clubroom (not a separate color block) */
+.club-offices-band {
+  background: transparent;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.club-offices-bridge {
+  padding: clamp(2.5rem, 5vw, 3.5rem) 0 1.5rem;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.club-offices-bridge__inner {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.club-offices-bridge .club-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  border-left-color: var(--brand-orange, #f26522) !important;
+}
+
+.club-offices-bridge h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.club-offices-bridge .club-section-lead {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded {
+  background: transparent !important;
+  background-image: none !important;
+  color: #ffffff;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-stats,
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-section,
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-services,
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-cta {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-stats {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-services {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-section {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-split {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-split:last-child {
+  margin-bottom: 0;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-split-copy h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 900;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-split-copy p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 1.8vw, 1.08rem);
+  line-height: 1.7;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  border-left-color: var(--brand-orange, #f26522) !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-stat {
+  background: #ffffff;
+  border-color: rgba(242, 101, 34, 0.14);
+  box-shadow: 0 12px 32px rgba(43, 57, 144, 0.08);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-stat strong {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-stat span {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-service-pill {
+  background: #ffffff !important;
+  border-color: rgba(242, 101, 34, 0.14);
+  box-shadow: 0 10px 28px rgba(43, 57, 144, 0.08);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-service-pill h3 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-service-pill p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-services-head,
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-services-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-services-head p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-services-head .offices-kicker {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  border-left-color: var(--brand-orange, #f26522) !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-cta-box {
+  background: #ffffff;
+  border-color: rgba(242, 101, 34, 0.22);
+  box-shadow: 0 16px 40px rgba(43, 57, 144, 0.1);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-cta-box h2 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-cta-box p {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .club-btn--gold {
+  flex-shrink: 0;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .club-offices-band .offices-page--embedded .offices-split-frame {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.15);
 }

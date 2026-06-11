@@ -206,7 +206,7 @@ export default function OfficesPage() {
               <h2>{displayCta.title}</h2>
               <p>{displayCta.text}</p>
             </div>
-            <a href={displayCta.btn_link} className="offices-btn offices-btn--primary">
+            <a href={displayCta.btn_link} className="club-btn club-btn--gold">
               {displayCta.btn_text}
             </a>
           </div>

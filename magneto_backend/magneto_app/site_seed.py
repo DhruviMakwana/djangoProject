@@ -22,6 +22,7 @@ from magneto_app.seed_contact import run as seed_contact
 from magneto_app.seed_hero_banners import (
     backfill_hero_banners,
     ensure_demo_page_banners,
+    ensure_page_banner_slides,
     ensure_movie_hero_fields,
 )
 from magneto_app.seed_public_assets import sync_public_assets
@@ -32,6 +33,7 @@ from magneto_app.seed_presentation import run as seed_presentation
 from magneto_app.seed_privacy import run as seed_privacy
 from magneto_app.seed_scraped import run as seed_scraped
 from magneto_app.seed_services import run as seed_services
+from magneto_app.seed_pr_media import run as seed_pr_media
 
 
 def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
@@ -57,6 +59,7 @@ def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
         (6, "Contact page", lambda: seed_contact(stdout, style)),
         (7, "Guest services", lambda: seed_services(stdout, style, restore_defaults=True)),
         (8, "Privacy policy", lambda: seed_privacy(stdout, style)),
+        (9, "PR & Media page", lambda: seed_pr_media(stdout, style, refresh=False)),
     ])
 
     for number, label, fn in steps:
@@ -72,6 +75,7 @@ def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
     ensure_movie_hero_fields(stdout, style)
     backfill_hero_banners(stdout, style)
     ensure_demo_page_banners(stdout, style)
+    ensure_page_banner_slides(stdout, style)
     sync_public_assets(stdout, style)
 
     stdout.write("")

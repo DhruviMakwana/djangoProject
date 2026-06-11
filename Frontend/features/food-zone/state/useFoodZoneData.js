@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { loadFoodZonePage } from "../services/food-zone.service";
 import { devConsoleError } from "@/core/utils/devLog";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { buildFloorFilterOptions, normalizeFloorLabel } from "@/shared/utils/mallFloors";
 
 export function useFoodZoneData() {
   const [data, setData] = useState(null);
@@ -37,7 +38,7 @@ export function useFoodZoneData() {
         cuisine: r.cuisine || "",
         category: r.category || "",
         place: r.place || "",
-        floor: r.floor || "",
+        floor: normalizeFloorLabel(r.floor) || "",
         openTime: r.open_time || "",
         isOpen: r.is_open || false,
         desc: r.description || "",
@@ -66,13 +67,16 @@ export function useFoodZoneData() {
     return ["All Cuisines", ...Array.from(allCuisinesSet)];
   }, [restaurants]);
 
-  const floors = useMemo(() => {
-    const fls = new Set(restaurants.map((r) => r.floor).filter(Boolean));
-    return ["All Floors", ...Array.from(fls)];
-  }, [restaurants]);
+  const floors = useMemo(
+    () => buildFloorFilterOptions(restaurants.map((r) => r.floor)),
+    [restaurants]
+  );
+
+  const bannerSlides = useMemo(() => data?.banner_slides || [], [data]);
 
   return {
     hero,
+    bannerSlides,
     restaurants,
     categories,
     cuisines,

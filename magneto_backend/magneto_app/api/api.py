@@ -13,7 +13,9 @@ from magneto_app.services import (
     get_food_zone_page_data,
     get_fun_games_page_data,
     get_movies_page_data,
-    get_contact_page_data
+    get_contact_page_data,
+    get_site_settings,
+    get_pr_media_page_data,
 )
 from magneto_app.api.serializers import (
     NewsletterSubscriberSerializer,
@@ -22,6 +24,10 @@ from magneto_app.api.serializers import (
     MallMapStoreSerializer
 )
 from magneto_app.models import PrivacyPolicy, MallMapStore, FloorPlan
+from magneto_app.emails.inquiry_emails import (
+    send_inquiry_staff_notification,
+    send_inquiry_thank_you_email,
+)
 
 
 class HomePageDataAPIView(APIView):
@@ -130,10 +136,18 @@ class ContactInquirySubmitAPIView(APIView):
     def post(self, request, *args, **kwargs):
         serializer = ContactInquirySerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save()
+            inquiry = serializer.save()
+            email_sent = send_inquiry_thank_you_email(inquiry)
+            send_inquiry_staff_notification(inquiry)
+            message = (
+                "Thank you for reaching out! Your inquiry has been submitted. "
+                "A confirmation email has been sent to your inbox."
+                if email_sent
+                else "Thank you for reaching out! Your inquiry has been submitted."
+            )
             return Response(
-                {"message": "Thank you for reaching out! Your inquiry has been submitted."},
-                status=status.HTTP_201_CREATED
+                {"message": message, "email_sent": email_sent},
+                status=status.HTTP_201_CREATED,
             )
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
@@ -143,6 +157,22 @@ class ContactPageDataAPIView(APIView):
 
     def get(self, request, *args, **kwargs):
         data = get_contact_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class PrMediaPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_pr_media_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class SiteSettingsAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_site_settings(request)
         return Response(data, status=status.HTTP_200_OK)
 
 

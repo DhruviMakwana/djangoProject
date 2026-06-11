@@ -21,6 +21,7 @@ export function useFunGamesData() {
   }, []);
 
   const hero = useMemo(() => data?.hero || null, [data]);
+  const bannerSlides = useMemo(() => data?.banner_slides || [], [data]);
   const stats = useMemo(() => data?.stats || [], [data]);
   const banner = useMemo(() => data?.banner || null, [data]);
 
@@ -50,6 +51,7 @@ export function useFunGamesData() {
 
   return {
     hero,
+    bannerSlides,
     stats,
     banner,
     features,

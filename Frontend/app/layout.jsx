@@ -6,6 +6,7 @@ import FloatingActions from "../shared/layouts/FloatingActions";
 import MallMapFloating from "../shared/layouts/MallMapFloating";
 import BrandPageShell from "../shared/layouts/BrandPageShell";
 import ClientLayoutChrome from "../shared/layouts/ClientLayoutChrome";
+import { SiteSettingsProvider } from "../shared/state/SiteSettingsProvider";
 import { rootMetadata } from "../shared/seo/siteMetadata";
 import { getSiteJsonLd } from "../shared/seo/structuredData";
 
@@ -27,12 +28,14 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ClientLayoutChrome />
-        <Header />
-        <BrandPageShell>{children}</BrandPageShell>
-        <FloatingActions />
-        <MallMapFloating />
-        <Footer />
+        <SiteSettingsProvider>
+          <ClientLayoutChrome />
+          <Header />
+          <BrandPageShell>{children}</BrandPageShell>
+          <FloatingActions />
+          <MallMapFloating />
+          <Footer />
+        </SiteSettingsProvider>
       </body>
     </html>
   );

@@ -32,38 +32,36 @@ export default function Header() {
     <header className={`header-glass ${scrolled ? "scrolled" : ""} ${menuOpen ? "menu-active" : ""}`}>
       <div className="nav-container">
 
-        {/* LEFT (Desktop) */}
+        {/* LEFT (Desktop) — logo links home; no duplicate Home tab */}
         <div className="nav-left">
-          <a href="/" className={navLinkClass(pathname, "/")}>The Mall</a>
           <a href="/store" className={navLinkClass(pathname, "/store")}>Store</a>
           <a href="/food-zone" className={navLinkClass(pathname, "/food-zone")}>Food Zone</a>
           <a href="/fun-games" className={navLinkClass(pathname, "/fun-games")}>Fun &amp; Games</a>
           <a href="/movies" className={navLinkClass(pathname, "/movies")}>Movie </a>
+          <a href="/events" className={navLinkClass(pathname, "/events")}>Event</a>
         </div>
 
-        {/* CENTER LOGO — Corporate Identity Guidelines: mark + wordmark, Avenir Black */}
         <div className="nav-center">
           <a href="/" className="brand-lockup" aria-label="avinash Magneto Mall home">
             <img
-              src="/brand/avinash-magneto-logo.png"
+              src="/brand/logo-mark.png"
               alt="avinash Magneto Mall"
-              className="brand-lockup__logo"
-              width={220}
+              className="brand-lockup__logo brand-lockup__mark"
+              width={56}
               height={56}
+              decoding="async"
+              fetchPriority="high"
             />
           </a>
         </div>
 
-        {/* RIGHT (Desktop) */}
         <div className="nav-right">
-          <a href="/events" className={navLinkClass(pathname, "/events")}>Event</a>
-          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")}>Clubroom</a>
-          <a href="/offices" className={navLinkClass(pathname, "/offices")}>Offices</a>
+          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")}>Office &amp; Space</a>
           <a href="/services" className={navLinkClass(pathname, "/services")}>Services</a>
           <a href="/about" className={navLinkClass(pathname, "/about")}>About Us</a>
+          <a href="/pr-media" className={navLinkClass(pathname, "/pr-media")}>PR & Media</a>
         </div>
 
-        {/* HAMBURGER BUTTON */}
         <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={toggleMenu} aria-label="Toggle Menu">
           <span></span>
           <span></span>
@@ -72,19 +70,17 @@ export default function Header() {
 
       </div>
 
-      {/* MOBILE MENU OVERLAY */}
       <div className={`mobile-nav-overlay ${menuOpen ? "visible" : ""}`}>
         <nav className="mobile-links">
-          <a href="/" className={navLinkClass(pathname, "/")} onClick={toggleMenu}>The Mall</a>
           <a href="/store" className={navLinkClass(pathname, "/store")} onClick={toggleMenu}>Store</a>
           <a href="/food-zone" className={navLinkClass(pathname, "/food-zone")} onClick={toggleMenu}>Food Zone</a>
           <a href="/fun-games" className={navLinkClass(pathname, "/fun-games")} onClick={toggleMenu}>Fun & Games</a>
           <a href="/movies" className={navLinkClass(pathname, "/movies")} onClick={toggleMenu}>Movie</a>
           <a href="/events" className={navLinkClass(pathname, "/events")} onClick={toggleMenu}>Event</a>
-          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")} onClick={toggleMenu}>Clubroom</a>
-          <a href="/offices" className={navLinkClass(pathname, "/offices")} onClick={toggleMenu}>Offices</a>
+          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")} onClick={toggleMenu}>Office &amp; Space</a>
           <a href="/services" className={navLinkClass(pathname, "/services")} onClick={toggleMenu}>Services</a>
           <a href="/about" className={navLinkClass(pathname, "/about")} onClick={toggleMenu}>About Us</a>
+          <a href="/pr-media" className={navLinkClass(pathname, "/pr-media")} onClick={toggleMenu}>PR & Media</a>
         </nav>
       </div>
     </header>

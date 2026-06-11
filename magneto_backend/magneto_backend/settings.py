@@ -230,6 +230,10 @@ EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", default=True)
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL",
+    "Magneto The Mall <info@magnetothemall.com>",
+)
 
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

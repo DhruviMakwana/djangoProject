@@ -3,16 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { submitContactInquiry } from "@/features/contact/services/contact.service";
-import { SITE_CONTACT } from "@/shared/config/siteContact";
+import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
 
 export default function ServicesEnquiryForm({ services = [] }) {
+  const contact = useSiteSettings();
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
     setStatus("submitting");
     setErrorMessage("");
+    setSuccessMessage("");
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -36,10 +39,16 @@ export default function ServicesEnquiryForm({ services = [] }) {
     };
 
     try {
-      await submitContactInquiry(payload);
+      const data = await submitContactInquiry(payload);
       setStatus("sent");
+      setSuccessMessage(
+        data?.message || "Thank you — your enquiry has been saved. Our guest services team will reply shortly."
+      );
       form.reset();
-      window.setTimeout(() => setStatus("idle"), 6000);
+      window.setTimeout(() => {
+        setStatus("idle");
+        setSuccessMessage("");
+      }, 8000);
     } catch (error) {
       setStatus("error");
       setErrorMessage(error.message || "Could not send your enquiry. Please try again.");
@@ -117,17 +126,17 @@ export default function ServicesEnquiryForm({ services = [] }) {
             </button>
             <p className="services-enquiry__note">
               Or call{" "}
-              <a href={`tel:${SITE_CONTACT.phoneTel}`}>{SITE_CONTACT.phoneDisplay}</a>
+              <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
               {" · "}
               <Link href="/contact">Full contact form</Link>
             </p>
           </div>
 
-          {status === "sent" && (
+          {status === "sent" && successMessage ? (
             <p className="services-enquiry__success" role="status">
-              Thank you — your enquiry has been saved. Our guest services team will reply shortly.
+              {successMessage}
             </p>
-          )}
+          ) : null}
           {status === "error" && (
             <p className="services-enquiry__error" role="alert">
               {errorMessage}

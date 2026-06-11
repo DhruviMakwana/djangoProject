@@ -41,6 +41,7 @@ from magneto_app.models import (
     MovieCta,
     ContactReachInfo,
     MallMapStore,
+    HomeEventsSection,
 )
 
 PPT = "/images/ppt"
@@ -570,6 +571,10 @@ def apply_official_cms(stdout, style):
         stdout.write(style.SUCCESS("  Mall map (fallback pins)"))
     else:
         stdout.write(f"  Mall map: kept {MallMapStore.objects.count()} pins")
+
+    if not HomeEventsSection.objects.exists():
+        HomeEventsSection.objects.create()
+        stdout.write(style.SUCCESS("  Home events section header"))
 
     ensure_movie_hero_fields(stdout, style)
     backfill_hero_banners(stdout, style)

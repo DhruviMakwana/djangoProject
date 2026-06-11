@@ -12,6 +12,7 @@ from magneto_app.models import (
     NewsletterSection,
     NewsletterMarqueeItem,
     NewsletterSubscriber,
+    HomeEventsSection,
     EventHero,
     EventHighlight,
     FeaturedEvent,
@@ -67,7 +68,10 @@ from magneto_app.models import (
     ContactDepartment,
     ContactBottomCta,
     PrivacyPolicy,
-    MallMapStore
+    MallMapStore,
+    PrMediaHero,
+    PrMediaItem,
+    PageBannerSlide,
 )
 
 
@@ -192,6 +196,12 @@ class NewsletterSubscriberSerializer(serializers.ModelSerializer):
     class Meta:
         model = NewsletterSubscriber
         fields = ['email', 'subscribed_at']
+
+
+class HomeEventsSectionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HomeEventsSection
+        fields = "__all__"
 
 
 class EventHeroSerializer(serializers.ModelSerializer):
@@ -540,6 +550,22 @@ class StoreHeroSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
+class PageBannerSlideSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = PageBannerSlide
+        fields = "__all__"
+
+    def get_img_url(self, obj):
+        if not obj.image_url:
+            return None
+        request = self.context.get("request")
+        if request:
+            return request.build_absolute_uri(obj.image_url.url)
+        return obj.image_url.url
+
+
 class StoreBrandSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
 
@@ -780,6 +806,28 @@ class PrivacyPolicySerializer(serializers.ModelSerializer):
 
 
 
+
+
+class PrMediaHeroSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PrMediaHero
+        fields = "__all__"
+
+
+class PrMediaItemSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = PrMediaItem
+        fields = "__all__"
+
+    def get_img_url(self, obj):
+        if obj.image_url:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 class MallMapStoreSerializer(serializers.ModelSerializer):

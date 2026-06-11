@@ -45,10 +45,8 @@
 .site-page-shell .movies-section-head p,
 .site-page-shell .movies-category-head h2,
 .site-page-shell .movies-category-lead,
-.site-page-shell .fun-section-head h2,
-.site-page-shell .fun-section-head p,
-.site-page-shell .offices-split-copy h2,
-.site-page-shell .offices-split-copy p,
+.site-page-shell .fun-section-head:not(.offices-services-head) h2,
+.site-page-shell .fun-section-head:not(.offices-services-head) p,
 .site-page-shell .brands-showcase-section .luxury-section-heading,
 .site-page-shell .brands-showcase-section .brands-subtitle,
 .site-page-shell .brands-showcase-section .spotlight-header span,
@@ -239,7 +237,30 @@
 .site-page-shell:not([data-brand-page="movies"]) .movies-spotlight,
 .site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-title,
 .site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-synopsis,
-.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-meta span {
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-meta span,
+.site-page-shell .offices-page--embedded .offices-split-copy,
+.site-page-shell .offices-page--embedded .offices-split-copy h2,
+.site-page-shell .offices-page--embedded .offices-split-copy p,
+.site-page-shell .offices-page--embedded .offices-kicker,
+.site-page-shell .offices-page--embedded .offices-stat strong,
+.site-page-shell .offices-page--embedded .offices-stat span,
+.site-page-shell .offices-page--embedded .offices-service-pill h3,
+.site-page-shell .offices-page--embedded .offices-service-pill p,
+.site-page-shell .offices-page--embedded .offices-services-head h2,
+.site-page-shell .offices-page--embedded .offices-services-head p,
+.site-page-shell .pr-media-spotlight-card,
+.site-page-shell .pr-media-spotlight-card__body,
+.site-page-shell .pr-media-spotlight-card__body h3,
+.site-page-shell .pr-media-spotlight-card__body p,
+.site-page-shell .pr-media-card,
+.site-page-shell .pr-media-card__body,
+.site-page-shell .pr-media-card__body h3,
+.site-page-shell .pr-media-card__body p,
+.site-page-shell .pr-media-item-category,
+.site-page-shell .pr-media-item-date,
+.site-page-shell .pr-media-gallery .pr-media-section-head h2,
+.site-page-shell .pr-media-gallery .pr-media-section-lead,
+.site-page-shell .pr-media-empty {
   --color-title-text: #2b3990;
   --color-text: #1e2a5e;
   --color-text-muted: #5a6294;
@@ -258,7 +279,15 @@
 .site-page-shell .about-pillar-body h3,
 .site-page-shell:not([data-brand-page="privacy"]) .privacy-title,
 .site-page-shell .contact-info-card h3,
-.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-title {
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-title,
+.site-page-shell .pr-media-spotlight-card__body h3,
+.site-page-shell .pr-media-card__body h3,
+.site-page-shell .pr-media-card-title,
+.site-page-shell .pr-media-gallery .pr-media-section-head h2,
+.site-page-shell .offices-page--embedded .offices-split-copy h2,
+.site-page-shell .offices-page--embedded .offices-services-head h2,
+.site-page-shell .offices-page--embedded .offices-service-pill h3,
+.site-page-shell .offices-page--embedded .offices-stat strong {
   color: #2b3990 !important;
   -webkit-text-fill-color: #2b3990;
 }
@@ -268,9 +297,29 @@
 .site-page-shell .club-feature-card .club-feature-body p,
 .site-page-shell .events-feature-card .events-feature-content p,
 .site-page-shell .about-pillar-body p,
-.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-synopsis {
+.site-page-shell:not([data-brand-page="movies"]) .movies-spotlight .movies-spotlight-synopsis,
+.site-page-shell .pr-media-spotlight-card__body p,
+.site-page-shell .pr-media-card__body p,
+.site-page-shell .pr-media-card-subtitle,
+.site-page-shell .pr-media-gallery .pr-media-section-lead,
+.site-page-shell .pr-media-item-date,
+.site-page-shell .offices-page--embedded .offices-split-copy p,
+.site-page-shell .offices-page--embedded .offices-services-head p,
+.site-page-shell .offices-page--embedded .offices-service-pill p,
+.site-page-shell .offices-page--embedded .offices-stat span {
   color: #5a6294 !important;
   -webkit-text-fill-color: #5a6294;
+}
+
+.site-page-shell .pr-media-item-category {
+  color: #f26522 !important;
+  -webkit-text-fill-color: #f26522;
+}
+
+/* PR spotlight section head stays white on navy band */
+.site-page-shell .pr-media-spotlight .pr-media-section-head h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
 }
 
 .site-page-shell .movie-card .movie-card-genre,

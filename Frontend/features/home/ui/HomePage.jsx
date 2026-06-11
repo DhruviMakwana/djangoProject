@@ -32,6 +32,7 @@ export default function HomePage() {
     newsSection,
     newsItems,
     upcomingEvents,
+    eventsSection,
     activeEventIndex,
     setActiveEventIndex,
     activeBrandIndex,
@@ -106,6 +107,7 @@ export default function HomePage() {
       {/* 3. WHAT'S ON AT MAGNETO — event card grid */}
       {upcomingEvents.length > 0 && (
         <HomeEventsCalendar
+          sectionData={eventsSection}
           events={upcomingEvents}
           activeIndex={activeEventIndex}
           onSelect={setActiveEventIndex}

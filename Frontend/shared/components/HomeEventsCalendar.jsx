@@ -2,24 +2,33 @@
 
 import Link from "next/link";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { resolveHref } from "@/shared/utils/resolveHref";
 
-export default function HomeEventsCalendar({ events, activeIndex, onSelect }) {
+export default function HomeEventsCalendar({ sectionData, events, activeIndex, onSelect }) {
   const displayEvents = events.slice(0, 4);
   if (!displayEvents.length) return null;
 
+  const kicker = sectionData?.kicker;
+  const title = sectionData?.title;
+  const lead = sectionData?.lead;
+  const ctaText = sectionData?.cta_text;
+  const ctaLink = sectionData?.cta_link ? resolveHref(sectionData.cta_link, "/events") : "/events";
+
   return (
-    <section className="home-events-calendar" aria-label="Events and celebrations">
+    <section className="home-events-calendar" aria-label={title || "Events and celebrations"}>
       <div className="home-events-calendar__inner">
-        <header className="home-events-calendar__head">
-          <span className="home-events-calendar__kicker">What&apos;s on at Magneto</span>
-          <h2 className="home-events-calendar__title">Events &amp; celebrations</h2>
-          <p className="home-events-calendar__lead">
-            Seasonal atrium décor, brand meet-ups, cultural showcases, and community activations.
-          </p>
-          <Link href="/events" className="home-events-calendar__link">
-            View all events →
-          </Link>
-        </header>
+        {(kicker || title || lead || ctaText) && (
+          <header className="home-events-calendar__head">
+            {kicker ? <span className="home-events-calendar__kicker">{kicker}</span> : null}
+            {title ? <h2 className="home-events-calendar__title">{title}</h2> : null}
+            {lead ? <p className="home-events-calendar__lead">{lead}</p> : null}
+            {ctaText ? (
+              <Link href={ctaLink} className="home-events-calendar__link">
+                {ctaText}
+              </Link>
+            ) : null}
+          </header>
+        )}
 
         <ul className="home-events-calendar__grid">
           {displayEvents.map((evt, idx) => {

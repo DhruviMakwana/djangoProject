@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import PageImageBanner from "@/shared/components/PageImageBanner";
+import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import EventsFeaturedSpotlight from "./EventsFeaturedSpotlight";
 
@@ -33,7 +33,7 @@ function EventsPromoCta({ href, children }) {
 }
 
 export default function EventsPage() {
-  const { isLoading, hero, highlights, featured, upcoming } = useEventsData();
+  const { isLoading, hero, bannerSlides, highlights, featured, upcoming } = useEventsData();
 
   if (isLoading) {
     return <BrandPageLoading label="Loading events" />;
@@ -45,9 +45,10 @@ export default function EventsPage() {
   return (
     <main className={`events-page${imageOnly ? " events-page--banner-only" : ""}`}>
       {imageOnly ? (
-        <PageImageBanner
+        <PageBannerSlider
           pageId="events"
           hero={hero}
+          bannerSlides={bannerSlides}
           className="events-page-banner"
           srHeading="Events & Celebrations at Magneto The Mall, Raipur"
           alt="Events and celebrations at Magneto The Mall, Raipur"

@@ -38,8 +38,10 @@ body[data-brand-page] {
 .site-page-shell:has(.events-hero),
 .site-page-shell:has(.events-page-banner),
 .site-page-shell:has(.store-hero-banner),
+.site-page-shell:has(.page-banner-slider),
 .site-page-shell:has(.store-hero-block),
 .site-page-shell:has(.food-zone-hero-banner),
+.site-page-shell:has(.clubroom-page-banner),
 .site-page-shell:has(.food-zone-hero-block),
 .site-page-shell:has(.offices-page-banner),
 .site-page-shell:has(.fun-hero),
@@ -59,6 +61,7 @@ body[data-brand-page] {
 .site-page-shell:has(.fun-page-banner) > main,
 .site-page-shell:has(.food-zone-hero-banner) > main,
 .site-page-shell:has(.store-hero-banner) > main,
+.site-page-shell:has(.page-banner-slider) > main,
 .site-page-shell:has(.store-hero-block) > main,
 .site-page-shell:has(.about-hero) > main,
 .site-page-shell:has(.about-page-banner) > main {
@@ -75,6 +78,11 @@ body[data-brand-page] {
 .site-page-shell:has(.fun-page-banner) .fun-stats-strip,
 .site-page-shell:has(.food-zone-hero-banner) .food-zone-body,
 .site-page-shell:has(.store-hero-banner) .store-content-band,
+.site-page-shell:has(.page-banner-slider) .store-content-band,
+.site-page-shell:has(.page-banner-slider) .food-zone-body,
+.site-page-shell:has(.page-banner-slider) .events-promo-strip,
+.site-page-shell:has(.page-banner-slider) .fun-stats-strip,
+.site-page-shell:has(.page-banner-slider) .clubroom-marquee,
 .site-page-shell:has(.store-hero-block) .store-content-band {
   padding-top: clamp(1.5rem, 2.5vw, 2rem);
 }
@@ -228,17 +236,20 @@ body.dark-mode .site-page-shell[data-brand-page="movies"] .movies-category-secti
 }
 
 /* Offices hero — white type on photo (readable on scrim) */
-.site-page-shell[data-brand-page="offices"] .offices-stats {
+.site-page-shell[data-brand-page="offices"] .offices-stats,
+.site-page-shell[data-brand-page="clubroom"] .offices-stats {
   padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-title {
+.site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-title,
+.site-page-shell[data-brand-page="clubroom"] .offices-hero .offices-hero-title {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   text-shadow: 0 8px 28px rgba(43, 57, 144, 0.55);
 }
 
-.site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-lead {
+.site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-lead,
+.site-page-shell[data-brand-page="clubroom"] .offices-hero .offices-hero-lead {
   color: rgba(255, 255, 255, 0.95) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
   font-size: clamp(1.12rem, 2vw, 1.22rem);
@@ -248,14 +259,18 @@ body.dark-mode .site-page-shell[data-brand-page="movies"] .movies-category-secti
 }
 
 .site-page-shell[data-brand-page="offices"] .offices-hero .offices-kicker,
-.site-page-shell[data-brand-page="offices"] .offices-kicker {
+.site-page-shell[data-brand-page="offices"] .offices-kicker,
+.site-page-shell[data-brand-page="clubroom"] .offices-hero .offices-kicker,
+.site-page-shell[data-brand-page="clubroom"] .offices-kicker {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   border-left-color: rgba(255, 255, 255, 0.65) !important;
 }
 
 body.dark-mode .site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-title,
-body.dark-mode .site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-lead {
+body.dark-mode .site-page-shell[data-brand-page="offices"] .offices-hero .offices-hero-lead,
+body.dark-mode .site-page-shell[data-brand-page="clubroom"] .offices-hero .offices-hero-title,
+body.dark-mode .site-page-shell[data-brand-page="clubroom"] .offices-hero .offices-hero-lead {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }

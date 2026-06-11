@@ -67,6 +67,7 @@ export function useHomeData() {
   const newsItems = homeData?.newsletter_marquee_items || [];
 
   const upcomingEvents = homeData?.upcoming_events || [];
+  const eventsSection = homeData?.events_section || null;
   const [activeEventIndex, setActiveEventIndex] = useState(0);
   const [activeBrandIndex, setActiveBrandIndex] = useState(0);
 
@@ -136,6 +137,7 @@ export function useHomeData() {
     newsSection,
     newsItems,
     upcomingEvents,
+    eventsSection,
     activeEventIndex,
     setActiveEventIndex,
     activeBrandIndex,

@@ -38,15 +38,31 @@ def get_or_create_file(source_value, category, default_filename):
         filename = os.path.basename(source_value)
         target_path = os.path.join(target_dir, filename)
         
+        if os.path.exists(target_path):
+            return f"uploads/{category}/{filename}"
+
         if os.path.exists(source_path):
-            shutil.copy2(source_path, target_path)
+            try:
+                shutil.copy2(source_path, target_path)
+            except OSError:
+                if os.path.exists(target_path):
+                    return f"uploads/{category}/{filename}"
+                raise
             return f"uploads/{category}/{filename}"
 
         # Reuse an existing media copy (e.g. PPT slides already seeded under another category)
         media_root = settings.MEDIA_ROOT
         for root, _dirs, files in os.walk(os.path.join(media_root, "uploads")):
             if filename in files:
-                shutil.copy2(os.path.join(root, filename), target_path)
+                existing = os.path.join(root, filename)
+                if os.path.abspath(existing) == os.path.abspath(target_path):
+                    return f"uploads/{category}/{filename}"
+                try:
+                    shutil.copy2(existing, target_path)
+                except OSError:
+                    if os.path.exists(target_path):
+                        return f"uploads/{category}/{filename}"
+                    raise
                 return f"uploads/{category}/{filename}"
 
         print(

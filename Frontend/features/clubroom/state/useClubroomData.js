@@ -20,6 +20,7 @@ export function useClubroomData() {
   }, []);
 
   const hero = clubroomData?.hero || null;
+  const bannerSlides = clubroomData?.banner_slides || [];
   const marqueeItems = clubroomData?.marquee_items || [];
   const featuredHeader = clubroomData?.featured_header || null;
   const featuredNights = clubroomData?.featured_nights || [];
@@ -30,6 +31,7 @@ export function useClubroomData() {
 
   return {
     hero,
+    bannerSlides,
     marqueeItems,
     featuredHeader,
     featuredNights,

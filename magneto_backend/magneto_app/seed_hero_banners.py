@@ -10,6 +10,7 @@ from magneto_app.models import (
     FunGamesHero,
     MovieHero,
     OfficesHero,
+    PageBannerSlide,
     ServiceHero,
     StoreHero,
 )
@@ -20,7 +21,7 @@ OFFICIAL = "/images/official"
 FOOD_ZONE_BANNER = f"{PPT}/slide07_1.png"
 STORE_BANNER = f"{PPT}/slide08_1.jpg"
 EVENTS_BANNER = f"{PPT}/slide09_1.jpg"
-OFFICES_BANNER = f"{OFFICIAL}/offices-gallery-07.jpg"
+OFFICES_BANNER = f"{OFFICIAL}/offices-gallery-08.jpg"
 MALL_EXTERIOR_HERO = HOME_HERO_1
 
 
@@ -36,6 +37,32 @@ def _set_banner(hero, public_path, category, name, force=False):
     hero.banner_image_url = _media(public_path, category, name)
     hero.save(update_fields=["banner_image_url"])
     return True
+
+
+def ensure_page_banner_slides(stdout, style):
+    """Extra banner slides (hero banner_image_url is always slide 1)."""
+    demo = [
+        ("store", f"{PPT}/slide08_2.jpg", "slide08_2", "Jewellery experience at Magneto The Mall", 1),
+        ("store", f"{OFFICIAL}/store-shopping-banner.jpg", "store_shopping_banner", "Shopping at Magneto The Mall", 2),
+        ("food_zone", f"{PPT}/slide07_2.jpg", "slide07_2", "Dining at Magneto The Mall", 1),
+        ("events", f"{PPT}/slide09_2.jpg", "slide09_2", "Events at Magneto The Mall", 1),
+        ("fun_games", "/images/mall/fun-kids-car.jpg", "fun_kids_car", "Fun and games at Magneto The Mall", 1),
+        ("clubroom", f"{OFFICIAL}/clubroom-banner.jpg", "clubroom_banner_2", "Office and Space at Magneto The Mall", 1),
+    ]
+    created = 0
+    for page, path, name, alt, order in demo:
+        img = _media(path, f"banner_{page}", name)
+        if not img:
+            continue
+        _, was_created = PageBannerSlide.objects.get_or_create(
+            page=page,
+            order=order,
+            defaults={"image_url": img, "alt_text": alt},
+        )
+        if was_created:
+            created += 1
+    if created:
+        stdout.write(style.SUCCESS(f"  Page banner slides seeded ({created})"))
 
 
 def ensure_demo_page_banners(stdout, style):

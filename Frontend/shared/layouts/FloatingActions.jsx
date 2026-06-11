@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 
-import { SITE_CONTACT } from "@/shared/config/siteContact";
+import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
 
 import "@/styles/layout.css";
 
@@ -23,7 +23,7 @@ const WHATSAPP_ICON = (
 
 
 export default function FloatingActions() {
-
+  const contact = useSiteSettings();
   const [chatOpen, setChatOpen] = useState(false);
 
 
@@ -46,7 +46,9 @@ export default function FloatingActions() {
 
   const openWhatsApp = () => {
 
-    window.open(SITE_CONTACT.whatsappUrl, "_blank", "noopener,noreferrer");
+    if (contact.whatsappUrl) {
+      window.open(contact.whatsappUrl, "_blank", "noopener,noreferrer");
+    }
 
   };
 
@@ -80,7 +82,7 @@ export default function FloatingActions() {
 
             <div className="float-wa-chat__title">
 
-              <strong>{SITE_CONTACT.name}</strong>
+              <strong>{contact.name}</strong>
 
               <span>Typically replies instantly</span>
 
@@ -124,7 +126,7 @@ export default function FloatingActions() {
 
             <a
 
-              href={SITE_CONTACT.whatsappUrl}
+              href={contact.whatsappUrl || "#"}
 
               target="_blank"
 
@@ -174,7 +176,7 @@ export default function FloatingActions() {
 
         <a
 
-          href={SITE_CONTACT.social.instagram}
+          href={contact.social?.instagram || "#"}
 
           target="_blank"
 
@@ -200,7 +202,7 @@ export default function FloatingActions() {
 
         <a
 
-          href={SITE_CONTACT.social.facebook}
+          href={contact.social?.facebook || "#"}
 
           target="_blank"
 
@@ -226,7 +228,7 @@ export default function FloatingActions() {
 
         <a
 
-          href={SITE_CONTACT.social.youtube}
+          href={contact.social?.youtube || "#"}
 
           target="_blank"
 
@@ -252,7 +254,7 @@ export default function FloatingActions() {
 
         <a
 
-          href={SITE_CONTACT.googleMapsUrl}
+          href={contact.googleMapsUrl || "#"}
 
           target="_blank"
 

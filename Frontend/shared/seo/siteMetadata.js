@@ -25,11 +25,11 @@ export const PUBLIC_ROUTES = [
   { path: "/movies", priority: 0.85, changeFrequency: "weekly" },
   { path: "/events", priority: 0.85, changeFrequency: "weekly" },
   { path: "/fun-games", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/clubroom", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/offices", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/clubroom", priority: 0.85, changeFrequency: "monthly" },
   { path: "/mall-map", priority: 0.75, changeFrequency: "monthly" },
   { path: "/services", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.85, changeFrequency: "monthly" },
+  { path: "/pr-media", priority: 0.7, changeFrequency: "weekly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
 ];
 

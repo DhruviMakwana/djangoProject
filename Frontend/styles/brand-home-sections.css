@@ -153,12 +153,12 @@
 }
 
 .home-event-card__body {
-  padding: 1rem 1.1rem 1.15rem;
+  padding: 1.15rem 1.2rem 1.35rem;
 }
 
 .home-event-card__tag {
   display: inline-block;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -168,18 +168,18 @@
 }
 
 .home-event-card__body h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.02rem;
+  margin: 0 0 0.55rem;
+  font-size: 1.18rem;
   font-weight: 900;
-  line-height: 1.25;
+  line-height: 1.28;
   color: #2b3990 !important;
   -webkit-text-fill-color: #2b3990;
 }
 
 .home-event-card__body p {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: #5a6294 !important;
   -webkit-text-fill-color: #5a6294;
   display: -webkit-box;

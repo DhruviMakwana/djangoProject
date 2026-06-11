@@ -19,6 +19,7 @@ from .models import (
     NewsletterSection,
     NewsletterMarqueeItem,
     NewsletterSubscriber,
+    HomeEventsSection,
     EventHero,
     EventHighlight,
     FeaturedEvent,
@@ -74,8 +75,11 @@ from .models import (
     # ContactDepartment,  # not on frontend — admin block commented below
     ContactBottomCta,
     PrivacyPolicy,
+    PrMediaHero,
+    PrMediaItem,
     MallMapStore,
-    FloorPlan
+    FloorPlan,
+    PageBannerSlide,
 )
 
 BANNER_FIELDSET = (
@@ -159,6 +163,11 @@ class NewsletterSectionAdmin(admin.ModelAdmin):
 class NewsletterMarqueeItemAdmin(admin.ModelAdmin):
     list_display = ['text', 'order']
     list_editable = ['order']
+
+
+@admin.register(HomeEventsSection)
+class HomeEventsSectionAdmin(admin.ModelAdmin):
+    list_display = ['title', 'kicker', 'cta_text']
 
 
 @admin.register(NewsletterSubscriber)
@@ -335,20 +344,29 @@ class OfficesServiceAdmin(admin.ModelAdmin):
     list_editable = ['order']
 
 
-@admin.register(OfficesInventoryHeader)
-class OfficesInventoryHeaderAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker']
-
-
-@admin.register(OfficesSuite)
-class OfficesSuiteAdmin(admin.ModelAdmin):
-    list_display = ['title', 'order']
-    list_editable = ['order']
+# OfficesInventoryHeader / OfficesSuite — NOT on frontend (suites card grid removed; use split sections).
+# @admin.register(OfficesInventoryHeader)
+# class OfficesInventoryHeaderAdmin(admin.ModelAdmin):
+#     list_display = ['title', 'kicker']
+#
+#
+# @admin.register(OfficesSuite)
+# class OfficesSuiteAdmin(admin.ModelAdmin):
+#     list_display = ['title', 'order']
+#     list_editable = ['order']
 
 
 @admin.register(OfficesCta)
 class OfficesCtaAdmin(admin.ModelAdmin):
     list_display = ['title', 'btn_text']
+
+
+@admin.register(PageBannerSlide)
+class PageBannerSlideAdmin(admin.ModelAdmin):
+    list_display = ["page", "order", "alt_text", "image_url"]
+    list_filter = ["page"]
+    list_editable = ["order"]
+    ordering = ["page", "order"]
 
 
 # Store Page — /store uses banner_image_url only (slider). Hero copy/stats are not rendered.
@@ -360,7 +378,7 @@ class StoreHeroAdmin(admin.ModelAdmin):
             "Banner (shown on site)",
             {
                 "fields": ("banner_image_url",),
-                "description": "Only this image is used on the Store page slider (first slide).",
+                "description": "First slide on the page banner. Add more images under Page Banner Slides (same page).",
             },
         ),
         # NOT on frontend — store page is banner-only; no text overlay:
@@ -488,10 +506,63 @@ class MovieCtaAdmin(admin.ModelAdmin):
 
 @admin.register(ContactInquiry)
 class ContactInquiryAdmin(admin.ModelAdmin):
-    list_display = ['name', 'email', 'inquiry_type', 'subject', 'submitted_at']
-    list_filter = ['inquiry_type', 'submitted_at']
-    search_fields = ['name', 'email', 'subject', 'message']
-    readonly_fields = ['name', 'email', 'phone', 'subject', 'inquiry_type', 'message', 'submitted_at']
+    list_display = [
+        'name',
+        'email',
+        'inquiry_type_display',
+        'subject',
+        'submitted_at',
+    ]
+    list_filter = [
+        ('inquiry_type', admin.ChoicesFieldListFilter),
+        ('submitted_at', admin.DateFieldListFilter),
+    ]
+    date_hierarchy = 'submitted_at'
+    ordering = ['-submitted_at']
+    search_fields = ['name', 'email', 'phone', 'subject', 'message', 'inquiry_type']
+    readonly_fields = [
+        'name',
+        'email',
+        'phone',
+        'inquiry_type_display',
+        'subject',
+        'message',
+        'submitted_at',
+    ]
+    fieldsets = (
+        (
+            'Submission',
+            {
+                'fields': (
+                    'inquiry_type_display',
+                    'submitted_at',
+                ),
+            },
+        ),
+        (
+            'Contact',
+            {
+                'fields': (
+                    'name',
+                    'email',
+                    'phone',
+                ),
+            },
+        ),
+        (
+            'Enquiry',
+            {
+                'fields': (
+                    'subject',
+                    'message',
+                ),
+            },
+        ),
+    )
+
+    @admin.display(description='Inquiry type', ordering='inquiry_type')
+    def inquiry_type_display(self, obj):
+        return obj.get_inquiry_type_display()
 
     def has_add_permission(self, request):
         return False
@@ -534,6 +605,22 @@ class ContactReachInfoAdmin(admin.ModelAdmin):
 @admin.register(ContactBottomCta)
 class ContactBottomCtaAdmin(admin.ModelAdmin):
     list_display = ['title', 'kicker', 'btn_text']
+
+
+@admin.register(PrMediaHero)
+class PrMediaHeroAdmin(admin.ModelAdmin):
+    list_display = ['title', 'show_banner_content', 'eyebrow']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("eyebrow", "title", "lead")}),
+    )
+
+
+@admin.register(PrMediaItem)
+class PrMediaItemAdmin(admin.ModelAdmin):
+    list_display = ['title', 'category', 'published_label', 'is_featured', 'order']
+    list_editable = ['order', 'is_featured']
+    list_filter = ['category', 'is_featured']
 
 
 @admin.register(PrivacyPolicy)

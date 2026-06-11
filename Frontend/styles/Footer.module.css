@@ -90,9 +90,9 @@
 
 .brand-lockup-logo {
   display: block;
-  height: 44px;
+  height: 52px;
   width: auto;
-  max-width: 200px;
+  max-width: 56px;
   object-fit: contain;
   flex-shrink: 0;
   background: transparent;

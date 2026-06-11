@@ -13,6 +13,9 @@ from magneto_app.models import (
     EventHighlight,
     FeaturedEvent,
     UpcomingEvent,
+    HomeEventsSection,
+    PrMediaHero,
+    PrMediaItem,
     ServiceHero,
     ServiceItem,
     AboutHero,
@@ -60,7 +63,8 @@ from magneto_app.models import (
     ContactMarqueeItem,
     ContactStat,
     ContactReachInfo,
-    ContactBottomCta
+    ContactBottomCta,
+    PageBannerSlide,
 )
 from magneto_app.api.serializers import (
     HeroSectionHomeSerializer,
@@ -77,6 +81,9 @@ from magneto_app.api.serializers import (
     EventHighlightSerializer,
     FeaturedEventSerializer,
     UpcomingEventSerializer,
+    HomeEventsSectionSerializer,
+    PrMediaHeroSerializer,
+    PrMediaItemSerializer,
     ServiceHeroSerializer,
     ServiceItemSerializer,
     AboutHeroSerializer,
@@ -124,8 +131,20 @@ from magneto_app.api.serializers import (
     ContactMarqueeItemSerializer,
     ContactStatSerializer,
     ContactReachInfoSerializer,
-    ContactBottomCtaSerializer
+    ContactBottomCtaSerializer,
+    PageBannerSlideSerializer,
 )
+from magneto_app.site_defaults import (
+    build_reach_info_payload,
+    build_site_settings,
+    ensure_contact_reach_info,
+)
+
+
+def _banner_slides_for(page_key, request):
+    slides = PageBannerSlide.objects.filter(page=page_key).order_by("order", "id")
+    context = {"request": request}
+    return PageBannerSlideSerializer(slides, many=True, context=context).data
 
 
 def get_home_page_data(request):
@@ -140,6 +159,7 @@ def get_home_page_data(request):
     newsletter_section = NewsletterSection.objects.first()
     newsletter_marquee = NewsletterMarqueeItem.objects.all()
     upcoming_events = UpcomingEvent.objects.all()[:5]
+    events_section = HomeEventsSection.objects.first()
 
     context = {'request': request}
 
@@ -154,7 +174,18 @@ def get_home_page_data(request):
         "dining_spots": DiningSpotSerializer(dining_spots, many=True, context=context).data,
         "newsletter_section": NewsletterSectionSerializer(newsletter_section, context=context).data if newsletter_section else None,
         "newsletter_marquee_items": NewsletterMarqueeItemSerializer(newsletter_marquee, many=True, context=context).data,
-        "upcoming_events": UpcomingEventSerializer(upcoming_events, many=True, context=context).data
+        "upcoming_events": UpcomingEventSerializer(upcoming_events, many=True, context=context).data,
+        "events_section": HomeEventsSectionSerializer(events_section, context=context).data if events_section else None,
+    }
+
+
+def get_pr_media_page_data(request):
+    hero = PrMediaHero.objects.first()
+    items = PrMediaItem.objects.all()
+    context = {"request": request}
+    return {
+        "hero": PrMediaHeroSerializer(hero, context=context).data if hero else None,
+        "items": PrMediaItemSerializer(items, many=True, context=context).data,
     }
 
 
@@ -168,6 +199,7 @@ def get_events_page_data(request):
 
     return {
         "hero": EventHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("events", request),
         "highlights": EventHighlightSerializer(highlights, many=True, context=context).data,
         "featured": FeaturedEventSerializer(featured, many=True, context=context).data,
         "upcoming": UpcomingEventSerializer(upcoming, many=True, context=context).data,
@@ -222,6 +254,7 @@ def get_clubroom_page_data(request):
 
     return {
         "hero": ClubroomHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("clubroom", request),
         "marquee_items": ClubroomMarqueeItemSerializer(marquee, many=True, context=context).data,
         "featured_header": ClubroomFeaturedHeaderSerializer(featured_header, context=context).data if featured_header else None,
         "featured_nights": ClubroomFeaturedNightSerializer(featured_nights, many=True, context=context).data,
@@ -264,6 +297,7 @@ def get_store_page_data(request):
 
     return {
         "hero": StoreHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("store", request),
         "brands": StoreBrandSerializer(brands, many=True, context=context).data,
     }
 
@@ -276,6 +310,7 @@ def get_food_zone_page_data(request):
 
     return {
         "hero": FoodZoneHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("food_zone", request),
         "restaurants": FoodZoneRestaurantSerializer(restaurants, many=True, context=context).data,
     }
 
@@ -293,6 +328,7 @@ def get_fun_games_page_data(request):
 
     return {
         "hero": FunGamesHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("fun_games", request),
         "stats": FunGamesStatSerializer(stats, many=True, context=context).data,
         "banner": FunGamesBannerSerializer(banner, context=context).data if banner else None,
         "features": FunGamesFeatureSerializer(features, many=True, context=context).data,
@@ -322,11 +358,17 @@ def get_movies_page_data(request):
     }
 
 
+def get_site_settings(request):
+    """Global footer/contact settings (CMS with official Raipur defaults)."""
+    reach = ensure_contact_reach_info()
+    return build_site_settings(reach)
+
+
 def get_contact_page_data(request):
     hero = ContactHero.objects.first()
     marquee = ContactMarqueeItem.objects.all()
     stats = ContactStat.objects.all()
-    reach_info = ContactReachInfo.objects.first()
+    reach_info = ensure_contact_reach_info()
     bottom_cta = ContactBottomCta.objects.first()
 
     context = {'request': request}
@@ -335,7 +377,7 @@ def get_contact_page_data(request):
         "hero": ContactHeroSerializer(hero, context=context).data if hero else None,
         "marquee": ContactMarqueeItemSerializer(marquee, many=True, context=context).data,
         "stats": ContactStatSerializer(stats, many=True, context=context).data,
-        "reach_info": ContactReachInfoSerializer(reach_info, context=context).data if reach_info else None,
+        "reach_info": build_reach_info_payload(reach_info),
         "bottom_cta": ContactBottomCtaSerializer(bottom_cta, context=context).data if bottom_cta else None,
     }
 

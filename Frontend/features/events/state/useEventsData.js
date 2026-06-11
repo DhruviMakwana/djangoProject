@@ -59,9 +59,12 @@ export function useEventsData() {
   const featured = featuredRaw.map(mapEventImages);
   const upcoming = (eventData?.upcoming || []).map(mapEventImages);
 
+  const bannerSlides = eventData?.banner_slides || [];
+
   return {
     isLoading,
     hero,
+    bannerSlides,
     highlights,
     featured,
     upcoming,

@@ -1,6 +1,7 @@
-"""Seed offices page from Magneto Offizo / Conclave facts + official gallery images."""
+"""Seed offices page — Magneto Offizo workspaces (Conclave removed from site)."""
 from django.core.management.base import BaseCommand
 
+from magneto_app.cleanup_removed_cms import purge_removed_frontend_sections
 from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     OfficesHero,
@@ -8,8 +9,6 @@ from magneto_app.models import (
     OfficesSplitSection,
     OfficesOperationsHeader,
     OfficesService,
-    OfficesInventoryHeader,
-    OfficesSuite,
     OfficesCta,
 )
 
@@ -21,20 +20,22 @@ def media(path, cat, name):
 
 
 class Command(BaseCommand):
-    help = "Seeds Magneto Offices from official site content"
+    help = "Seeds Magneto Offices (Offizo) from official site content"
 
     def handle(self, *args, **options):
-        hero_img = media(f"{OFFICIAL}/offices-gallery-07.jpg", "offices", "hero_bg")
+        purge_removed_frontend_sections(self.stdout, self.style)
+
+        # 08 = Offizo conference space (07 was Conclave reception — removed from site)
+        hero_img = media(f"{OFFICIAL}/offices-gallery-08.jpg", "offices", "hero_bg")
 
         hero, _ = OfficesHero.objects.update_or_create(
             id=1,
             defaults={
-                "kicker": "Magneto Offizo & Conclave",
+                "kicker": "Magneto Offizo",
                 "title": "Premium workspaces on G.E. Road",
                 "lead": (
-                    "Magneto Offizo and Magneto Conclave bring grade-A commercial spaces "
-                    "with unmatched mall footfall, 24/7 security, and Avinash Group infrastructure "
-                    "on Raipur's most coveted retail corridor."
+                    "Magneto Offizo brings grade-A commercial spaces with unmatched mall footfall, "
+                    "24/7 security, and Avinash Group infrastructure on Raipur's most coveted retail corridor."
                 ),
                 "btn1_text": "Schedule a tour",
                 "btn1_link": "/contact",
@@ -46,18 +47,18 @@ class Command(BaseCommand):
         )
         hero.banner_image_url = hero_img
         hero.show_banner_content = False
-        hero.kicker = "Magneto Offizo & Conclave"
+        hero.kicker = "Magneto Offizo"
         hero.title = "Premium workspaces on G.E. Road"
         hero.lead = (
-            "Scale your brand at Magneto Offizo and Magneto Conclave — built-in audience of "
-            "millions of mall visitors, full marketing support, and Central India's landmark address."
+            "Scale your brand at Magneto Offizo — built-in audience of millions of mall visitors, "
+            "full marketing support, and Central India's landmark address."
         )
         hero.save()
 
         OfficesStat.objects.all().delete()
         for val, label, order in [
             ("Offizo", "Coworking & offices", 1),
-            ("Conclave", "Business suites", 2),
+            ("3rd Floor", "Magneto The Mall", 2),
             ("G.E. Road", "Prime Raipur address", 3),
         ]:
             OfficesStat.objects.create(value=val, label=label, order=order)
@@ -77,18 +78,6 @@ class Command(BaseCommand):
                 "order": 1,
             },
             {
-                "kicker": "Magneto Conclave",
-                "title": "Business suites & meeting spaces",
-                "para1": (
-                    "Magneto Conclave hosts boardrooms, signing suites, and corporate floors "
-                    "with concierge routing separate from retail traffic."
-                ),
-                "para2": "Entertain clients at 10 Downing Street, PVR, or the food court — all under one roof.",
-                "image_url": media(f"{OFFICIAL}/offices-gallery-09.jpg", "offices", "split_conclave"),
-                "is_reverse": True,
-                "order": 2,
-            },
-            {
                 "kicker": "Built-in audience",
                 "title": "Millions of visitors at your doorstep",
                 "para1": (
@@ -97,8 +86,8 @@ class Command(BaseCommand):
                 ),
                 "para2": "Full brand support through Avinash Group events, influencer networks, and mall activations.",
                 "image_url": media(f"{OFFICIAL}/offices-gallery-10.jpg", "offices", "split_audience"),
-                "is_reverse": False,
-                "order": 3,
+                "is_reverse": True,
+                "order": 2,
             },
         ]
         for sp in splits:
@@ -113,40 +102,20 @@ class Command(BaseCommand):
         OfficesService.objects.all().delete()
         for title, text, order in [
             ("24/7 security", "Controlled access, visitor pre-registration, and monitored routes for mixed-use operations.", 1),
-            ("Mall connectivity", "Direct access to retail, food court, PVR, and guest services for your teams and clients.", 2),
+            ("Mall connectivity", "Direct access to retail, dining, PVR, and guest services for your teams and clients.", 2),
             ("Marketing support", "Events, influencer tie-ups, and mall activations to amplify your brand presence.", 3),
             ("Avinash infrastructure", "Power backup, housekeeping, and engineering desk shared with the Magneto precinct.", 4),
         ]:
             OfficesService.objects.create(title=title, text=text, order=order)
 
-        inv, _ = OfficesInventoryHeader.objects.get_or_create(pk=1)
-        inv.kicker = "Spaces"
-        inv.title = "Offizo, Conclave & Studio"
-        inv.lead = "Tour-ready configurations at Magneto The Mall, Third Floor and business podium."
-        inv.save()
-
-        OfficesSuite.objects.all().delete()
-        for title, text, img, order in [
-            ("Magneto Offizo", "Flexible coworking and office plates for startups and regional HQs.", f"{OFFICIAL}/offices-gallery-08.jpg", 1),
-            ("Magneto Conclave", "Executive suites and meeting rooms for corporate teams.", f"{OFFICIAL}/offices-gallery-09.jpg", 2),
-            ("Magneto Studio", "Creative and content studios with mall-facing visibility.", f"{OFFICIAL}/offices-gallery-10.jpg", 3),
-            ("Client arrival lobby", "Premium reception separate from retail footfall.", f"{OFFICIAL}/offices-gallery-07.jpg", 4),
-        ]:
-            OfficesSuite.objects.create(
-                title=title,
-                text=text,
-                image_url=media(img, "offices_suites", f"suite_{order}"),
-                order=order,
-            )
-
         cta, _ = OfficesCta.objects.get_or_create(pk=1)
         cta.title = "Talk to Magneto leasing"
-        cta.text = "Brokers and occupiers can request floor plans, test fits, and a walkthrough of Offizo and Conclave."
-        cta.btn_text = "Contact leasing"
-        cta.btn_link = "/contact"
+        cta.text = "Brokers and occupiers can request floor plans, test fits, and a walkthrough of Magneto Offizo."
+        cta.btn_text = "Office enquiry"
+        cta.btn_link = "/clubroom/offices/enquire"
         cta.save()
 
-        self.stdout.write(self.style.SUCCESS("Official offices seed complete."))
+        self.stdout.write(self.style.SUCCESS("Official offices seed complete (Offizo only)."))
 
 
 def run(stdout, style, **options):

@@ -593,3 +593,23 @@
   color: #f26522 !important;
   -webkit-text-fill-color: #f26522 !important;
 }
+
+/* Office & Space enquiry routes — white form area flush to footer (no lavender + blue band) */
+.site-page-shell[data-brand-page="clubroom"]:has(.offices-enquire-page),
+.site-page-shell[data-brand-page="clubroom"]:has(.clubroom-enquire-page) {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"] :is(.offices-enquire-page, .clubroom-enquire-page) {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+.site-page-shell[data-brand-page="clubroom"]
+  :is(.offices-enquire-page, .clubroom-enquire-page)
+  .events-enquire-body {
+  background: #ffffff !important;
+  background-image: none !important;
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}

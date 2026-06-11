@@ -3,12 +3,12 @@
 import { useEffect } from "react";
 import { useFunGamesData } from "../state/useFunGamesData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import PageImageBanner from "@/shared/components/PageImageBanner";
+import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import ContentOverBanner from "@/shared/components/ContentOverBanner";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
 
 export default function FunGamesPage() {
-  const { hero, stats, banner, features, story, passes, cta, isLoading } = useFunGamesData();
+  const { hero, bannerSlides, stats, banner, features, story, passes, cta, isLoading } = useFunGamesData();
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,9 +41,10 @@ export default function FunGamesPage() {
   return (
     <main className={`fun-page ${!hero ? "no-hero" : ""}${imageOnly ? " fun-page--banner-only" : ""}`}>
       {imageOnly ? (
-        <PageImageBanner
+        <PageBannerSlider
           pageId="fun"
           hero={hero}
+          bannerSlides={bannerSlides}
           className="fun-page-banner"
           srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Magneto The Mall"}
           alt="Fun and Games at Magneto The Mall, Raipur"

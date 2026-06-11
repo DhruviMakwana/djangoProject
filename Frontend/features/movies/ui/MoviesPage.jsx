@@ -7,6 +7,7 @@ import HeroBackdrop from "@/shared/components/HeroBackdrop";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import { PVR_BOOKMYSHOW_URL, PVR_BOOK_LABEL, resolveBookMyShowUrl } from "@/shared/config/pvrCinema";
 import { experienceVisual } from "@/shared/utils/movieExperienceIcon";
+import BrandPageLoading from "@/shared/components/BrandPageLoading";
 
 function ExperienceIcon({ exp }) {
   const visual = experienceVisual(exp);
@@ -116,6 +117,10 @@ export default function MoviesPage() {
   }, [isLoading, nowShowingMovies.length, spotlight?.id]);
 
   const imageOnly = hero && !showBannerContent(hero, true);
+
+  if (isLoading) {
+    return <BrandPageLoading label="Loading movies" />;
+  }
 
   return (
     <main className={`movies-page${!hero ? " no-hero" : ""}${imageOnly ? " movies-page--banner-only" : ""}`}>

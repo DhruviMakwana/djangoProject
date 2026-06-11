@@ -5145,8 +5145,8 @@ body[data-brand-page="movies"] {
 
 .site-page-shell[data-brand-page="clubroom"],
 body[data-brand-page="clubroom"] {
-  /* Solid brand purple (guidelines nightlife / row 4 pairing) */
-  --brand-page-background: var(--brand-purple, #7f3f98);
+  /* Office & Space — single brand blue (C85 M50 Y0 K0) */
+  --brand-page-background: var(--brand-blue, #1c75bc);
 }
 
 .site-page-shell[data-brand-page="about"],
@@ -5284,4 +5284,6 @@ body.dark-mode .site-page-shell .home-main.dark-mode {
 @import "./brand-page-heroes.css";
 @import "./brand-privacy-page.css";
 @import "./brand-clubroom-page.css";
+@import "./brand-pr-media-page.css";
+@import "./brand-page-banner-slider.css";
 @import "./brand-about-page.css";

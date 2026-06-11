@@ -4,15 +4,17 @@ import { useState } from "react";
 import { useContactData } from "../state/useContactData";
 import { submitContactInquiry } from "../services/contact.service";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import { SITE_CONTACT } from "@/shared/config/siteContact";
+import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import "@/styles/academia-public-pages.css";
 
 export default function ContactPage() {
+  const siteContact = useSiteSettings();
   const { isLoading, hero, marquee, stats, reachInfo, bottomCta } = useContactData();
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   if (isLoading) {
     return <BrandPageLoading label="Loading contact" />;
@@ -22,6 +24,7 @@ export default function ContactPage() {
     e.preventDefault();
     setStatus("submitting");
     setErrorMessage("");
+    setSuccessMessage("");
     const form = e.currentTarget;
     const formData = new FormData(form);
 
@@ -35,10 +38,16 @@ export default function ContactPage() {
     };
 
     try {
-      await submitContactInquiry(payload);
+      const data = await submitContactInquiry(payload);
       setStatus("sent");
+      setSuccessMessage(
+        data?.message || "Thank you for reaching out! Your inquiry has been submitted."
+      );
       form.reset();
-      window.setTimeout(() => setStatus("idle"), 5000);
+      window.setTimeout(() => {
+        setStatus("idle");
+        setSuccessMessage("");
+      }, 8000);
     } catch (error) {
       console.error("Submission error:", error);
       setStatus("error");
@@ -188,11 +197,11 @@ export default function ContactPage() {
                     <button type="submit" className="contact-submit" disabled={status === "submitting"}>
                       {status === "submitting" ? "Submitting..." : "Submit inquiry"}
                     </button>
-                    {status === "sent" && (
+                    {status === "sent" && successMessage ? (
                       <p className="contact-feedback" role="status">
-                        Thank you—your inquiry has been saved. Our team will review it and reply using the contact details you provided.
+                        {successMessage}
                       </p>
-                    )}
+                    ) : null}
                     {status === "error" && (
                       <p className="contact-feedback contact-feedback--error" role="alert">
                         {errorMessage || "An error occurred. Please try again."}
@@ -258,14 +267,14 @@ export default function ContactPage() {
                     <div className="contact-map-frame">
                       <iframe
                         title="Magneto The Mall on Google Maps"
-                        src={reachInfo.map_iframe_src || SITE_CONTACT.googleMapsEmbed}
+                        src={reachInfo.map_iframe_src || siteContact.googleMapsEmbed}
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
                         allowFullScreen
                       />
                     </div>
                     <p className="contact-map-note">
-                      <a href={SITE_CONTACT.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={siteContact.googleMapsUrl} target="_blank" rel="noopener noreferrer">
                         Open in Google Maps
                       </a>
                     </p>

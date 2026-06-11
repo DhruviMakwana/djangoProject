@@ -1,6 +1,9 @@
-/** Official Magneto The Mall contact & social (client verified). */
+/** Offline fallback when /api/site-settings/ is unreachable (matches backend site_defaults). */
 export const SITE_CONTACT = {
   name: "Magneto The Mall",
+  tagline:
+    "Raipur's landmark destination for shopping, dining, cinema, and events on G.E. Road.",
+  copyrightName: "Magneto The Mall",
   address:
     "NH 53, Great Eastern Rd, beside Signature Homes 2, Jivan Vihar, Labhandih, Raipur, Chhattisgarh 492001",
   phone: "07712259301",

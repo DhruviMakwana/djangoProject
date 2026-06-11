@@ -26,6 +26,7 @@ class MagnetoAppConfig(AppConfig):
                 'NewsletterSection': '1. Home Page Module',
                 'NewsletterMarqueeItem': '1. Home Page Module',
                 'NewsletterSubscriber': '1. Home Page Module',
+                'HomeEventsSection': '1. Home Page Module',
                 
                 # Events Page Module
                 'EventHero': '2. Events Page Module',
@@ -100,6 +101,10 @@ class MagnetoAppConfig(AppConfig):
                 'ContactReachInfo': '11. Contact Page Module',
                 'ContactDepartment': '11. Contact Page Module',
                 'ContactBottomCta': '11. Contact Page Module',
+
+                # PR & Media Module
+                'PrMediaHero': '14. PR & Media Module',
+                'PrMediaItem': '14. PR & Media Module',
 
                 # Legal / Policy Module
                 'PrivacyPolicy': '12. Legal / Policy Module',

@@ -1,9 +1,10 @@
 "use client";
 
-/** Full avinash Magneto Mall logo on white splash — no tiny default sizing */
+/** Magneto ribbon M mark only — crisp logo on white splash */
 export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
-  const isCompact = variant === "compact";
   const isInline = variant === "inline";
+  const isCompact = variant === "compact";
+  const size = isInline ? 72 : isCompact ? 120 : 160;
 
   return (
     <div
@@ -14,11 +15,11 @@ export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
     >
       <div className="magneto-loader__logo-stage">
         <img
-          src="/brand/avinash-magneto-logo.png"
+          src="/brand/logo-mark.png"
           alt=""
-          className="magneto-loader__logo"
-          width={280}
-          height={64}
+          className="magneto-loader__logo magneto-loader__logo--mark"
+          width={size}
+          height={size}
           decoding="async"
         />
       </div>

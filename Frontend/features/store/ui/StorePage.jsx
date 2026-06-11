@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useStoreData } from "../state/useStoreData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import StoreBrandBanner from "@/shared/components/StoreBrandBanner";
+import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import {
   isAllFilterActive,
   isFilterActive,
@@ -14,7 +14,7 @@ import {
 import "@/styles/academia-public-pages.css";
 
 export default function StorePage() {
-  const { hero, brands, categories, floors, isLoading } = useStoreData();
+  const { hero, bannerSlides, brands, categories, floors, isLoading } = useStoreData();
   const [selectedCategories, setSelectedCategories] = useState(() => new Set());
   const [selectedFloors, setSelectedFloors] = useState(() => new Set());
   const [brokenImages, setBrokenImages] = useState({});
@@ -66,9 +66,14 @@ export default function StorePage() {
 
   return (
     <main className="store-page store-page--banner-only">
-      <StoreBrandBanner
+      <PageBannerSlider
+        pageId="store"
         hero={hero}
+        bannerSlides={bannerSlides}
+        className="store-hero-banner"
         srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
+        alt="Luxury shopping at Magneto The Mall, Raipur"
+        ariaLabel="Store highlights at Magneto"
       />
 
       <div className="store-body store-content-band">

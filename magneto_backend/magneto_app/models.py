@@ -260,7 +260,28 @@ class FeaturedEvent(models.Model):
         return self.title
 
 
-# 10. Events Page - Upcoming Events
+# 1. Home Page - Events & celebrations section header
+class HomeEventsSection(models.Model):
+    kicker = models.CharField(max_length=100, default="What's on at Magneto")
+    title = models.CharField(max_length=200, default="Events & celebrations")
+    lead = models.TextField(
+        default=(
+            "Seasonal atrium décor, brand meet-ups, cultural showcases, "
+            "and community activations."
+        )
+    )
+    cta_text = models.CharField(max_length=100, default="View all events →")
+    cta_link = models.CharField(max_length=200, default="/events")
+
+    class Meta:
+        verbose_name = "1. Home Events Section Header"
+        verbose_name_plural = "1. Home Events Section Header"
+
+    def __str__(self):
+        return "Home Events Section Header"
+
+
+# 2. Events Page - Upcoming Events
 class UpcomingEvent(models.Model):
     title = models.CharField(max_length=200)
     tag = models.CharField(max_length=100)
@@ -271,8 +292,8 @@ class UpcomingEvent(models.Model):
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "10. Upcoming Event"
-        verbose_name_plural = "10. Upcoming Events"
+        verbose_name = "2. Upcoming Event"
+        verbose_name_plural = "2. Upcoming Events"
 
     def __str__(self):
         return self.title
@@ -1044,8 +1065,8 @@ class ContactInquiry(models.Model):
 
     class Meta:
         ordering = ['-submitted_at']
-        verbose_name = "36. Contact Inquiry"
-        verbose_name_plural = "36. Contact Inquiries"
+        verbose_name = "11. Contact Form Submission"
+        verbose_name_plural = "11. Contact Form Submissions"
 
     def __str__(self):
         return f"{self.name} - {self.subject} ({self.get_inquiry_type_display()})"
@@ -1112,14 +1133,23 @@ class ContactReachInfo(models.Model):
     
     reach_kicker = models.CharField(max_length=100, default="Visit")
     reach_title = models.CharField(max_length=200, default="Reach us")
-    address = models.CharField(max_length=255, default="Magneto Mall, Grand Plaza Level 1, City Centre District")
-    phone = models.CharField(max_length=50, default="+1 (800) 555-0199")
-    email = models.CharField(max_length=100, default="concierge@magnetomall.example")
+    address = models.CharField(
+        max_length=255,
+        default=(
+            "NH 53, Great Eastern Rd, beside Signature Homes 2, Jivan Vihar, "
+            "Labhandih, Raipur, Chhattisgarh 492001"
+        ),
+    )
+    phone = models.CharField(max_length=50, default="07712259301")
+    email = models.CharField(max_length=100, default="info@magnetothemall.com")
     
     map_kicker = models.CharField(max_length=100, default="Arrival")
     map_title = models.CharField(max_length=200, default="Getting here")
     map_lead = models.TextField(default="Preview the district—switch to your preferred maps app on mobile for turn-by-turn routing.")
-    map_iframe_src = models.CharField(max_length=500, default="https://www.openstreetmap.org/export/embed.html?bbox=-0.15%2C51.48%2C-0.05%2C51.54&layer=mapnik")
+    map_iframe_src = models.CharField(
+        max_length=500,
+        default="https://maps.google.com/maps?q=21.2408168,81.6842606&hl=en&z=17&output=embed",
+    )
 
     class Meta:
         verbose_name = "37. Contact Reach Info"
@@ -1164,6 +1194,68 @@ class ContactBottomCta(models.Model):
 
 
 # 38. Privacy Policy Model
+# 14. PR & Media Page
+class PrMediaHero(models.Model):
+    eyebrow = models.CharField(max_length=100, default="Press & media")
+    title = models.CharField(
+        max_length=200,
+        default="Magneto in the <em>spotlight</em>",
+    )
+    lead = models.TextField(
+        default=(
+            "Campaigns, press coverage, social highlights, and mall moments "
+            "captured for partners and visitors."
+        )
+    )
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
+    show_banner_content = models.BooleanField(default=True)
+    gallery_kicker = models.CharField(max_length=100, default="Gallery")
+    gallery_title = models.CharField(max_length=200, default="Press, campaigns & social")
+    gallery_lead = models.TextField(
+        default="Screenshots, campaign visuals, and coverage curated by the Magneto team."
+    )
+    spotlight_kicker = models.CharField(max_length=100, default="Highlights")
+    spotlight_title = models.CharField(max_length=200, default="Featured coverage")
+
+    class Meta:
+        verbose_name = "14. PR & Media Hero"
+        verbose_name_plural = "14. PR & Media Hero"
+
+    def __str__(self):
+        return "PR & Media Hero"
+
+
+class PrMediaItem(models.Model):
+    CATEGORY_CHOICES = [
+        ("press", "Press coverage"),
+        ("social", "Social media"),
+        ("campaign", "Campaign"),
+        ("screenshot", "Screenshot / visual"),
+        ("video", "Video still"),
+    ]
+
+    title = models.CharField(max_length=200)
+    caption = models.TextField(blank=True)
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default="screenshot")
+    image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
+    external_link = models.URLField(blank=True)
+    published_label = models.CharField(
+        max_length=80,
+        blank=True,
+        help_text="Display date or label, e.g. March 2026",
+    )
+    order = models.IntegerField(default=0)
+    is_featured = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "14. PR & Media Item"
+        verbose_name_plural = "14. PR & Media Items"
+
+    def __str__(self):
+        return self.title
+
+
 class PrivacyPolicy(models.Model):
     title = models.CharField(max_length=200, default="Privacy Policy")
     description = HTMLField(default="<p>Privacy Policy Content goes here...</p>", help_text="Privacy Policy description/content")
@@ -1226,4 +1318,29 @@ class FloorPlan(models.Model):
 
     def __str__(self):
         return f"Floor Plan - {self.get_floor_id_display()}"
+
+
+class PageBannerSlide(models.Model):
+    """Extra full-width banner images per page (hero banner_image_url is always slide 1)."""
+
+    PAGE_CHOICES = [
+        ("store", "Store"),
+        ("food_zone", "Food Zone"),
+        ("events", "Events"),
+        ("fun_games", "Fun & Games"),
+        ("clubroom", "Office & Space"),
+    ]
+
+    page = models.CharField(max_length=32, choices=PAGE_CHOICES, db_index=True)
+    image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
+    alt_text = models.CharField(max_length=200, blank=True, default="")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["page", "order", "id"]
+        verbose_name = "Page Banner Slide"
+        verbose_name_plural = "Page Banner Slides"
+
+    def __str__(self):
+        return f"{self.get_page_display()} — slide {self.order}"
 

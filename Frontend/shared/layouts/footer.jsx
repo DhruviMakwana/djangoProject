@@ -1,8 +1,7 @@
-// Addition by Om Shrivastava on 09-04-2026
-// Reason: Footer links to About and Contact routes
+"use client";
 
 import Link from "next/link";
-import { SITE_CONTACT } from "@/shared/config/siteContact";
+import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -12,6 +11,8 @@ import {
 import styles from "@/styles/Footer.module.css";
 
 export default function Footer() {
+  const contact = useSiteSettings();
+
   return (
     <footer className={`site-footer ${styles["footer-modern"]}`}>
       <div className={styles["footer-modern-container"]}>
@@ -21,63 +22,75 @@ export default function Footer() {
           <div className={styles["brand-logo-container"]}>
             <a href="/" className={styles["brand-lockup"]} aria-label="avinash Magneto Mall home">
               <img
-                src="/brand/avinash-magneto-logo.png"
+                src="/brand/logo-mark.png"
                 alt="avinash Magneto Mall"
                 className={styles["brand-lockup-logo"]}
-                width={200}
-                height={50}
+                width={56}
+                height={56}
               />
             </a>
           </div>
-          <p className={styles["brand-desc"]}>
-            Raipur&apos;s landmark destination for shopping, dining, cinema, and events on G.E. Road.
-          </p>
+          {contact.tagline ? (
+            <p className={styles["brand-desc"]}>{contact.tagline}</p>
+          ) : null}
           <address className={styles["footer-contact"]}>
-            <p>{SITE_CONTACT.address}</p>
-            <p>
-              <a href={`tel:${SITE_CONTACT.phoneTel}`}>{SITE_CONTACT.phoneDisplay}</a>
-            </p>
-            <p>
-              <a href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>
-            </p>
+            {contact.address ? <p>{contact.address}</p> : null}
+            {contact.phoneDisplay ? (
+              <p>
+                <a href={`tel:${contact.phoneTel || contact.phone}`}>{contact.phoneDisplay}</a>
+              </p>
+            ) : null}
+            {contact.email ? (
+              <p>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </p>
+            ) : null}
           </address>
           <div className={styles["social-links"]} aria-label="Follow Magneto The Mall">
-            <a
-              href={SITE_CONTACT.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles["social-icon"]} ${styles["social-icon--insta"]}`}
-              aria-label="Instagram"
-            >
-              <InstagramIcon />
-            </a>
-            <a
-              href={SITE_CONTACT.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles["social-icon"]} ${styles["social-icon--fb"]}`}
-              aria-label="Facebook"
-            >
-              <FacebookIcon />
-            </a>
-            <a
-              href={SITE_CONTACT.social.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles["social-icon"]} ${styles["social-icon--youtube"]}`}
-              aria-label="YouTube"
-            >
-              <YouTubeIcon />
-            </a>
-            <a
-              href={SITE_CONTACT.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles["social-icon"]} ${styles["social-icon--map"]}`}
-              aria-label="Google Maps"
-            >
-              <MapPinIcon />
-            </a>
+            {contact.social?.instagram ? (
+              <a
+                href={contact.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles["social-icon"]} ${styles["social-icon--insta"]}`}
+                aria-label="Instagram"
+              >
+                <InstagramIcon />
+              </a>
+            ) : null}
+            {contact.social?.facebook ? (
+              <a
+                href={contact.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles["social-icon"]} ${styles["social-icon--fb"]}`}
+                aria-label="Facebook"
+              >
+                <FacebookIcon />
+              </a>
+            ) : null}
+            {contact.social?.youtube ? (
+              <a
+                href={contact.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles["social-icon"]} ${styles["social-icon--youtube"]}`}
+                aria-label="YouTube"
+              >
+                <YouTubeIcon />
+              </a>
+            ) : null}
+            {contact.googleMapsUrl ? (
+              <a
+                href={contact.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles["social-icon"]} ${styles["social-icon--map"]}`}
+                aria-label="Google Maps"
+              >
+                <MapPinIcon />
+              </a>
+            ) : null}
           </div>
         </div>
 
@@ -96,22 +109,24 @@ export default function Footer() {
             <Link href="/fun-games">Fun &amp; Games</Link>
             <Link href="/movies">Movies</Link>
             <Link href="/events">Events</Link>
-            <Link href="/clubroom">Club Room</Link>
+            <Link href="/clubroom">Office &amp; Space</Link>
           </div>
 
           <div className={styles["nav-col"]}>
             <h4>Information</h4>
             <Link href="/contact">Contact Us</Link>
             <Link href="/food-zone">Food Zone</Link>
-            <Link href={SITE_CONTACT.googleMapsUrl} target="_blank" rel="noopener noreferrer">
-              How to Reach
-            </Link>
+            {contact.googleMapsUrl ? (
+              <Link href={contact.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                How to Reach
+              </Link>
+            ) : null}
           </div>
 
           <div className={styles["nav-col"]}>
             <h4>Legal</h4>
             <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/offices">Offices</Link>
+            <Link href="/clubroom#offices">Workspaces</Link>
           </div>
         </div>
       </div>
@@ -119,7 +134,7 @@ export default function Footer() {
       {/* COPYRIGHT OVERLAY */}
       <div className={styles["footer-modern-bottom"]}>
         <div className={styles["footer-bottom-content"]}>
-          <p>© {new Date().getFullYear()} Magneto The Mall. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} {contact.copyrightName || contact.name}. All Rights Reserved.</p>
           <div className={styles["bottom-links"]}>
             <Link href="/privacy">Privacy</Link>
             <span className={styles["dot"]}>•</span>

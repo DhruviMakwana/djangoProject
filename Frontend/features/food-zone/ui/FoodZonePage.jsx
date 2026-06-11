@@ -4,7 +4,8 @@ import "@/styles/academia-public-pages.css";
 import { useFoodZoneData } from "../state/useFoodZoneData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import HeroImageBanner from "@/shared/components/HeroImageBanner";
+import PageBannerSlider from "@/shared/components/PageBannerSlider";
+import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import {
   isAllFilterActive,
   isFilterActive,
@@ -23,7 +24,7 @@ const BuildingIcon = () => (
   <svg viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 00-1-1h-2a1 1 0 00-1 1v5m4 0H9"/></svg>
 );
 export default function FoodZonePage() {
-  const { hero, restaurants, categories, cuisines, floors, isLoading } = useFoodZoneData();
+  const { hero, bannerSlides, restaurants, categories, cuisines, floors, isLoading } = useFoodZoneData();
   const [selectedCategories, setSelectedCategories] = useState(() => new Set());
   const [selectedCuisines, setSelectedCuisines] = useState(() => new Set());
   const [selectedFloors, setSelectedFloors] = useState(() => new Set());
@@ -56,14 +57,14 @@ export default function FoodZonePage() {
 
   return (
     <main className={`food-zone-page ${!hero ? "no-hero" : " food-zone-page--banner-only"}`}>
-      {hero ? (
-        <HeroImageBanner
+      {hero && !showBannerContent(hero, false) ? (
+        <PageBannerSlider
           pageId="food-zone"
           hero={hero}
+          bannerSlides={bannerSlides}
           className="food-zone-hero-banner"
-          defaultShowContent={false}
-          srHeading="Food Zone at Magneto The Mall, Raipur — Dining & Food Court on G.E. Road"
-          alt="Culinary Experience — dining and food court at Magneto The Mall, Raipur"
+          srHeading="Food Zone at Magneto The Mall, Raipur — Dining on G.E. Road"
+          alt="Dining and food zone at Magneto The Mall, Raipur"
         />
       ) : null}
 

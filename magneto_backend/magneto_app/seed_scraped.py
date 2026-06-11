@@ -402,7 +402,7 @@ class Command(BaseCommand):
                 name=clean.title() if clean.isupper() else clean,
                 category=food_category(clean),
                 cuisine=food_cuisine(clean),
-                floor="Food Court",
+                floor="Second Floor",
                 description=food_description(clean),
                 image_url=media(food_image_path(clean), "food_zone", f"official_f_{f_order}"),
                 open_time="11:00 AM – 10:00 PM",
@@ -602,7 +602,7 @@ class Command(BaseCommand):
             [
                 ("Book guest rooms", "Call +91 96919 22226 or email raj.kujur@magnetothemall.com for reservations."),
                 ("Mall privileges", "Order from any food outlet, catch a PVR screening, and access mall events during your stay."),
-                ("Business stays", "Ideal for visitors to Magneto Offizo and Conclave — walkable meetings and dining."),
+                ("Business stays", "Ideal for visitors to Magneto Offizo — walkable meetings and dining."),
             ],
             1,
         ):
@@ -630,11 +630,7 @@ class Command(BaseCommand):
                 name=name,
                 vibe=vibe,
                 desc=desc,
-                image_url=media(
-                    clubroom_photo_for(name, CLUB_GALLERY[(i + 1) % len(CLUB_GALLERY)]),
-                    "clubroom_venue",
-                    f"guest_{i}",
-                ),
+                image_url=media(CLUB_GALLERY[(i + 1) % len(CLUB_GALLERY)], "clubroom_venue", f"guest_{i}"),
                 order=i,
             )
 
@@ -654,11 +650,7 @@ class Command(BaseCommand):
                 name=name,
                 vibe=vibe,
                 desc=desc,
-                image_url=media(
-                    clubroom_photo_for(name, CLUB_GALLERY[(i + 3) % len(CLUB_GALLERY)]),
-                    "clubroom_venue",
-                    f"venue_{i}",
-                ),
+                image_url=media(CLUB_GALLERY[(i + 3) % len(CLUB_GALLERY)], "clubroom_venue", f"venue_{i}"),
                 order=i,
             )
 
@@ -666,8 +658,8 @@ class Command(BaseCommand):
         ClubroomCta.objects.create(
             title="Reserve Magneto Clubroom",
             text="Guest room bookings and corporate stay enquiries welcome.",
-            btn_text="Contact us",
-            btn_link="/contact",
+            btn_text="Club Room enquiry",
+            btn_link="/clubroom/enquire",
         )
         self.stdout.write(self.style.SUCCESS("  Clubroom (official guestrooms)"))
 

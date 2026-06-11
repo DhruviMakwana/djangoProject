@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { loadStorePage } from "../services/store.service";
 import { devConsoleError } from "@/core/utils/devLog";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { buildFloorFilterOptions, normalizeFloorLabel } from "@/shared/utils/mallFloors";
 
 export function useStoreData() {
   const [data, setData] = useState(null);
@@ -21,6 +22,7 @@ export function useStoreData() {
   }, []);
 
   const hero = useMemo(() => data?.hero || null, [data]);
+  const bannerSlides = useMemo(() => data?.banner_slides || [], [data]);
 
   const brands = useMemo(() => {
     if (data?.brands && data.brands.length > 0) {
@@ -29,7 +31,7 @@ export function useStoreData() {
         name: b.name,
         tagline: b.tagline,
         category: b.category === "Hypermarket" ? "Supermarket" : b.category,
-        floor: b.floor,
+        floor: normalizeFloorLabel(b.floor) || b.floor,
         image: resolveImageUrl(b.img_url || b.image_url),
         size: b.size || "normal",
         order: b.order,
@@ -43,13 +45,14 @@ export function useStoreData() {
     return ["All", ...Array.from(cats)];
   }, [brands]);
 
-  const floors = useMemo(() => {
-    const fls = new Set(brands.map((b) => b.floor).filter(Boolean));
-    return ["All Floors", ...Array.from(fls).sort()];
-  }, [brands]);
+  const floors = useMemo(
+    () => buildFloorFilterOptions(brands.map((b) => b.floor)),
+    [brands]
+  );
 
   return {
     hero,
+    bannerSlides,
     brands,
     categories,
     floors,

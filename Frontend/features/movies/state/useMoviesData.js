@@ -54,12 +54,16 @@ export function useMoviesData() {
     return movies.find((m) => m.is_spotlight) || movies[0] || null;
   }, [movies]);
 
+  const categorySections = useMemo(() => data?.category_sections || [], [data]);
+
+  const marquee = useMemo(() => data?.marquee || null, [data]);
+
   const nowShowingMovies = useMemo(() => {
-    return movies.filter((m) => m.category === "Now Showing" || !m.category);
+    return movies.filter((m) => m.category === "now-showing" || !m.category);
   }, [movies]);
 
   const comingSoonMovies = useMemo(() => {
-    return movies.filter((m) => m.category === "Coming Soon");
+    return movies.filter((m) => m.category === "coming-soon");
   }, [movies]);
 
   const cta = useMemo(() => data?.cta || null, [data]);
@@ -68,6 +72,8 @@ export function useMoviesData() {
     hero,
     experiences,
     movies,
+    categorySections,
+    marquee,
     spotlight,
     nowShowingMovies,
     comingSoonMovies,

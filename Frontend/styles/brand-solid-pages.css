@@ -44,7 +44,7 @@ body[data-brand-page="movies"] {
 
 .site-page-shell[data-brand-page="clubroom"],
 body[data-brand-page="clubroom"] {
-  --brand-page-background: var(--brand-surface-purple);
+  --brand-page-background: var(--brand-blue, #1c75bc);
 }
 
 .site-page-shell[data-brand-page="fun-games"],
