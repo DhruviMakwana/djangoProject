@@ -20,7 +20,6 @@
   inset: 0;
   z-index: 0;
   background-color: #1a2050;
-  background-image: url("/images/mall/corridor-crossword.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -76,4 +75,87 @@
 
 .site-page-shell[data-brand-page="services"] .services-grid {
   padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry {
+  padding: 0 var(--site-gutter-x) clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__inner {
+  max-width: var(--site-content-max, 1080px);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(43, 57, 144, 0.1);
+  box-shadow: 0 20px 50px rgba(43, 57, 144, 0.08);
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__head h2 {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+  margin: 0 0 0.5rem;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__head p,
+.site-page-shell[data-brand-page="services"] .services-enquiry__kicker {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #f26522 !important;
+  -webkit-text-fill-color: #f26522 !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__form {
+  margin-top: 1.25rem;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__submit {
+  padding: 14px 28px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #0c0a08;
+  background: var(--color-gold, #f26522);
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__success {
+  margin: 1rem 0 0;
+  color: #1e7a4c !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-enquiry__error {
+  margin: 1rem 0 0;
+  color: #b42318 !important;
 }

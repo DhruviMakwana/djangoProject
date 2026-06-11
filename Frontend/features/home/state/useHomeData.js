@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import { loadHomePage, subscribeNewsletter } from "../services/home.service";
 import { devConsoleError } from "@/core/utils/devLog";
-import { PAGE_HERO_BANNERS } from "@/shared/config/pageHeroBanners";
-import { HOME_HERO_SLIDES } from "@/shared/config/mallPhotos";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 
 export function useHomeData() {
@@ -47,13 +45,11 @@ export function useHomeData() {
       ].filter(Boolean)
     : [];
 
-  const heroBanners = (
-    heroBannerSources.length
-      ? heroBannerSources.map((src, idx) => resolveImageUrl(src, "home", idx))
-      : HOME_HERO_SLIDES
-  ).filter(Boolean);
+  const heroBanners = heroBannerSources
+    .map((src) => resolveImageUrl(src))
+    .filter(Boolean);
 
-  const heroBanner = heroBanners[0] || PAGE_HERO_BANNERS.home;
+  const heroBanner = heroBanners[0] || null;
 
   const iconicSection = homeData?.iconic_boutiques_section || null;
   const iconicBrands = homeData?.iconic_boutique_brands || [];

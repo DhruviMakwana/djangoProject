@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
     "Discover Central India's international mall — 120+ premium brands, a 30,000 sq ft food court, PVR Cinemas, events, and family fun on G.E. Road, Raipur. Open daily 11 AM – 10 PM.",
   keywords: ["Central India mall", "luxury shopping Raipur", "Magneto events"],
   path: "/",
-  ogImage: "/images/ppt/slide02_1.jpg",
+  ogImage: "/brand/avinash-magneto-logo.png",
 });
 
 export default function Page() {

@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import '@/styles/modern-ui.css';
 import { resolveImageUrl } from '@/shared/utils/resolveImageUrl';
-import { diningImageForTitle } from '@/shared/config/diningSpotImages';
 
 export default function DiningCarousel({ sectionData, items }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -14,9 +13,7 @@ export default function DiningCarousel({ sectionData, items }) {
     title: item.title,
     tag: item.tag,
     desc: item.description || item.desc,
-    img:
-      diningImageForTitle(item.title, idx) ||
-      resolveImageUrl(item.image_url || item.img_url || item.img, "food", idx),
+    img: resolveImageUrl(item.image_url || item.img_url || item.img),
     link: item.link || '/food-zone'
   })) : [];
 

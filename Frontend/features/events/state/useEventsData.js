@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { loadEventsPage } from "../services/events.service";
 import { devConsoleError } from "@/core/utils/devLog";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import { MALL_PHOTOS } from "@/shared/config/mallPhotos";
 
 export function useEventsData() {
   const [eventData, setEventData] = useState(null);
@@ -47,70 +46,24 @@ export function useEventsData() {
   const hero = eventData?.hero || null;
   const highlights = eventData?.highlights || [];
   const featuredRaw = eventData?.featured || [];
-  const featuredFallback = [
-    {
-      id: "demo-celeb",
-      title: "Celebrity's Favorite",
-      tag: "Magneto · Raipur",
-      day: "01",
-      month: "JUN",
-      year: "2026",
-      time: "Evenings & appearances",
-      description:
-        "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.",
-      image_url: MALL_PHOTOS.atriumMultiHero,
-    },
-    {
-      id: "demo-fashion",
-      title: "Fashion Week at Magneto",
-      tag: "Style · Runway",
-      day: "15",
-      month: "AUG",
-      year: "2026",
-      time: "Evening showcases",
-      description:
-        "Designer previews and runway moments on the mall floor — where Raipur's fashion scene comes alive.",
-      image_url: MALL_PHOTOS.storesLifestyle,
-    },
-    {
-      id: "demo-live",
-      title: "Live at the Atrium",
-      tag: "Music · Culture",
-      day: "20",
-      month: "OCT",
-      year: "2026",
-      time: "Weekend performances",
-      description:
-        "Regional artists, live bands, and cultural acts beneath Magneto's multi-level atrium.",
-      image_url: MALL_PHOTOS.atriumMulti,
-    },
-  ];
-  const featuredSource = featuredRaw.length >= 2 ? featuredRaw : featuredFallback;
-  const featured = featuredSource.map((f, idx) => ({
-    ...f,
-    img_url: resolveImageUrl(f.img_url || f.image_url, "about", idx),
-    image_url: resolveImageUrl(f.img_url || f.image_url, "about", idx),
-  }));
-  const upcoming = (eventData?.upcoming || []).map((e, idx) => {
-    const title = (e.title || "").toLowerCase();
-    const seasonalFallback =
-      title.includes("atrium") || title.includes("décor") || title.includes("decor")
-        ? MALL_PHOTOS.atriumMultiHero
-        : null;
-    const resolved =
-      resolveImageUrl(e.img_url || e.image_url, "about", idx) || seasonalFallback;
+
+  const mapEventImages = (item) => {
+    const resolved = resolveImageUrl(item.img_url || item.image_url);
     return {
-      ...e,
+      ...item,
       img_url: resolved,
       image_url: resolved,
     };
-  });
+  };
+
+  const featured = featuredRaw.map(mapEventImages);
+  const upcoming = (eventData?.upcoming || []).map(mapEventImages);
 
   return {
     isLoading,
     hero,
     highlights,
     featured,
-    upcoming
+    upcoming,
   };
 }

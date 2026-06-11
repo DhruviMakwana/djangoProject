@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import EventEnquiryForm from "./EventEnquiryForm";
-import { MALL_PHOTOS } from "@/shared/config/mallPhotos";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import "@/styles/academia-public-pages.css";
 
 export default function EventEnquirePage() {
-  const { isLoading, upcoming } = useEventsData();
+  const { isLoading, upcoming, featured } = useEventsData();
+  const heroImage =
+    resolveImageUrl(featured[0]?.img_url || featured[0]?.image_url) ||
+    resolveImageUrl(upcoming[0]?.img_url || upcoming[0]?.image_url);
 
   if (isLoading) {
     return <BrandPageLoading label="Loading event enquiry" />;
@@ -43,10 +46,12 @@ export default function EventEnquirePage() {
               </li>
             </ul>
           </div>
-          <div className="events-enquire-hero__visual" aria-hidden="true">
-            <img src={MALL_PHOTOS.atriumMultiHero} alt="" loading="lazy" />
-            <div className="events-enquire-hero__visual-badge">Magneto Events</div>
-          </div>
+          {heroImage ? (
+            <div className="events-enquire-hero__visual" aria-hidden="true">
+              <img src={heroImage} alt="" loading="lazy" />
+              <div className="events-enquire-hero__visual-badge">Magneto Events</div>
+            </div>
+          ) : null}
         </div>
       </section>
 

@@ -11,7 +11,6 @@ import HomeBrandsHostSplit from "@/shared/components/HomeBrandsHostSplit";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { useHomeData } from "../state/useHomeData";
 import { resolveHref } from "@/shared/utils/resolveHref";
-import { PAGE_HERO_BANNERS } from "@/shared/config/pageHeroBanners";
 
 export default function HomePage() {
   const {
@@ -95,11 +94,7 @@ export default function HomePage() {
             )}
             <div className="hero-image-side hero-image-side--ppt-banner">
               <HeroImageSlider
-                images={
-                  heroBanners.length
-                    ? heroBanners
-                    : [PAGE_HERO_BANNERS.home]
-                }
+                images={heroBanners}
                 stats={heroSection}
                 stackedStats
               />

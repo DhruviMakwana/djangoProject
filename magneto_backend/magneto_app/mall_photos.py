@@ -29,7 +29,7 @@ CURATED_FILES = {
 }
 
 LOGO_SOURCE = r"C:\Users\user\Downloads\WhatsApp Image 2026-06-06 at 7.01.13 PM.jpeg"
-LOGO_PUBLIC = "/brand/avinash-magneto-logo.jpg"
+LOGO_PUBLIC = "/brand/avinash-magneto-logo.png"
 
 
 def mall_path(name):

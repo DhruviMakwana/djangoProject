@@ -14,7 +14,7 @@ export default function HomeBrandsHostSplit({
   if (!section || !brands.length) return null;
 
   const brand = brands[activeIndex] || brands[0];
-  const img = resolveImageUrl(brand.img_url || brand.image_url, "store", activeIndex);
+  const img = resolveImageUrl(brand.img_url || brand.image_url);
 
   return (
     <section className="brands-host-split-section" aria-label="World-class brands at Magneto">

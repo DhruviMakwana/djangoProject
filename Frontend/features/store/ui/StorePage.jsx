@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { useStoreData } from "../state/useStoreData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import { resolveStoreBrandLogo } from "@/shared/config/storeBrandLogos";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import StoreBrandBanner from "@/shared/components/StoreBrandBanner";
 import {
@@ -27,12 +26,7 @@ export default function StorePage() {
   const brandLogo = (brand) => {
     if (brokenImages[`logo-${brand.id}`]) return null;
 
-    const manifestLogo = resolveStoreBrandLogo(brand.name);
-    if (manifestLogo) {
-      return resolveImageUrl(manifestLogo, "store", brand.id) || manifestLogo;
-    }
-
-    return null;
+    return resolveImageUrl(brand.image) || null;
   };
 
   const filtered = useMemo(() => {

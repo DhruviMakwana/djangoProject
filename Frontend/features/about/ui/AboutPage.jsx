@@ -18,7 +18,7 @@ export default function AboutPage() {
     return (gallery || [])
       .map((g, idx) => ({
         ...g,
-        src: resolveImageUrl(g.img_url || g.image_url, "about", idx),
+        src: resolveImageUrl(g.img_url || g.image_url),
       }))
       .filter((g) => {
         if (!g.src || seen.has(g.src)) return false;
@@ -70,7 +70,7 @@ export default function AboutPage() {
         />
       ) : (
         <section className="about-hero" aria-label="About Magneto Mall">
-          <HeroBackdrop hero={heroData} pageId="about" className="about-hero-bg" />
+          <HeroBackdrop hero={heroData} className="about-hero-bg" />
           <div className="about-hero-scrim" aria-hidden="true" />
           <div className="about-hero-mesh" aria-hidden="true" />
           <div className="about-hero-inner">
@@ -128,12 +128,7 @@ export default function AboutPage() {
                   </div>
                   <figure className="about-split-figure">
                     <div className="about-split-frame">
-                      <GalleryImage
-                        src={s.img_url || s.image_url}
-                        pool="about"
-                        index={idx}
-                        alt={s.title}
-                      />
+                      <GalleryImage src={s.img_url || s.image_url} alt={s.title} />
                     </div>
                   </figure>
                 </>
@@ -141,12 +136,7 @@ export default function AboutPage() {
                 <>
                   <figure className="about-split-figure">
                     <div className="about-split-frame">
-                      <GalleryImage
-                        src={s.img_url || s.image_url}
-                        pool="about"
-                        index={idx}
-                        alt={s.title}
-                      />
+                      <GalleryImage src={s.img_url || s.image_url} alt={s.title} />
                     </div>
                   </figure>
                   <div className="about-split-copy">
@@ -164,11 +154,7 @@ export default function AboutPage() {
 
       {strip && (
         <section className="about-strip about-io" aria-label="The Magneto experience">
-          <div
-            className="about-strip-bg"
-            aria-hidden="true"
-            style={{ backgroundImage: 'url("/images/mall/atrium-multilevel-hero.jpg")' }}
-          />
+          <div className="about-strip-bg" aria-hidden="true" />
           <div className="about-strip-scrim" aria-hidden="true" />
           <div className="about-container about-strip-inner">
             <span className="about-kicker about-kicker--light">{strip.kicker}</span>
@@ -193,7 +179,6 @@ export default function AboutPage() {
                 <AboutPillarCard
                   key={p.id || idx}
                   image={p.img_url || p.image_url || p.image}
-                  imageIndex={idx}
                   title={p.title}
                   description={p.text}
                   icon={p.icon}

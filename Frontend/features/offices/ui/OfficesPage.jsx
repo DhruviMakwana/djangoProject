@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useOfficesData } from "../state/useOfficesData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import { pickGalleryImage } from "@/shared/config/galleryImages";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import ContentOverBanner from "@/shared/components/ContentOverBanner";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
@@ -56,7 +55,7 @@ export default function OfficesPage() {
     title: sp.title,
     para1: sp.para1,
     para2: sp.para2,
-    image: resolveImageUrl(sp.img_url || sp.image_url, "offices", idx) || pickGalleryImage("offices", idx),
+    image: resolveImageUrl(sp.img_url || sp.image_url),
     is_reverse: sp.is_reverse
   })) : [];
   const displayOperationsHeader = operationsHeader;
@@ -65,7 +64,7 @@ export default function OfficesPage() {
   const displaySuites = suites ? suites.map((s, idx) => ({
     title: s.title,
     text: s.text,
-    image: resolveImageUrl(s.img_url || s.image_url, "offices", idx) || pickGalleryImage("offices", idx + 1),
+    image: resolveImageUrl(s.img_url || s.image_url),
   })) : [];
   const displayCta = cta;
 

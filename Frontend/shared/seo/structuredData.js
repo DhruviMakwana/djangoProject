@@ -64,7 +64,7 @@ export function getSiteJsonLd() {
         "@id": `${SITE_URL}/#organization`,
         name: "Avinash Group",
         url: SITE_URL,
-        logo: absoluteUrl("/images/store-logos/magneto-the-mall.png"),
+        logo: absoluteUrl("/brand/avinash-magneto-logo.png"),
         parentOrganization: {
           "@type": "Organization",
           name: "Avinash Group",

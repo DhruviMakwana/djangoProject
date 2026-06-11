@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import { spotlightImageForEvent } from "@/shared/config/homeEventsSpotlight";
 
 const ROTATE_MS = 4500;
 
@@ -65,9 +64,7 @@ export default function HomeUpcomingEventsBanner({ events = [], lead = false }) 
     >
       <div className="home-upcoming-events-banner__stage">
         {slides.map((evt, idx) => {
-          const src =
-            spotlightImageForEvent(evt, idx) ||
-            resolveImageUrl(evt.img_url || evt.image_url, "about", idx);
+          const src = resolveImageUrl(evt.img_url || evt.image_url);
           return (
             <div
               key={evt.id || `banner-${idx}`}

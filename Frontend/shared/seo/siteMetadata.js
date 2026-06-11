@@ -6,7 +6,7 @@ export const SITE_LOCALE = "en_IN";
 export const SITE_DESCRIPTION =
   "Avinash Magneto The Mall on G.E. Road, Raipur — 120+ brands, food court, PVR Cinemas, events, and family entertainment. Open 11 AM – 10 PM daily.";
 
-export const DEFAULT_OG_IMAGE = "/images/official/store-shopping-banner.jpg";
+export const DEFAULT_OG_IMAGE = "/brand/avinash-magneto-logo.png";
 
 export const DEFAULT_KEYWORDS = [
   "Magneto The Mall",

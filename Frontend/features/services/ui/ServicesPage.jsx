@@ -6,6 +6,7 @@ import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import "@/styles/academia-public-pages.css";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import ServicesEnquiryForm from "./ServicesEnquiryForm";
 
 function resolveIconSrc(icon) {
   if (!icon) return null;
@@ -41,11 +42,7 @@ export default function ServicesPage() {
           <div
             className="services-hero-bg"
             aria-hidden="true"
-            style={
-              heroBgStyle(hero) || {
-                backgroundImage: 'url("/images/mall/corridor-crossword.jpg")',
-              }
-            }
+            style={heroBgStyle(hero)}
           />
           <div className="services-hero-scrim" aria-hidden="true" />
           <div className="services-hero-inner">
@@ -92,6 +89,8 @@ export default function ServicesPage() {
           );
         })}
       </section>
+
+      <ServicesEnquiryForm services={services} />
     </main>
   );
 }

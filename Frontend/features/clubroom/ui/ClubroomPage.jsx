@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { useClubroomData } from "../state/useClubroomData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import { clubroomImageForVenue } from "@/shared/config/clubroomVenueImages";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import ClubShowcaseCard from "./ClubShowcaseCard";
@@ -57,13 +56,13 @@ export default function ClubroomPage() {
     title: fn.title,
     tag: fn.tag,
     desc: fn.description,
-    image: clubroomImageForVenue(fn.title) || resolveImageUrl(fn.img_url, "clubroom", idx),
+    image: resolveImageUrl(fn.img_url || fn.image_url),
   })) : [];
   const displayHighlightsHeader = highlightsHeader;
   const displayHighlights = highlights ? highlights.map((h, idx) => ({
     title: h.title,
     text: h.text,
-    image: resolveImageUrl(h.img_url, "clubroom", idx + 1),
+    image: resolveImageUrl(h.img_url || h.image_url),
   })) : [];
   const displayVenueSections = venueSections ? venueSections.map(sec => ({
     id: sec.id,
@@ -75,7 +74,7 @@ export default function ClubroomPage() {
       name: v.name,
       vibe: v.vibe,
       desc: v.desc,
-      image: clubroomImageForVenue(v.name) || resolveImageUrl(v.img_url, "clubroom", vIdx + 4),
+      image: resolveImageUrl(v.img_url || v.image_url),
     }))
   })) : [];
   const displayCta = cta;

@@ -2738,9 +2738,8 @@ h6 {
 .about-strip-bg {
   position: absolute;
   inset: 0;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background:
+    linear-gradient(125deg, rgba(43, 57, 144, 0.92) 0%, rgba(127, 63, 152, 0.78) 55%, rgba(242, 101, 34, 0.35) 100%);
   transform: scale(1.02);
   transition: transform 12s ease-out;
 }

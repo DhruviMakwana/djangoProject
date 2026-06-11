@@ -1,16 +1,10 @@
 import GalleryImage from "@/shared/components/GalleryImage";
 
-export default function AboutPillarCard({ image, title, description, icon, iconFallback, imageIndex = 0 }) {
+export default function AboutPillarCard({ image, title, description, icon, iconFallback }) {
   return (
     <li className="about-lux-card about-io">
       <article className="about-lux-card__inner">
-        <GalleryImage
-          className="about-lux-card__img"
-          src={image}
-          pool="about"
-          index={imageIndex}
-          alt={title}
-        />
+        <GalleryImage className="about-lux-card__img" src={image} alt={title} />
         <div className="about-lux-card__scrim" aria-hidden="true" />
         <div className="about-lux-card__frame" aria-hidden="true" />
         {(icon || iconFallback) && (
