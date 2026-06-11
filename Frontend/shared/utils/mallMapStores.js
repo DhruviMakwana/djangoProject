@@ -19,7 +19,7 @@ export const MALL_MAP_FLOORS = [
     id: "ground",
     label: "Ground Floor",
     shortLabel: "GF",
-    subtitle: "Main entry · anchors · food court",
+    subtitle: "Main entry · anchors · food",
     accent: "#9d7c2a",
     isPrimary: true,
   },
@@ -27,7 +27,7 @@ export const MALL_MAP_FLOORS = [
     id: "first",
     label: "First Floor",
     shortLabel: "1F",
-    subtitle: "Fashion · lifestyle · sportswear",
+    subtitle: "Fashion · lifestyle · sports",
     accent: "#7a6230",
     isPrimary: false,
   },
@@ -81,7 +81,7 @@ function buildFloorStores(floorId, rows, blocks) {
 }
 
 const GROUND = [
-  ["Reliance Smart", "Hypermarket", "bag", "Everyday essentials, groceries, and home picks under one roof.", { x: 20, y: 16, zone: "retail", popular: true }],
+  ["Reliance Smart", "Supermarket", "bag", "Everyday essentials, groceries, and home picks under one roof.", { x: 20, y: 16, zone: "retail", popular: true }],
   ["Starbucks Reserve", "Café", "coffee", "Signature roasts, reserve brew bar, and a calm lounge setting.", { x: 50, y: 40, zone: "atrium", popular: true }],
   ["Zudio", "Fashion", "bag", "Trend-led apparel and accessories at sharp prices for the whole family.", { x: 12, y: 36, zone: "retail" }],
   ["MAC Cosmetics", "Beauty", "sparkle", "Pro makeup artistry, cult classics, and limited-edition drops.", { x: 78, y: 22, zone: "beauty" }],

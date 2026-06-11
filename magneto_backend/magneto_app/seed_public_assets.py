@@ -6,13 +6,14 @@ Frontend/public/images/ppt and are copied into media/uploads/ with stable paths.
 """
 from magneto_app.models import (
     AboutHero,
+    AboutSplitSection,
     ContactHero,
     FeaturedEvent,
     FoodZoneHero,
     StoreHero,
     UpcomingEvent,
 )
-from magneto_app.mall_photos import HOME_HERO_1
+from magneto_app.mall_photos import ATRIUM_MULTI, EXTERIOR, HOME_HERO_1
 from magneto_app.seed_utils import get_or_create_file
 
 PPT = "/images/ppt"
@@ -36,6 +37,11 @@ UPCOMING_EVENT_ASSETS = [
 ]
 
 FEATURED_EVENT_ASSET = f"{PPT}/slide13_2.jpg"
+
+ABOUT_SPLIT_ASSETS = [
+    (1, EXTERIOR, "split_1"),
+    (2, ATRIUM_MULTI, "split_2"),
+]
 
 
 def _copy(path, category, name):
@@ -67,6 +73,16 @@ def sync_public_assets(stdout, style):
         if media_path:
             featured.image_url = media_path
             featured.save(update_fields=["image_url"])
+            updated += 1
+
+    for order, public_path, dest_name in ABOUT_SPLIT_ASSETS:
+        split = AboutSplitSection.objects.filter(order=order).first()
+        if not split:
+            continue
+        media_path = _copy(public_path, "about", dest_name)
+        if media_path:
+            split.image_url = media_path
+            split.save(update_fields=["image_url"])
             updated += 1
 
     for title, public_path in UPCOMING_EVENT_ASSETS:

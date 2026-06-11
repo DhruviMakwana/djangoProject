@@ -19,9 +19,9 @@ body.light-mode, main.home-main.light-mode {
   --color-marquee-bg: rgba(255, 255, 255, 0.7);
   --color-dining-bg: #fbfbfb;
   --color-newsletter-bg: radial-gradient(circle at top left, rgba(242, 101, 34, 0.12), transparent 40%), linear-gradient(135deg, #fffdf8 0%, #ffffff 60%, #f7f0e3 100%);
-  --color-header-bg: rgba(255, 255, 255, 0.95);
+  --color-header-bg: #ffffff;
   --color-header-shadow: rgba(0, 0, 0, 0.07);
-  --color-mobile-nav-bg: rgba(255, 255, 255, 0.95);
+  --color-mobile-nav-bg: #ffffff;
   --color-footer-bg: #fbfbfb;
   --color-footer-bottom-bg: rgba(0, 0, 0, 0.02);
 }

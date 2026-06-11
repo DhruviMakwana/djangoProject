@@ -21,9 +21,12 @@
 
 .site-page-shell[data-brand-page="about"] .about-hero-bg {
   z-index: 0;
+  overflow: hidden;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
+  transform: scale(1.02);
+  filter: saturate(1.08) contrast(1.04);
 }
 
 .site-page-shell[data-brand-page="about"] .about-hero-scrim,
@@ -73,6 +76,24 @@
 .site-page-shell[data-brand-page="about"] .about-page-banner {
   margin-top: 0;
   padding-top: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: min(52vh, 520px);
+  max-height: min(72vh, 680px);
+  overflow: hidden;
+  background: #1e2a5e;
+}
+
+.site-page-shell[data-brand-page="about"] .about-page-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center;
 }
 
 .site-page-shell[data-brand-page="contact"] .contact-hero {
@@ -256,7 +277,11 @@
 
 .site-page-shell[data-brand-page="fun-games"] .fun-stats-strip {
   margin-top: 0;
-  padding: clamp(1.5rem, 3vw, 2.25rem) var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  border: none;
 }
 
 .site-page-shell[data-brand-page="fun-games"] .fun-intro,
@@ -264,35 +289,69 @@
   padding-top: calc(clamp(1.5rem, 3vw, 2.25rem) + clamp(0.75rem, 1.5vw, 1.25rem));
 }
 
+/* Three highlight cards — centered row (not left-aligned 4-col grid) */
 .site-page-shell[data-brand-page="fun-games"] .fun-stats-inner {
-  gap: clamp(0.85rem, 1.8vw, 1.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  width: 100%;
+  max-width: min(960px, 100%);
+  margin-inline: auto;
+  grid-template-columns: unset;
 }
 
 .site-page-shell[data-brand-page="fun-games"] .fun-stat-block.fun-stat-card {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 18px;
-  padding: clamp(1.1rem, 2vw, 1.5rem) clamp(0.85rem, 1.5vw, 1.1rem);
-  box-shadow: 0 14px 36px rgba(15, 20, 55, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  flex: 0 1 min(280px, 100%);
+  min-width: min(220px, calc(50% - 0.75rem));
+  background: #ffffff;
+  border: 1px solid rgba(43, 57, 144, 0.08);
+  border-radius: 22px;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem) clamp(1.25rem, 2vw, 1.5rem);
+  box-shadow:
+    0 22px 50px rgba(43, 57, 144, 0.14),
+    0 6px 16px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
+.site-page-shell[data-brand-page="fun-games"] .fun-stat-block.fun-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2b3990 0%, #f26522 50%, #00a9a6 100%);
+}
+
 .site-page-shell[data-brand-page="fun-games"] .fun-stat-block.fun-stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 42px rgba(15, 20, 55, 0.18);
+  transform: translateY(-4px);
+  box-shadow:
+    0 28px 56px rgba(43, 57, 144, 0.18),
+    0 10px 22px rgba(0, 0, 0, 0.08);
 }
 
 .site-page-shell[data-brand-page="fun-games"] .fun-stat-block.fun-stat-card strong {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff;
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990;
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  letter-spacing: -0.02em;
 }
 
 .site-page-shell[data-brand-page="fun-games"] .fun-stat-block.fun-stat-card span {
-  color: rgba(255, 255, 255, 0.9) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.9);
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294;
+  letter-spacing: 0.14em;
+}
+
+@media (max-width: 520px) {
+  .site-page-shell[data-brand-page="fun-games"] .fun-stat-block.fun-stat-card {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
 }
 
 /* Offices — image-only banner */

@@ -10,8 +10,12 @@ function resolvePptPublicPath(src) {
   if (base === "slide07_1") return "/images/ppt/slide07_1.png";
   if (base === "slide06_1") return "/images/ppt/slide06_1.jpg";
   if (base === "slide08_1") return "/images/ppt/slide08_1.jpg";
+  if (base === "slide08_2") return "/images/ppt/slide08_2.jpg";
   if (base === "slide09_1") return "/images/ppt/slide09_1.jpg";
+  if (base === "slide09_2") return "/images/ppt/slide09_2.jpg";
   if (base === "slide10_1") return "/images/ppt/slide10_1.jpg";
+  if (base === "slide10_2") return "/images/ppt/slide10_2.jpg";
+  if (base === "slide10_3") return "/images/ppt/slide10_3.jpg";
   if (base === "slide02_1") return "/images/ppt/slide02_1.jpg";
   const extMatch = String(src).match(/\.(jpe?g|png|webp)$/i);
   const ext = extMatch ? extMatch[0].toLowerCase() : ".png";
@@ -43,6 +47,23 @@ function looksBrokenPath(src) {
   return BROKEN_PATTERNS.some((p) => low.includes(p));
 }
 
+/** About splits were seeded from missing PPT slides — use mall photos instead. */
+function isStaleAboutPptRef(src) {
+  const low = String(src || "").toLowerCase();
+  return (
+    low.includes("/images/ppt/") ||
+    /slide\d+_\d+/.test(low) ||
+    low.includes("ppt_split")
+  );
+}
+
+function preferAboutMallImage(src, fallbackPool, fallbackIndex) {
+  if (fallbackPool !== "about" || !isStaleAboutPptRef(src)) {
+    return null;
+  }
+  return pickGalleryImage("about", fallbackIndex);
+}
+
 /**
  * Normalize CMS/API image paths for Next.js (media URL, relative, or public static).
  */
@@ -54,6 +75,10 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
   if (!trimmed) {
     return fallbackPool ? pickGalleryImage(fallbackPool, fallbackIndex) : null;
   }
+
+  const aboutMall = preferAboutMallImage(trimmed, fallbackPool, fallbackIndex);
+  if (aboutMall) return aboutMall;
+
   const apiOrigin = getDjangoPublicOrigin();
 
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
@@ -62,6 +87,8 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
     }
     try {
       const parsed = new URL(trimmed);
+      const aboutFromUrl = preferAboutMallImage(parsed.pathname, fallbackPool, fallbackIndex);
+      if (aboutFromUrl) return aboutFromUrl;
       const mediaPath = normalizeMediaBannerPath(parsed.pathname);
       if (mediaPath) return mediaPath;
     } catch {
@@ -71,6 +98,8 @@ export function resolveImageUrl(src, fallbackPool, fallbackIndex = 0) {
   }
 
   if (trimmed.startsWith("/media/")) {
+    const aboutFromMedia = preferAboutMallImage(trimmed, fallbackPool, fallbackIndex);
+    if (aboutFromMedia) return aboutFromMedia;
     return normalizeMediaBannerPath(trimmed) || trimmed;
   }
 

@@ -8,7 +8,14 @@ import re
 
 from django.core.management.base import BaseCommand
 
-from magneto_app.mall_photos import FUN_POOL, FUN_TIMEZONE, resolve_fun_photo, resolve_mall_food_photo
+from magneto_app.mall_photos import (
+    ATRIUM_PVR,
+    FOOD_COURT,
+    FUN_POOL,
+    FUN_TIMEZONE,
+    resolve_fun_photo,
+    resolve_mall_food_photo,
+)
 from magneto_app.seed_utils import get_or_create_file
 from magneto_app.models import (
     StoreBrand,
@@ -42,6 +49,39 @@ CLUB_GALLERY = [
     f"{OFFICIAL}/guestrooms-gallery-10.jpg",
     f"{OFFICIAL}/clubroom-banner.jpg",
 ]
+CLUBROOM_VENUE_PHOTOS = {
+    "guest room": CLUB_GALLERY[0],
+    "deluxe room": CLUB_GALLERY[1],
+    "executive suite": CLUB_GALLERY[2],
+    "10 downing street": FOOD_COURT,
+    "10 downing street pub": FOOD_COURT,
+    "pvr cinemas": ATRIUM_PVR,
+    "pvr": ATRIUM_PVR,
+    "hotel hyatt": f"{OFFICIAL}/clubroom-banner.jpg",
+}
+
+
+def clubroom_photo_for(name, fallback):
+    key = clean_name(name).lower()
+    return CLUBROOM_VENUE_PHOTOS.get(key, fallback)
+
+
+def mall_map_zone_for(name, category):
+    """Map tenant to mall-map filter zone (retail, food, gaming, beauty, services)."""
+    low_name = (name or "").lower()
+    low_cat = (category or "").lower()
+    if any(k in low_cat for k in ("food", "dining", "cafe", "restaurant", "nightlife", "pub")):
+        return "food"
+    if any(
+        k in low_name or k in low_cat
+        for k in ("pvr", "timezone", "jumpy", "doodle", "cinema", "entertainment", "games")
+    ):
+        return "gaming"
+    if any(k in low_cat for k in ("beauty", "spa", "wellness", "optical")):
+        return "beauty"
+    if any(k in low_cat for k in ("business", "office", "bank", "service")) or "offizo" in low_name:
+        return "services"
+    return "retail"
 STORE_GALLERY = [
     f"{OFFICIAL}/store-gallery-07.jpg",
     f"{OFFICIAL}/store-gallery-08.jpg",
@@ -215,7 +255,7 @@ def store_category(name):
     if any(k in low for k in ("crocs", "bata")):
         return "Footwear", "ground"
     if "bazaar" in low or "smart" in low:
-        return "Hypermarket", "ground"
+        return "Supermarket", "ground"
     if "downing" in low or "pub" in low:
         return "Dining & Nightlife", "ground"
     if "kid" in low or "klub" in low or "bonzai" in low:
@@ -276,7 +316,7 @@ def store_tagline(name, category):
         "Wellness": "Relax, recharge, and restore.",
         "Entertainment": "Unforgettable experiences await.",
         "Optical": "Clear vision. Sharp style.",
-        "Hypermarket": "Shop smart. Save more.",
+        "Supermarket": "Shop smart. Save more.",
         "Dining & Nightlife": "Flavours and evenings to remember.",
         "Business": "Work where Raipur shops and dines.",
     }
@@ -542,7 +582,11 @@ class Command(BaseCommand):
                 title=title,
                 tag=tag,
                 description=desc,
-                image_url=media(CLUB_GALLERY[(i - 1) % len(CLUB_GALLERY)], "clubroom", f"night_{i}"),
+                image_url=media(
+                    clubroom_photo_for(title, CLUB_GALLERY[(i - 1) % len(CLUB_GALLERY)]),
+                    "clubroom",
+                    f"night_{i}",
+                ),
                 order=i,
             )
 
@@ -586,7 +630,11 @@ class Command(BaseCommand):
                 name=name,
                 vibe=vibe,
                 desc=desc,
-                image_url=media(CLUB_GALLERY[(i + 1) % len(CLUB_GALLERY)], "clubroom_venue", f"guest_{i}"),
+                image_url=media(
+                    clubroom_photo_for(name, CLUB_GALLERY[(i + 1) % len(CLUB_GALLERY)]),
+                    "clubroom_venue",
+                    f"guest_{i}",
+                ),
                 order=i,
             )
 
@@ -606,7 +654,11 @@ class Command(BaseCommand):
                 name=name,
                 vibe=vibe,
                 desc=desc,
-                image_url=media(CLUB_GALLERY[(i + 3) % len(CLUB_GALLERY)], "clubroom_venue", f"venue_{i}"),
+                image_url=media(
+                    clubroom_photo_for(name, CLUB_GALLERY[(i + 3) % len(CLUB_GALLERY)]),
+                    "clubroom_venue",
+                    f"venue_{i}",
+                ),
                 order=i,
             )
 
@@ -630,6 +682,13 @@ class Command(BaseCommand):
                     continue
                 m_order += 1
                 cat, _ = store_category(clean)
+                zone = mall_map_zone_for(clean, cat)
+                icon = {
+                    "food": "utensils",
+                    "gaming": "game",
+                    "beauty": "spa",
+                    "services": "bank",
+                }.get(zone, "bag")
                 MallMapStore.objects.create(
                     id_code=f"{fid}-{m_order:03d}",
                     name=clean,
@@ -637,8 +696,8 @@ class Command(BaseCommand):
                     floor_id=fid,
                     block_index=block,
                     description=f"{clean} on {floor_label}, Magneto The Mall.",
-                    icon="bag",
-                    zone="food" if cat == "Food & Dining" else "retail",
+                    icon=icon,
+                    zone=zone,
                     popular=m_order <= 8,
                     order=m_order,
                 )

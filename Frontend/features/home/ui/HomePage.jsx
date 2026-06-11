@@ -6,6 +6,7 @@ import "@/styles/app.css";
 import DiningCarousel from "@/shared/components/DiningCarousel";
 import HeroImageSlider from "@/shared/components/HeroImageSlider";
 import HomeEventsCalendar from "@/shared/components/HomeEventsCalendar";
+import HomeUpcomingEventsBanner from "@/shared/components/HomeUpcomingEventsBanner";
 import HomeBrandsHostSplit from "@/shared/components/HomeBrandsHostSplit";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { useHomeData } from "../state/useHomeData";
@@ -57,7 +58,12 @@ export default function HomePage() {
         </button>
       </div>
 
-      {/* 1. HERO SPLIT SECTION */}
+      {/* 1. UPCOMING EVENTS — full-width banner at top */}
+      {upcomingEvents.length > 0 && (
+        <HomeUpcomingEventsBanner events={upcomingEvents} lead />
+      )}
+
+      {/* 2. HERO SPLIT SECTION */}
       {heroSection && (
         <section
           className={`hero-split${heroSection.show_banner_content === false ? " hero-split--image-only" : ""}`}
@@ -102,7 +108,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 2. EVENTS — editorial card grid (distinct from brand split) */}
+      {/* 3. WHAT'S ON AT MAGNETO — event card grid */}
       {upcomingEvents.length > 0 && (
         <HomeEventsCalendar
           events={upcomingEvents}
@@ -111,7 +117,7 @@ export default function HomePage() {
         />
       )}
 
-      {/* 3. WORLD-CLASS BRANDS — Palladium-style split host carousel */}
+      {/* 4. WORLD-CLASS BRANDS — Palladium-style split host carousel */}
       {iconicSection && iconicBrands.length > 0 && (
         <HomeBrandsHostSplit
           section={iconicSection}

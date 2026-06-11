@@ -1,10 +1,36 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import EventsFeaturedSpotlight from "./EventsFeaturedSpotlight";
+
+function normalizeHighlight(h) {
+  const blob = `${h.title || ""} ${h.cta || ""} ${h.eyebrow || ""}`.toLowerCase();
+  if (blob.includes("plan your event") || blob.includes("event enquiry") || blob.includes("event booking")) {
+    return { ...h, href: "/events/enquire", cta: h.cta || "Event booking enquiry" };
+  }
+  return h;
+}
+
+function EventsPromoCta({ href, children }) {
+  if (!href) return null;
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className="events-promo-cta">
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className="events-promo-cta">
+      {children}
+    </a>
+  );
+}
 
 export default function EventsPage() {
   const { isLoading, hero, highlights, featured, upcoming } = useEventsData();
@@ -14,6 +40,7 @@ export default function EventsPage() {
   }
 
   const imageOnly = hero && !showBannerContent(hero, false);
+  const promoHighlights = highlights.map(normalizeHighlight);
 
   return (
     <main className={`events-page${imageOnly ? " events-page--banner-only" : ""}`}>
@@ -43,27 +70,28 @@ export default function EventsPage() {
         </section>
       ) : null}
 
-      {highlights.length > 0 && (
+      {promoHighlights.length > 0 && (
         <section className="events-promo-strip events-io" aria-label="Magneto events ecosystem">
           <div className="events-container">
             <header className="events-promo-head">
-              <span className="events-kicker">Why Magneto</span>
-              <h2>Experiences that move Raipur</h2>
-              <p>Creator partnerships, digital reach, and in-mall activations — built for brands and families.</p>
+              <span className="events-kicker">What happens here</span>
+              <h2>Events at Magneto The Mall</h2>
+              <p>
+                Live celebrations, brand launches, and family activities inside the mall — not just shopping,
+                but experiences Raipur comes for.
+              </p>
             </header>
             <ul className="events-promo-grid">
-              {highlights.map((h, idx) => (
+              {promoHighlights.map((h, idx) => (
                 <li key={h.id || idx} className="events-promo-card">
                   <span className="events-promo-icon" aria-hidden="true">
-                    {idx === 0 ? "✦" : "◆"}
+                    {idx === 0 ? "✦" : idx === 1 ? "◆" : "★"}
                   </span>
                   <span className="events-promo-eyebrow">{h.eyebrow}</span>
                   <h3 className="events-promo-title">{h.title}</h3>
                   <p className="events-promo-sub">{h.subtitle}</p>
                   {h.cta && h.href ? (
-                    <a href={h.href} className="events-promo-cta">
-                      {h.cta}
-                    </a>
+                    <EventsPromoCta href={h.href}>{h.cta}</EventsPromoCta>
                   ) : null}
                 </li>
               ))}
@@ -75,35 +103,12 @@ export default function EventsPage() {
       <section className="events-body" aria-labelledby="events-featured-heading">
         <div className="events-container">
           <header className="events-section-head events-io" id="events-featured">
-            <span className="events-kicker">Headline calendar</span>
-            <h2 id="events-featured-heading">Featured events</h2>
-            <p>Reserved seating and hospitality add-ons for our signature evenings—book early as capacity is intentionally limited.</p>
+            <span className="events-kicker">Featured</span>
+            <h2 id="events-featured-heading">Signature mall moments</h2>
+            <p>Flagship appearances and anchor celebrations that draw crowds to Magneto throughout the year.</p>
           </header>
 
-          {featured.length > 0 && (
-            <ul className="events-featured-list">
-              {featured.map((f, i) => (
-                <li key={f.id || i} className={`events-feature-card events-io events-feature-card--${i === 0 ? "a" : "b"}`}>
-                  <div className="events-feature-media">
-                    <img src={f.img_url || f.image_url} alt="" width={1000} height={667} loading="lazy" />
-                    <div className="events-feature-date" aria-hidden="true">
-                      <span className="day">{f.day}</span>
-                      <span className="mon">{f.month}</span>
-                      <span className="year">{f.year}</span>
-                    </div>
-                  </div>
-                  <div className="events-feature-content">
-                    <span className="events-feature-tag">{f.tag}</span>
-                    <h3>{f.title}</h3>
-                    <p>{f.description}</p>
-                    <div className="events-feature-meta">
-                      <span>{f.time}</span>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+          {featured.length > 0 && <EventsFeaturedSpotlight featured={featured} />}
 
           {upcoming.length > 0 && (
             <>
@@ -141,6 +146,36 @@ export default function EventsPage() {
               </div>
             </>
           )}
+
+          <section
+            className="events-enquiry-promo events-io"
+            id="event-enquiry"
+            aria-labelledby="event-enquiry-heading"
+          >
+            <div className="events-enquiry-promo__card">
+              <div className="events-enquiry-promo__copy">
+                <span className="events-enquiry-promo__kicker">Book &amp; enquire</span>
+                <h2 id="event-enquiry-heading">Plan your event at Magneto</h2>
+                <p>
+                  Host exhibitions, brand evenings, and mall activations in Raipur&apos;s premier
+                  destination — our events team will match you with the right space and dates.
+                </p>
+                <ul className="events-enquiry-promo__list" aria-label="Event types">
+                  <li>Atrium exhibitions</li>
+                  <li>Brand launches</li>
+                  <li>Cultural programmes</li>
+                  <li>Seasonal décor</li>
+                </ul>
+              </div>
+              <div className="events-enquiry-promo__action">
+                <Link href="/events/enquire" className="events-enquiry-promo__btn">
+                  Start your enquiry
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <p className="events-enquiry-promo__note">We typically respond within 2 business days</p>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
     </main>

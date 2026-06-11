@@ -57,9 +57,19 @@ export default function MoviesPage() {
   const { hero, experiences, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
 
   const spotlight = useMemo(() => {
-    const spot = movies.find((m) => m.is_spotlight);
-    return spot ?? movies[0];
+    const pool = movies.filter((m) => m.category === "now-showing");
+    return pool.find((m) => m.is_spotlight) ?? pool[0];
   }, [movies]);
+
+  const nowShowingSection = useMemo(
+    () => categorySections.find((cat) => cat.slug === "now-showing"),
+    [categorySections]
+  );
+
+  const nowShowingMovies = useMemo(
+    () => movies.filter((m) => m.category === "now-showing"),
+    [movies]
+  );
 
   const marqueeItems = useMemo(() => {
     if (marquee?.text) {
@@ -72,12 +82,22 @@ export default function MoviesPage() {
   const bookLabel = cta?.btn_text || PVR_BOOK_LABEL;
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isLoading) return;
+
     const nodes = document.querySelectorAll(".movies-io");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       nodes.forEach((el) => el.classList.add("is-visible"));
       return;
     }
+
+    // Now-showing block is above the fold — show immediately (no scroll-reveal delay)
+    document
+      .querySelectorAll(
+        ".movies-spotlight, .movies-section-head, .movies-category-section, .movies-category-section .movie-card"
+      )
+      .forEach((el) => el.classList.add("is-visible"));
+
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -87,11 +107,13 @@ export default function MoviesPage() {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+      { rootMargin: "0px 0px -4% 0px", threshold: 0.02 }
     );
-    nodes.forEach((el) => obs.observe(el));
+    nodes.forEach((el) => {
+      if (!el.classList.contains("is-visible")) obs.observe(el);
+    });
     return () => obs.disconnect();
-  }, [isLoading]);
+  }, [isLoading, nowShowingMovies.length, spotlight?.id]);
 
   const imageOnly = hero && !showBannerContent(hero, true);
 
@@ -202,9 +224,9 @@ export default function MoviesPage() {
       <div className="movies-body" id="now-showing">
         <div className="movies-container brand-surface-panel">
           <header className="movies-section-head movies-io">
-            <span className="movies-kicker">Spotlight</span>
-            <h2>Director&apos;s pick - this week only</h2>
-            <p>A limited run with programme notes from our head programmer and a signature cocktail at the lounge.</p>
+            <span className="movies-kicker">PVR Magneto Mall</span>
+            <h2>Now showing</h2>
+            <p>Latest releases currently screening at PVR on the 2nd floor — book tickets on BookMyShow.</p>
           </header>
 
           {spotlight && (
@@ -220,7 +242,7 @@ export default function MoviesPage() {
                 <p className="movies-spotlight-meta">
                   <span>{spotlight.duration}</span>
                   <span className="movies-spotlight-dot" aria-hidden="true" />
-                  <span>Magneto Hall - Screen 1</span>
+                  <span>PVR Magneto Mall · 2nd Floor</span>
                 </p>
                 <p className="movies-spotlight-synopsis">{spotlight.synopsis}</p>
                 <div className="movies-cta-row">
@@ -238,30 +260,33 @@ export default function MoviesPage() {
           )}
         </div>
 
-        {categorySections.map((cat) => {
-          const list = movies.filter((m) => m.category === cat.slug);
-          return (
-            <section
-              key={cat.slug}
-              className={`movies-category-section movies-io${cat.useBand ? " movies-category-section--band" : ""}`}
-              id={`movies-${cat.slug}`}
-              aria-labelledby={`movies-${cat.slug}-heading`}
-            >
-              <div className="movies-container">
-                <header className="movies-category-head">
-                  <span className="movies-category-eyebrow">{cat.eyebrow}</span>
-                  <h2 id={`movies-${cat.slug}-heading`}>{cat.title}</h2>
-                  <p className="movies-category-lead">{cat.lead}</p>
-                </header>
-                <div className="movies-category-grid" role="list">
-                  {list.map((m) => (
-                    <MovieCardArticle key={`${cat.slug}-${m.id}`} m={m} spotlightId={spotlight?.id} />
-                  ))}
-                </div>
+        {nowShowingMovies.length > 0 && (
+          <section
+            className="movies-category-section movies-io"
+            id="movies-now-showing"
+            aria-labelledby="movies-now-showing-heading"
+          >
+            <div className="movies-container">
+              <header className="movies-category-head">
+                <span className="movies-category-eyebrow">
+                  {nowShowingSection?.eyebrow || "PVR Magneto Mall"}
+                </span>
+                <h2 id="movies-now-showing-heading">
+                  {nowShowingSection?.title || "Latest movies now running"}
+                </h2>
+                <p className="movies-category-lead">
+                  {nowShowingSection?.lead ||
+                    "Current releases on all PVR screens — book tickets on BookMyShow."}
+                </p>
+              </header>
+              <div className="movies-category-grid" role="list">
+                {nowShowingMovies.map((m) => (
+                  <MovieCardArticle key={`now-showing-${m.id}`} m={m} spotlightId={spotlight?.id} />
+                ))}
               </div>
-            </section>
-          );
-        })}
+            </div>
+          </section>
+        )}
 
         {marqueeItems.length > 0 && (
           <section className="movies-marquee movies-io" aria-label="Membership">

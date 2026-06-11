@@ -1,7 +1,5 @@
-"""Download movie posters into Frontend/public/images/movies/"""
+"""Download sharp movie posters (TMDB w780 + Bollywood Hungama) into public/images/movies/."""
 import os
-import re
-import time
 import urllib.request
 
 OUT = os.path.abspath(
@@ -9,63 +7,81 @@ OUT = os.path.abspath(
 )
 os.makedirs(OUT, exist_ok=True)
 
-DIRECT = {
-    "mufasa.jpg": "https://www.acmodasi.in/amdb/images/movie/k/y/mufasa-the-lion-king-2024-3SXWHj.jpg",
-    "pushpa2.jpg": "https://www.acmodasi.in/amdb/images/movie/0/2/pushpa-2-the-rule-2024-8irVw8.jpg",
-    "chhaava.jpg": "https://www.acmodasi.in/amdb/images/movie/0/5/chhaava-2025-7tAOrt.jpg",
-    "sonic3.jpg": "https://image.tmdb.org/t/p/w500/d8Ryb8AunYAuycVKDp5HpdWPKgC.jpg",
-    "skyforce.jpg": "https://stat1.bollywoodhungama.in/wp-content/uploads/2025/01/Sky-Force-3.jpg",
-    "deva.jpg": "https://stat4.bollywoodhungama.in/wp-content/uploads/2025/01/Deva-5.jpg",
+UA = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    "Referer": "https://www.bollywoodhungama.com/",
 }
 
-PAGES = {
-    "pushpa2.jpg": "https://www.acmodasi.in/amdb/movie/857598-pushpa-2-the-rule-2024/images",
-    "chhaava.jpg": "https://www.acmodasi.in/amdb/movie/1196943-chhaava-2025/images",
-    "sonic3.jpg": "https://www.acmodasi.in/amdb/movie/638058-sonic-the-hedgehog-3-2024/images",
-    "skyforce.jpg": "https://www.acmodasi.in/amdb/movie/1163196-sky-force-2025/images",
-    "deva.jpg": "https://www.acmodasi.in/amdb/movie/1369687-deva-2025/images",
+# TMDB poster_path at w780
+TMDB_W780 = {
+    "hai-jawani.jpg": "vmlJvz6qVzYgei2V74GvnmcuQfW.jpg",
+    "heman.jpg": "gUqv8mN7bGaBwa3qD1DK8BCo80G.jpg",
+    "krishnavataram.jpg": "3dQwU1FaH2VsYFA9U9Shamkr1a8.jpg",
+    "bhoot-bangla.jpg": "uU3NXe7QqjJNxVpYPdz8dscFWlj.jpg",
+    "obsession.jpg": "rKleYiEj4pFqxedTRWfujLooi84.jpg",
+    "bts-arirang.jpg": "tztql23n2UCoM76KyCSKoZxVUL1.jpg",
+}
+
+# Scraped from Bollywood Hungama photo / first-look pages
+BH_DIRECT = {
+    "peddi.jpg": "https://www.bollywoodhungama.com/wp-content/uploads/2026/06/Peddi-05.jpeg",
+    "chand-mera-dil.jpg": "https://stat1.bollywoodhungama.in/wp-content/uploads/2026/05/Chand-Mera-Dil-1.jpg",
+    "bandar.jpg": "https://stat4.bollywoodhungama.in/wp-content/uploads/2025/12/Bandar.jpeg",
+    "pati-patni-aur-woh.jpg": "https://stat4.bollywoodhungama.in/wp-content/uploads/2026/04/Pati-Patni-Aur-Woh-Do-2.jpg",
+    "mayaru-bhauji-2.jpg": "https://static.toiimg.com/thumb/msid-130988610,width-600,height-900,imgsize-151683/130988610.jpg",
+    "dilwala.jpg": "https://static.toiimg.com/thumb/msid-131608075,width-600,height-900,imgsize-472106/131608075.jpg",
 }
 
 
-def download(url, dest):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+def download(url, dest, min_size=5000):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=45) as resp:
         data = resp.read()
-    if len(data) < 3000:
+    if len(data) < min_size:
         raise ValueError(f"too small ({len(data)} bytes)")
     with open(dest, "wb") as f:
         f.write(data)
     return len(data)
 
 
-def scrape_first_jpg(page_url):
-    req = urllib.request.Request(page_url, headers={"User-Agent": "Mozilla/5.0"})
-    html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
-    matches = re.findall(r'href="(https://www\.acmodasi\.in/amdb/images/movie/[^"]+\.jpg)"', html)
-    if not matches:
-        matches = re.findall(r'(https://www\.acmodasi\.in/amdb/images/movie/[^"\s]+\.jpg)', html)
-    return matches[0] if matches else None
+def save(filename):
+    dest = os.path.join(OUT, filename)
+
+    path = TMDB_W780.get(filename)
+    if path:
+        try:
+            size = download(f"https://image.tmdb.org/t/p/w780/{path}", dest)
+            print(f"OK {filename} ({size}) tmdb-w780")
+            return
+        except Exception as exc:
+            print(f"tmdb fail {filename}: {exc}")
+
+    url = BH_DIRECT.get(filename)
+    if url:
+        try:
+            size = download(url, dest)
+            print(f"OK {filename} ({size}) bh")
+            return
+        except Exception as exc:
+            print(f"bh fail {filename}: {exc}")
+
+    print(f"MISS {filename}")
 
 
-for name, url in DIRECT.items():
-    dest = os.path.join(OUT, name)
-    try:
-        size = download(url, dest)
-        print(f"OK {name} ({size}) direct")
-        continue
-    except Exception as exc:
-        print(f"direct fail {name}: {exc}")
-
-    page = PAGES.get(name)
-    if not page:
-        continue
-    time.sleep(1.2)
-    try:
-        img_url = scrape_first_jpg(page)
-        if not img_url:
-            print(f"scrape miss {name}")
-            continue
-        size = download(img_url, dest)
-        print(f"OK {name} ({size}) scraped")
-    except Exception as exc:
-        print(f"scrape fail {name}: {exc}")
+if __name__ == "__main__":
+    for name in [
+        "hai-jawani.jpg",
+        "peddi.jpg",
+        "heman.jpg",
+        "bandar.jpg",
+        "pati-patni-aur-woh.jpg",
+        "krishnavataram.jpg",
+        "chand-mera-dil.jpg",
+        "bhoot-bangla.jpg",
+        "obsession.jpg",
+        "bts-arirang.jpg",
+        "mayaru-bhauji-2.jpg",
+        "dilwala.jpg",
+    ]:
+        save(name)

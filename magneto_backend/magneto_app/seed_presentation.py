@@ -11,7 +11,11 @@ from django.core.management.base import BaseCommand
 from django.utils import timezone
 
 from magneto_app.seed_utils import get_or_create_file
-from magneto_app.mall_photos import HOME_HERO_1 as MALL_EXTERIOR_HERO
+from magneto_app.mall_photos import (
+    ATRIUM_MULTI,
+    EXTERIOR,
+    HOME_HERO_1 as MALL_EXTERIOR_HERO,
+)
 from magneto_app.models import (
     HeroSectionHome,
     IconicBoutiqueSection,
@@ -279,7 +283,7 @@ class Command(BaseCommand):
                     "Magneto The Mall carries that same commitment—premium retail, thoughtful architecture, "
                     "and experiences designed for Raipur and the region."
                 ),
-                "image_url": ppt(3, 1),
+                "image_url": EXTERIOR,
                 "is_reverse": False,
                 "order": 1,
             },
@@ -294,13 +298,13 @@ class Command(BaseCommand):
                     "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen—"
                     "a destination that shapes culture as much as commerce."
                 ),
-                "image_url": ppt(4, 1),
+                "image_url": ATRIUM_MULTI,
                 "is_reverse": True,
                 "order": 2,
             },
         ]
         for s in splits:
-            s["image_url"] = media_path(s["image_url"], "about", f"ppt_split_{s['order']}")
+            s["image_url"] = media_path(s["image_url"], "about", f"split_{s['order']}")
             AboutSplitSection.objects.create(**s)
 
         strip = AboutStrip.objects.first()
@@ -395,8 +399,8 @@ class Command(BaseCommand):
             hero.eyebrow = "Events & activations"
             hero.title = "We build brands through experiences"
             hero.lead = (
-                "Powerful marketing, high-energy events, and a dynamic creator ecosystem—from seasonal festivals "
-                "to immersive atrium décor that transforms every month."
+                "Seasonal festivals, brand launches, live performances, and family activities inside "
+                "Magneto The Mall — Raipur's destination for shopping and celebrations."
             )
             hero.banner_image_url = event_banner
             hero.show_banner_content = False
@@ -408,8 +412,8 @@ class Command(BaseCommand):
                 eyebrow="Events & activations",
                 title="We build brands through experiences",
                 lead=(
-                    "Powerful marketing, high-energy events, and a dynamic creator ecosystem—from seasonal festivals "
-                    "to immersive atrium décor that transforms every month."
+                    "Seasonal festivals, brand launches, live performances, and family activities inside "
+                    "Magneto The Mall — Raipur's destination for shopping and celebrations."
                 ),
                 banner_image_url=event_banner,
                 show_banner_content=False,
@@ -418,22 +422,40 @@ class Command(BaseCommand):
         EventHighlight.objects.all().delete()
         highlights = [
             {
-                "eyebrow": "Influencer ecosystem",
-                "title": "Central India's creator network",
-                "subtitle": "Collaboration with top lifestyle and fashion influencers—250K+ followers, 80K avg reach per post.",
-                "cta": "Partner with us",
-                "href": "/contact",
+                "eyebrow": "Seasonal celebrations",
+                "title": "Festivals & themed weekends",
+                "subtitle": (
+                    "Diwali, Christmas, New Year, and summer holidays — the atrium transforms with décor, "
+                    "music, and family-friendly programmes across the mall."
+                ),
+                "cta": "See upcoming events",
+                "href": "#events-upcoming",
                 "image_url": ppt(12, 5),
                 "order": 1,
             },
             {
-                "eyebrow": "Heavy digital presence",
-                "title": "Data-driven social marketing",
-                "subtitle": "Avg. 150K views per reel—keeping Magneto at the centre of local conversation.",
-                "cta": "See our channels",
-                "href": "https://www.instagram.com/magnetothemall/",
+                "eyebrow": "Brand & store events",
+                "title": "Launches, pop-ups & activations",
+                "subtitle": (
+                    "New store openings, fashion showcases, product launches, and partner events on the "
+                    "mall floor — ideal for brands meeting Raipur shoppers in person."
+                ),
+                "cta": "Partner with us",
+                "href": "/contact",
                 "image_url": ppt(12, 6),
                 "order": 2,
+            },
+            {
+                "eyebrow": "Book & enquire",
+                "title": "Plan your event at Magneto",
+                "subtitle": (
+                    "Exhibitions, brand evenings, mall activations, and partner pop-ups — share your brief "
+                    "and our events team will follow up with dates and venue options."
+                ),
+                "cta": "Event booking enquiry",
+                "href": "/events/enquire",
+                "image_url": ppt(14, 2),
+                "order": 3,
             },
         ]
         for h in highlights:
@@ -441,15 +463,43 @@ class Command(BaseCommand):
             EventHighlight.objects.create(**h)
 
         FeaturedEvent.objects.all().delete()
-        FeaturedEvent.objects.create(
-            title="Celebrity's Favorite",
-            tag="Magneto · Raipur",
-            event_date=timezone.make_aware(datetime(2026, 6, 1, 18, 0)),
-            time="Evenings & appearances",
-            description="When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.",
-            image_url=media_path(ppt(13, 2), "event_featured", "ppt_celeb"),
-            order=1,
-        )
+        featured_seed = [
+            {
+                "title": "Celebrity's Favorite",
+                "tag": "Magneto · Raipur",
+                "event_date": timezone.make_aware(datetime(2026, 6, 1, 18, 0)),
+                "time": "Evenings & appearances",
+                "description": "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.",
+                "image_url": media_path(ppt(13, 2), "event_featured", "ppt_celeb"),
+                "order": 1,
+            },
+            {
+                "title": "Fashion Week at Magneto",
+                "tag": "Style · Runway",
+                "event_date": timezone.make_aware(datetime(2026, 8, 15, 19, 0)),
+                "time": "Evening showcases",
+                "description": (
+                    "Designer previews and runway moments on the mall floor — where Raipur's "
+                    "fashion scene comes alive under the atrium lights."
+                ),
+                "image_url": media_path(ppt(15, 3), "event_featured", "ppt_fashion"),
+                "order": 2,
+            },
+            {
+                "title": "Live at the Atrium",
+                "tag": "Music · Culture",
+                "event_date": timezone.make_aware(datetime(2026, 10, 20, 18, 30)),
+                "time": "Weekend performances",
+                "description": (
+                    "Regional artists, live bands, and cultural acts beneath Magneto's multi-level "
+                    "atrium — programming that fills every level with energy."
+                ),
+                "image_url": media_path("/images/mall/atrium-multilevel-hero.jpg", "event_featured", "atrium_live"),
+                "order": 3,
+            },
+        ]
+        for row in featured_seed:
+            FeaturedEvent.objects.create(**row)
 
         UpcomingEvent.objects.all().delete()
         upcoming = [

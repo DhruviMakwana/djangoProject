@@ -72,7 +72,7 @@ export default function FunGamesPage() {
       ) : null}
 
       {stats && stats.length > 0 && (
-        <section className="fun-stats-strip" aria-label="Fun and Games at a glance">
+        <section className="fun-stats-strip fun-stats-showcase" aria-label="Fun and Games at a glance">
           <ul className="fun-stats-inner">
             {stats.map((s) => (
               <li key={s.label} className="fun-stat-block fun-stat-card">
@@ -107,11 +107,6 @@ export default function FunGamesPage() {
                 <span className="fun-perk-icon" aria-hidden="true">🎉</span>
                 <h3>Parties &amp; groups</h3>
                 <p>Birthday bashes, school outings, and family weekends with dedicated party lanes.</p>
-              </li>
-              <li className="fun-perk-card">
-                <span className="fun-perk-icon" aria-hidden="true">📍</span>
-                <h3>Easy to find</h3>
-                <p>Enter via Grand Plaza escalators or the east parking bridge — strollers welcome.</p>
               </li>
             </ul>
           </div>

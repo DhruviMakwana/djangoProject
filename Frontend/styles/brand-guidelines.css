@@ -226,6 +226,12 @@ body.light-mode .site-page-shell .newsletter-title {
 }
 
 /* Header & footer — always light surface, navy type (PDF) */
+.header-glass {
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 .header-glass,
 .header-glass .nav-left a,
 .header-glass .nav-right a,

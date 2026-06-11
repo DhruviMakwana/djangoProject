@@ -11,7 +11,7 @@ export default function PageImageBanner({
   className,
   srHeading,
 }) {
-  const src = resolveHeroBannerUrl(hero);
+  const src = resolveHeroBannerUrl(hero, pageId);
   const bannerClass = className || `${pageId}-page-banner`;
 
   if (!src) return null;

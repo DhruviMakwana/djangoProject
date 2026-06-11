@@ -101,8 +101,19 @@ class Command(BaseCommand):
             h.image_url = media(club_pool[(i + 1) % len(club_pool)], "clubroom_highlights", f"hl_{h.order}")
             h.save()
 
-        for i, item in enumerate(ClubroomVenueItem.objects.order_by("section__order", "order"), 0):
-            item.image_url = media(club_pool[(i + 2) % len(club_pool)], "clubroom_venue", f"venue_{item.order}_{item.section_id}")
+        from magneto_app.mall_photos import ATRIUM_PVR, FOOD_COURT
+
+        venue_photos = {
+            "10 downing street pub": FOOD_COURT,
+            "10 downing street": FOOD_COURT,
+            "pvr cinemas": ATRIUM_PVR,
+            "deluxe room": f"{official}/guestrooms-gallery-08.jpg",
+            "executive suite": f"{official}/guestrooms-gallery-09.jpg",
+        }
+        for item in ClubroomVenueItem.objects.order_by("section__order", "order"):
+            key = (item.name or "").strip().lower()
+            path = venue_photos.get(key, club_pool[item.order % len(club_pool)])
+            item.image_url = media(path, "clubroom_venue", f"venue_{item.order}_{item.section_id}")
             item.save()
 
         self.stdout.write(

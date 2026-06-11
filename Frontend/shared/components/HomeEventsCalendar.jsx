@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { MALL_PHOTOS } from "@/shared/config/mallPhotos";
-
 function eventImage(evt, idx) {
   const title = (evt.title || "").toLowerCase();
   const seasonal =

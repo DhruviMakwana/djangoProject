@@ -594,9 +594,13 @@ h6 {
 }
 
 .movies-exp-mark--dolby {
-  color: #fff;
-  background: linear-gradient(135deg, #2b3990 0%, #1a2560 100%);
-  font-size: 0.72rem;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 .movies-exp-mark--seat {
@@ -5275,6 +5279,8 @@ body.dark-mode .site-page-shell .home-main.dark-mode {
 @import "./brand-food-zone-page.css";
 @import "./brand-services-page.css";
 @import "./brand-home-events-banners.css";
+@import "./brand-events-enquiry.css";
+@import "./brand-events-spotlight.css";
 @import "./brand-home-page.css";
 @import "./brand-page-heroes.css";
 @import "./brand-privacy-page.css";

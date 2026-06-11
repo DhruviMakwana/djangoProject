@@ -47,7 +47,8 @@ body[data-brand-page] {
 .site-page-shell:has(.contact-hero),
 .site-page-shell:has(.services-hero),
 .site-page-shell:has(.movies-page.no-hero),
-.site-page-shell:has(.events-page.no-hero) {
+.site-page-shell:has(.events-page.no-hero),
+.site-page-shell:has(.events-enquire-page) {
   --site-shell-white-band: 0;
   padding-top: var(--site-header-offset);
 }

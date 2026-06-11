@@ -5,6 +5,12 @@ import { useFoodZoneData } from "../state/useFoodZoneData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import HeroImageBanner from "@/shared/components/HeroImageBanner";
+import {
+  isAllFilterActive,
+  isFilterActive,
+  matchesMultiFilter,
+  toggleMultiFilter,
+} from "@/shared/utils/multiFilter";
 
 // SVG icon helpers
 const ClockIcon = () => (
@@ -16,35 +22,33 @@ const MapPinIcon = () => (
 const BuildingIcon = () => (
   <svg viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 00-1-1h-2a1 1 0 00-1 1v5m4 0H9"/></svg>
 );
-const ChevronRightIcon = () => (
-  <svg viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
-);
-
 export default function FoodZonePage() {
   const { hero, restaurants, categories, cuisines, floors, isLoading } = useFoodZoneData();
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [activeCuisine, setActiveCuisine] = useState("All Cuisines");
-  const [activeFloor, setActiveFloor] = useState("All Floors");
+  const [selectedCategories, setSelectedCategories] = useState(() => new Set());
+  const [selectedCuisines, setSelectedCuisines] = useState(() => new Set());
+  const [selectedFloors, setSelectedFloors] = useState(() => new Set());
 
   const filtered = useMemo(() => {
     return restaurants.filter((r) => {
-      const catMatch = activeCategory === "All" || r.category === activeCategory;
-      const cuisineMatch = activeCuisine === "All Cuisines" || r.cuisine.includes(activeCuisine);
-      const floorMatch = activeFloor === "All Floors" || r.floor === activeFloor;
+      const catMatch = matchesMultiFilter(selectedCategories, r.category);
+      const cuisineMatch =
+        isAllFilterActive(selectedCuisines) ||
+        [...selectedCuisines].some((cuisine) => r.cuisine.includes(cuisine));
+      const floorMatch = matchesMultiFilter(selectedFloors, r.floor);
       return catMatch && cuisineMatch && floorMatch;
     });
-  }, [restaurants, activeCategory, activeCuisine, activeFloor]);
+  }, [restaurants, selectedCategories, selectedCuisines, selectedFloors]);
 
   const clearAll = () => {
-    setActiveCategory("All");
-    setActiveCuisine("All Cuisines");
-    setActiveFloor("All Floors");
+    setSelectedCategories(new Set());
+    setSelectedCuisines(new Set());
+    setSelectedFloors(new Set());
   };
 
   const hasFilters =
-    activeCategory !== "All" ||
-    activeCuisine !== "All Cuisines" ||
-    activeFloor !== "All Floors";
+    !isAllFilterActive(selectedCategories) ||
+    !isAllFilterActive(selectedCuisines) ||
+    !isAllFilterActive(selectedFloors);
 
   if (isLoading) {
     return <BrandPageLoading label="Loading food zone" />;
@@ -74,8 +78,10 @@ export default function FoodZonePage() {
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  className={`fz-filter-chip${activeCategory === cat ? " active" : ""}`}
-                  onClick={() => setActiveCategory(cat)}
+                  type="button"
+                  className={`fz-filter-chip${isFilterActive(selectedCategories, cat, "All") ? " active" : ""}`}
+                  aria-pressed={isFilterActive(selectedCategories, cat, "All")}
+                  onClick={() => toggleMultiFilter(cat, "All", setSelectedCategories)}
                 >
                   {cat}
                 </button>
@@ -90,8 +96,10 @@ export default function FoodZonePage() {
               {cuisines.map((c) => (
                 <button
                   key={c}
-                  className={`fz-filter-chip cuisine-chip${activeCuisine === c ? " active" : ""}`}
-                  onClick={() => setActiveCuisine(c)}
+                  type="button"
+                  className={`fz-filter-chip cuisine-chip${isFilterActive(selectedCuisines, c, "All Cuisines") ? " active" : ""}`}
+                  aria-pressed={isFilterActive(selectedCuisines, c, "All Cuisines")}
+                  onClick={() => toggleMultiFilter(c, "All Cuisines", setSelectedCuisines)}
                 >
                   {c}
                 </button>
@@ -106,8 +114,10 @@ export default function FoodZonePage() {
               {floors.map((f) => (
                 <button
                   key={f}
-                  className={`fz-filter-chip${activeFloor === f ? " active" : ""}`}
-                  onClick={() => setActiveFloor(f)}
+                  type="button"
+                  className={`fz-filter-chip${isFilterActive(selectedFloors, f, "All Floors") ? " active" : ""}`}
+                  aria-pressed={isFilterActive(selectedFloors, f, "All Floors")}
+                  onClick={() => toggleMultiFilter(f, "All Floors", setSelectedFloors)}
                 >
                   {f}
                 </button>
@@ -175,15 +185,6 @@ export default function FoodZonePage() {
                         <span>Magneto Mall, Raipur</span>
                       </div>
                     </div>
-                  </div>
-
-                  {/* Footer */}
-                  <div className="fz-card-footer">
-                    <a href="#" className="fz-reserve-btn">Reserve a Table</a>
-                    <a href="#" className="fz-map-btn">
-                      View on Map
-                      <ChevronRightIcon />
-                    </a>
                   </div>
                 </article>
               ))

@@ -9,6 +9,8 @@ import {
   MALL_MAP_FLOORS,
   getMallPathHintD,
 } from "@/shared/utils/mallMapStores";
+import MallMapSvgFloor from "./MallMapSvgFloor";
+import { storeMatchesMapFilters } from "@/shared/utils/mallMapFilters";
 import "@/styles/academia-public-pages.css";
 
 const EXIT_MS = 260;
@@ -114,6 +116,11 @@ export default function MallMapPage() {
   const floorMeta = useMemo(() => MALL_MAP_FLOORS.find((f) => f.id === floorId) ?? MALL_MAP_FLOORS[0], [floorId]);
 
   const stores = useMemo(() => storesByFloor[floorId] ?? [], [storesByFloor, floorId]);
+
+  const visibleStores = useMemo(
+    () => stores.filter((s) => storeMatchesMapFilters(s, activeCategory, query)),
+    [stores, activeCategory, query]
+  );
 
   const selectedStore = useMemo(
     () => {
@@ -292,7 +299,7 @@ export default function MallMapPage() {
                   key={cat.id || "all"}
                   type="button"
                   className={`mall-map-cat-pill${active ? " is-active" : ""}`}
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={() => setActiveCategory((cur) => (cur === cat.id ? null : cat.id))}
                 >
                   <span className="mall-map-cat-pill__icon">
                     <MallMapShopIcon type={cat.icon} />
@@ -349,7 +356,10 @@ export default function MallMapPage() {
             <div className="mall-map-meta">
               <span className="mall-map-meta__floor">{floorMeta.label}</span>
               <span className="mall-map-meta__count">
-                {`${stores.length} units`} · Scroll/pinch to zoom · Drag to pan
+                {activeCategory || query.trim()
+                  ? `${visibleStores.length} of ${stores.length} shown`
+                  : `${stores.length} units`}
+                {" · "}Scroll/pinch to zoom · Drag to pan
               </span>
             </div>
 
@@ -387,82 +397,17 @@ export default function MallMapPage() {
                           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                           style={{ pointerEvents: canvasVisible ? "auto" : "none" }}
                         >
-                          {activeFloorImage ? (
-                            <div className="relative w-[800px] aspect-[200/110] max-w-full max-h-[440px] flex items-center justify-center">
-                              <img
-                                src={activeFloorImage}
-                                alt={`${floorMeta.label} Floor Plan`}
-                                className="w-full h-full object-fill rounded-xl shadow-md border border-zinc-200/50 dark:border-zinc-800/50"
-                                draggable={false}
-                              />
-                              {/* Clickable Unit Overlay */}
-                              <svg 
-                                viewBox="0 0 200 110" 
-                                className="absolute inset-0 w-full h-full select-none pointer-events-auto"
-                              >
-                                {stores.map((s) => {
-                                  const isSelected = selectedId === s.id;
-                                  const matchesCategory = !activeCategory || s.zone === activeCategory || s.category.toLowerCase() === activeCategory.toLowerCase();
-                                  const matchesQuery = !query || s.name.toLowerCase().includes(query.toLowerCase().trim()) || s.category.toLowerCase().includes(query.toLowerCase().trim());
-                                  const isActive = matchesCategory && matchesQuery;
-
-                                  return (
-                                    <g 
-                                      key={s.id} 
-                                      onClick={() => handleSelectStore(s)} 
-                                      className="cursor-pointer"
-                                      style={{ opacity: isActive ? 1 : 0.15, transition: "opacity 0.25s ease" }}
-                                    >
-                                      <rect
-                                        x={s.block.x}
-                                        y={s.block.y}
-                                        width={s.block.w}
-                                        height={s.block.h}
-                                        fill={isSelected ? "rgba(157, 124, 42, 0.35)" : "rgba(157, 124, 42, 0.08)"}
-                                        stroke={isSelected ? "#f26522" : "rgba(242, 101, 34, 0.3)"}
-                                        strokeWidth="0.8"
-                                        className="transition-all duration-200 hover:fill-orange-500/15 hover:stroke-[#f26522]"
-                                      />
-                                      <text
-                                        x={s.cx}
-                                        y={s.cy}
-                                        textAnchor="middle"
-                                        dominantBaseline="middle"
-                                        fontSize={s.block.tier === "sm" ? "2.2" : "2.8"}
-                                        className="font-semibold select-none pointer-events-none"
-                                        style={{ fill: isSelected ? "#f26522" : "var(--color-text)" }}
-                                      >
-                                        {s.name.split(" ")[0]}
-                                      </text>
-                                    </g>
-                                  );
-                                })}
-                                
-                                {pathD && (
-                                  <motion.path
-                                    d={pathD}
-                                    fill="none"
-                                    stroke="#f26522"
-                                    strokeWidth="1.2"
-                                    strokeDasharray="3,3"
-                                    initial={{ pathLength: 0 }}
-                                    animate={{ pathLength: 1 }}
-                                    transition={{ duration: 0.6 }}
-                                  />
-                                )}
-                              </svg>
-                            </div>
-                          ) : (
-                            <div className="flex flex-col items-center justify-center text-center p-6 bg-zinc-55/30 dark:bg-zinc-900/40 rounded-2xl border-2 border-dashed border-zinc-200/80 dark:border-zinc-800/80 w-full h-[380px]">
-                              <svg className="w-10 h-10 text-zinc-400 dark:text-zinc-600 mb-2.5 animate-pulse" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                              </svg>
-                              <h4 className="text-xs font-extrabold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1">No Floor Plan Configured</h4>
-                              <p className="text-[10px] text-zinc-400 dark:text-zinc-500 max-w-[280px]">
-                                Ask the administrator to upload a floor plan image for {floorMeta.label} in the Django admin panel.
-                              </p>
-                            </div>
-                          )}
+                          <MallMapSvgFloor
+                            floorId={floorId}
+                            floorLabel={floorMeta.label}
+                            stores={stores}
+                            selectedId={selectedId}
+                            activeCategory={activeCategory}
+                            query={query}
+                            pathD={pathD}
+                            onSelectStore={handleSelectStore}
+                            backgroundImage={activeFloorImage || null}
+                          />
                         </motion.div>
                       </AnimatePresence>
                     </TransformComponent>
@@ -477,7 +422,7 @@ export default function MallMapPage() {
               {selectedStore ? (
                 <motion.div
                   key={selectedStore.id}
-                  className="mall-map-panel__inner flex flex-col h-full"
+                  className="mall-map-panel__inner"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
@@ -492,7 +437,7 @@ export default function MallMapPage() {
                     <span className="mall-map-panel__icon-wrap">
                       <MallMapShopIcon type={selectedStore.icon} />
                     </span>
-                    <h3 className="mall-map-panel__title text-zinc-800 dark:text-zinc-150">{selectedStore.name}</h3>
+                    <h3 className="mall-map-panel__title">{selectedStore.name}</h3>
                   </div>
 
                   <span className="mall-map-panel__floor">{floorMeta.label} · Unit {selectedStore.id.split('-')[1]}</span>

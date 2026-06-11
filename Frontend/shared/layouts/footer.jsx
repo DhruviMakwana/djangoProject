@@ -3,6 +3,12 @@
 
 import Link from "next/link";
 import { SITE_CONTACT } from "@/shared/config/siteContact";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  MapPinIcon,
+  YouTubeIcon,
+} from "@/shared/components/SocialMediaIcons";
 import styles from "@/styles/Footer.module.css";
 
 export default function Footer() {
@@ -35,42 +41,42 @@ export default function Footer() {
               <a href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>
             </p>
           </address>
-          <div className={styles["social-links"]}>
-            <a
-              href={SITE_CONTACT.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles["social-icon"]}
-              aria-label="Facebook"
-            >
-              <span>FB</span>
-            </a>
+          <div className={styles["social-links"]} aria-label="Follow Magneto The Mall">
             <a
               href={SITE_CONTACT.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles["social-icon"]}
+              className={`${styles["social-icon"]} ${styles["social-icon--insta"]}`}
               aria-label="Instagram"
             >
-              <span>IG</span>
+              <InstagramIcon />
+            </a>
+            <a
+              href={SITE_CONTACT.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles["social-icon"]} ${styles["social-icon--fb"]}`}
+              aria-label="Facebook"
+            >
+              <FacebookIcon />
             </a>
             <a
               href={SITE_CONTACT.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles["social-icon"]}
+              className={`${styles["social-icon"]} ${styles["social-icon--youtube"]}`}
               aria-label="YouTube"
             >
-              <span>YT</span>
+              <YouTubeIcon />
             </a>
             <a
               href={SITE_CONTACT.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles["social-icon"]}
+              className={`${styles["social-icon"]} ${styles["social-icon--map"]}`}
               aria-label="Google Maps"
             >
-              <span>Map</span>
+              <MapPinIcon />
             </a>
           </div>
         </div>

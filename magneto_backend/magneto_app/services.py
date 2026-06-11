@@ -60,7 +60,6 @@ from magneto_app.models import (
     ContactMarqueeItem,
     ContactStat,
     ContactReachInfo,
-    ContactDepartment,
     ContactBottomCta
 )
 from magneto_app.api.serializers import (
@@ -125,7 +124,6 @@ from magneto_app.api.serializers import (
     ContactMarqueeItemSerializer,
     ContactStatSerializer,
     ContactReachInfoSerializer,
-    ContactDepartmentSerializer,
     ContactBottomCtaSerializer
 )
 
@@ -329,7 +327,6 @@ def get_contact_page_data(request):
     marquee = ContactMarqueeItem.objects.all()
     stats = ContactStat.objects.all()
     reach_info = ContactReachInfo.objects.first()
-    departments = ContactDepartment.objects.all()
     bottom_cta = ContactBottomCta.objects.first()
 
     context = {'request': request}
@@ -339,7 +336,6 @@ def get_contact_page_data(request):
         "marquee": ContactMarqueeItemSerializer(marquee, many=True, context=context).data,
         "stats": ContactStatSerializer(stats, many=True, context=context).data,
         "reach_info": ContactReachInfoSerializer(reach_info, context=context).data if reach_info else None,
-        "departments": ContactDepartmentSerializer(departments, many=True, context=context).data,
         "bottom_cta": ContactBottomCtaSerializer(bottom_cta, context=context).data if bottom_cta else None,
     }
 

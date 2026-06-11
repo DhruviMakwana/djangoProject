@@ -72,6 +72,7 @@ export function storeImageForCategory(category, index = 0) {
     kids: 4,
     wellness: 1,
     entertainment: 0,
+    supermarket: 2,
     hypermarket: 2,
   };
   for (const [key, val] of Object.entries(offset)) {

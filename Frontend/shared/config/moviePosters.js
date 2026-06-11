@@ -1,11 +1,17 @@
-/** Local movie poster assets — always preferred over CMS/PPT paths */
+/** Local movie poster assets — PVR Magneto Mall / BookMyShow now showing */
 export const MOVIE_POSTER_BY_TITLE = {
-  Chhaava: "/images/movies/chhaava.jpg",
-  "Sky Force": "/images/movies/skyforce.jpg",
-  Deva: "/images/movies/deva.jpg",
-  "Mufasa: The Lion King": "/images/movies/mufasa.jpg",
-  "Pushpa 2: The Rule": "/images/movies/pushpa2.jpg",
-  "Sonic the Hedgehog 3": "/images/movies/sonic3.jpg",
+  "Hai Jawani Toh Ishq Hona Hai": "/images/movies/hai-jawani.jpg",
+  Peddi: "/images/movies/peddi.jpg",
+  "He-Man and The Masters of The Universe": "/images/movies/heman.jpg",
+  Bandar: "/images/movies/bandar.jpg",
+  "Pati Patni Aur Woh": "/images/movies/pati-patni-aur-woh.jpg",
+  Krishnavataram: "/images/movies/krishnavataram.jpg",
+  "Chand Mera Dil": "/images/movies/chand-mera-dil.jpg",
+  "Bhoot Bangla": "/images/movies/bhoot-bangla.jpg",
+  Obsession: "/images/movies/obsession.jpg",
+  "BTS World Tour 'Arirang' in Busan: Live Viewing": "/images/movies/bts-arirang.jpg",
+  "Mayaru Bhauji 2": "/images/movies/mayaru-bhauji-2.jpg",
+  Dilwala: "/images/movies/dilwala.jpg",
 };
 
 const BAD_POSTER_HINTS = [

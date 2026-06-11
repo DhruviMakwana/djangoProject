@@ -49,12 +49,18 @@ STORE_BANNER = f"{PPT}/slide08_1.jpg"
 OFFICIAL = "/images/official"
 
 MOVIE_POSTERS = {
-    "Chhaava": "/images/movies/chhaava.jpg",
-    "Sky Force": "/images/movies/skyforce.jpg",
-    "Deva": "/images/movies/deva.jpg",
-    "Mufasa: The Lion King": "/images/movies/mufasa.jpg",
-    "Pushpa 2: The Rule": "/images/movies/pushpa2.jpg",
-    "Sonic the Hedgehog 3": "/images/movies/sonic3.jpg",
+    "Hai Jawani Toh Ishq Hona Hai": "/images/movies/hai-jawani.jpg",
+    "Peddi": "/images/movies/peddi.jpg",
+    "He-Man and The Masters of The Universe": "/images/movies/heman.jpg",
+    "Bandar": "/images/movies/bandar.jpg",
+    "Pati Patni Aur Woh": "/images/movies/pati-patni-aur-woh.jpg",
+    "Krishnavataram": "/images/movies/krishnavataram.jpg",
+    "Chand Mera Dil": "/images/movies/chand-mera-dil.jpg",
+    "Bhoot Bangla": "/images/movies/bhoot-bangla.jpg",
+    "Obsession": "/images/movies/obsession.jpg",
+    "BTS World Tour 'Arirang' in Busan: Live Viewing": "/images/movies/bts-arirang.jpg",
+    "Mayaru Bhauji 2": "/images/movies/mayaru-bhauji-2.jpg",
+    "Dilwala": "/images/movies/dilwala.jpg",
 }
 
 STORE_BRANDS = [
@@ -238,7 +244,7 @@ def apply_official_cms(stdout, style):
         "stat3_num": "150+",
         "stat3_label": "Outlets",
         "banner_image_url": store_banner,
-        "show_banner_content": False,
+        "show_banner_content": True,
     }
     if sh:
         for key, value in store_fields.items():
@@ -343,37 +349,135 @@ def apply_official_cms(stdout, style):
         {
             "slug": "now-showing",
             "eyebrow": "PVR Magneto Mall",
-            "title": "Now Showing",
-            "lead": "Latest Bollywood and Hollywood releases on all four PVR screens.",
+            "title": "Latest movies now running",
+            "lead": "Current Bollywood and Hollywood releases on all four PVR screens — updated via BookMyShow.",
             "use_band": False,
             "order": 1,
-        },
-        {
-            "slug": "family",
-            "eyebrow": "Weekend favourites",
-            "title": "Family & Hindi Cinema",
-            "lead": "Matinee and evening shows perfect for families and groups.",
-            "use_band": True,
-            "order": 2,
-        },
-        {
-            "slug": "premium",
-            "eyebrow": "Premium experience",
-            "title": "Luxe & Recliner Shows",
-            "lead": "Recliner seating, Dolby sound, and a premium PVR experience.",
-            "use_band": False,
-            "order": 3,
         },
     ]:
         MovieCategorySection.objects.create(**section)
 
     for title, genre, rating, duration, category, img, order, spotlight in [
-        ("Chhaava", "Historical · Action · Drama", "UA", "2h 35m", "now-showing", MOVIE_POSTERS["Chhaava"], 1, True),
-        ("Sky Force", "Action · War · Drama", "UA", "2h 05m", "now-showing", MOVIE_POSTERS["Sky Force"], 2, False),
-        ("Deva", "Action · Thriller", "UA", "2h 28m", "now-showing", MOVIE_POSTERS["Deva"], 3, False),
-        ("Mufasa: The Lion King", "Animation · Adventure · Family", "U", "1h 58m", "family", MOVIE_POSTERS["Mufasa: The Lion King"], 4, False),
-        ("Pushpa 2: The Rule", "Action · Drama · Thriller", "UA", "3h 25m", "family", MOVIE_POSTERS["Pushpa 2: The Rule"], 5, False),
-        ("Sonic the Hedgehog 3", "Animation · Comedy · Adventure", "U", "1h 50m", "premium", MOVIE_POSTERS["Sonic the Hedgehog 3"], 6, False),
+        (
+            "Hai Jawani Toh Ishq Hona Hai",
+            "Romance · Comedy · Hindi",
+            "UA16+",
+            "2h 30m",
+            "now-showing",
+            MOVIE_POSTERS["Hai Jawani Toh Ishq Hona Hai"],
+            1,
+            True,
+        ),
+        (
+            "Peddi",
+            "Sports · Drama · Telugu · Hindi",
+            "UA16+",
+            "2h 20m",
+            "now-showing",
+            MOVIE_POSTERS["Peddi"],
+            2,
+            False,
+        ),
+        (
+            "He-Man and The Masters of The Universe",
+            "Action · Fantasy · English · Hindi",
+            "UA16+",
+            "2h 21m",
+            "now-showing",
+            MOVIE_POSTERS["He-Man and The Masters of The Universe"],
+            3,
+            False,
+        ),
+        (
+            "Bandar",
+            "Comedy · Drama · Hindi",
+            "A",
+            "2h 10m",
+            "now-showing",
+            MOVIE_POSTERS["Bandar"],
+            4,
+            False,
+        ),
+        (
+            "Pati Patni Aur Woh",
+            "Comedy · Romance · Hindi",
+            "UA16+",
+            "2h 05m",
+            "now-showing",
+            MOVIE_POSTERS["Pati Patni Aur Woh"],
+            5,
+            False,
+        ),
+        (
+            "Krishnavataram",
+            "Mythological · Drama · Hindi · Telugu",
+            "UA",
+            "2h 30m",
+            "now-showing",
+            MOVIE_POSTERS["Krishnavataram"],
+            6,
+            False,
+        ),
+        (
+            "Chand Mera Dil",
+            "Romance · Hindi",
+            "UA",
+            "2h 00m",
+            "now-showing",
+            MOVIE_POSTERS["Chand Mera Dil"],
+            7,
+            False,
+        ),
+        (
+            "Bhoot Bangla",
+            "Horror · Comedy · Hindi",
+            "UA",
+            "2h 15m",
+            "now-showing",
+            MOVIE_POSTERS["Bhoot Bangla"],
+            8,
+            False,
+        ),
+        (
+            "Obsession",
+            "Thriller · English",
+            "A",
+            "1h 45m",
+            "now-showing",
+            MOVIE_POSTERS["Obsession"],
+            9,
+            False,
+        ),
+        (
+            "BTS World Tour 'Arirang' in Busan: Live Viewing",
+            "Concert · Korean",
+            "UA13+",
+            "3h 00m",
+            "now-showing",
+            MOVIE_POSTERS["BTS World Tour 'Arirang' in Busan: Live Viewing"],
+            10,
+            False,
+        ),
+        (
+            "Mayaru Bhauji 2",
+            "Comedy · Chattisgarhi",
+            "UA13+",
+            "2h 10m",
+            "now-showing",
+            MOVIE_POSTERS["Mayaru Bhauji 2"],
+            11,
+            False,
+        ),
+        (
+            "Dilwala",
+            "Romance · Hindi",
+            "UA",
+            "2h 05m",
+            "now-showing",
+            MOVIE_POSTERS["Dilwala"],
+            12,
+            False,
+        ),
     ]:
         Movie.objects.create(
             title=title,
@@ -387,7 +491,7 @@ def apply_official_cms(stdout, style):
             is_spotlight=spotlight,
             order=order,
         )
-    stdout.write(style.SUCCESS("  Movies: 6 titles + PVR experience"))
+    stdout.write(style.SUCCESS("  Movies: 12 now-showing titles + PVR experience"))
 
     for exp_title, exp_text, exp_icon, exp_order in [
         (

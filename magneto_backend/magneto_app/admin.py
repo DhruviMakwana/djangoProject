@@ -1,3 +1,9 @@
+"""
+Django admin — only register models/fields that appear on the live site.
+
+If a model or field is not rendered on the frontend, comment out its @admin.register
+block (or exclude those fields) and note why, so editors are not misled.
+"""
 from django.contrib import admin
 from .models import BANNER_CONTENT_HELP
 from .models import (
@@ -65,7 +71,7 @@ from .models import (
     ContactMarqueeItem,
     ContactStat,
     ContactReachInfo,
-    ContactDepartment,
+    # ContactDepartment,  # not on frontend — admin block commented below
     ContactBottomCta,
     PrivacyPolicy,
     MallMapStore,
@@ -345,29 +351,48 @@ class OfficesCtaAdmin(admin.ModelAdmin):
     list_display = ['title', 'btn_text']
 
 
-# Store Page
+# Store Page — /store uses banner_image_url only (slider). Hero copy/stats are not rendered.
 @admin.register(StoreHero)
 class StoreHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'tagline', 'show_banner_content', 'stat1_num', 'stat2_num', 'stat3_num']
+    list_display = ['banner_image_url']
     fieldsets = (
-        BANNER_FIELDSET,
-        ("Hero copy", {"fields": ("tagline", "title", "description", "stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
+        (
+            "Banner (shown on site)",
+            {
+                "fields": ("banner_image_url",),
+                "description": "Only this image is used on the Store page slider (first slide).",
+            },
+        ),
+        # NOT on frontend — store page is banner-only; no text overlay:
+        # BANNER_FIELDSET,
+        # ("Hero copy", {"fields": ("tagline", "title", "description")}),
+        # ("Stats", {"fields": ("stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
     )
 
 
+# Store brands grid uses name, tagline, category, floor, size, order only.
 @admin.register(StoreBrand)
 class StoreBrandAdmin(admin.ModelAdmin):
-    list_display = ['name', 'category', 'floor', 'size', 'is_featured_slide', 'order']
-    list_editable = ['order', 'size', 'is_featured_slide']
+    list_display = ['name', 'category', 'floor', 'size', 'order']
+    list_editable = ['order', 'size']
     search_fields = ['name', 'category', 'floor']
+    fields = ('name', 'tagline', 'category', 'floor', 'size', 'order')
+    # NOT on frontend (logos from static manifest; banner slider is separate):
+    # image_url, is_featured_slide, slide_description, slide_category
 
 
-# Food Zone Page
+# Food Zone — frontend shows banner image only unless show_banner_content is checked.
 @admin.register(FoodZoneHero)
 class FoodZoneHeroAdmin(admin.ModelAdmin):
     list_display = ['title', 'tagline', 'show_banner_content', 'stat1_num', 'stat2_num', 'stat3_num']
     fieldsets = (
-        BANNER_FIELDSET,
+        (
+            BANNER_FIELDSET[0],
+            {
+                **BANNER_FIELDSET[1],
+                "description": BANNER_CONTENT_HELP + " Food Zone defaults to image-only banner on the site.",
+            },
+        ),
         ("Hero copy", {"fields": ("tagline", "title", "description", "image_url", "stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
     )
 
@@ -498,12 +523,12 @@ class ContactReachInfoAdmin(admin.ModelAdmin):
     list_display = ['reach_title', 'address', 'phone', 'email']
 
 
-# ContactDepartment — NOT used on frontend (Studios section removed from Contact page).
+# ContactDepartment — NOT on frontend (Studios section removed from Contact page).
 # @admin.register(ContactDepartment)
-class ContactDepartmentAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker', 'order', 'cta_text']
-    list_editable = ['order']
-    search_fields = ['title', 'kicker']
+# class ContactDepartmentAdmin(admin.ModelAdmin):
+#     list_display = ['title', 'kicker', 'order', 'cta_text']
+#     list_editable = ['order']
+#     search_fields = ['title', 'kicker']
 
 
 @admin.register(ContactBottomCta)

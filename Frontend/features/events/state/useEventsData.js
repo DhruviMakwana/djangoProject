@@ -46,7 +46,47 @@ export function useEventsData() {
 
   const hero = eventData?.hero || null;
   const highlights = eventData?.highlights || [];
-  const featured = (eventData?.featured || []).map((f, idx) => ({
+  const featuredRaw = eventData?.featured || [];
+  const featuredFallback = [
+    {
+      id: "demo-celeb",
+      title: "Celebrity's Favorite",
+      tag: "Magneto · Raipur",
+      day: "01",
+      month: "JUN",
+      year: "2026",
+      time: "Evenings & appearances",
+      description:
+        "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.",
+      image_url: MALL_PHOTOS.atriumMultiHero,
+    },
+    {
+      id: "demo-fashion",
+      title: "Fashion Week at Magneto",
+      tag: "Style · Runway",
+      day: "15",
+      month: "AUG",
+      year: "2026",
+      time: "Evening showcases",
+      description:
+        "Designer previews and runway moments on the mall floor — where Raipur's fashion scene comes alive.",
+      image_url: MALL_PHOTOS.storesLifestyle,
+    },
+    {
+      id: "demo-live",
+      title: "Live at the Atrium",
+      tag: "Music · Culture",
+      day: "20",
+      month: "OCT",
+      year: "2026",
+      time: "Weekend performances",
+      description:
+        "Regional artists, live bands, and cultural acts beneath Magneto's multi-level atrium.",
+      image_url: MALL_PHOTOS.atriumMulti,
+    },
+  ];
+  const featuredSource = featuredRaw.length >= 2 ? featuredRaw : featuredFallback;
+  const featured = featuredSource.map((f, idx) => ({
     ...f,
     img_url: resolveImageUrl(f.img_url || f.image_url, "about", idx),
     image_url: resolveImageUrl(f.img_url || f.image_url, "about", idx),

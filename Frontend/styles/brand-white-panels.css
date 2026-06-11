@@ -215,11 +215,23 @@
 }
 
 /* —— Movies experience grid cards (white tiles) —— */
-.site-page-shell .movies-experience-grid li,
 .site-page-shell .movies-experience-grid li h3,
 .site-page-shell .movies-experience-grid li p {
   color: #1e2a5e !important;
   -webkit-text-fill-color: #1e2a5e !important;
+}
+
+.site-page-shell .movies-experience-grid .movies-exp-mark,
+.site-page-shell .movies-experience-grid .movies-exp-mark--pvr,
+.site-page-shell .movies-experience-grid .movies-exp-mark--dolby,
+.site-page-shell .movies-experience-grid .movies-exp-mark--bms {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell .movies-experience-grid .movies-exp-mark--seat {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
 }
 
 .site-page-shell .movies-experience-grid li h3 {
@@ -300,20 +312,20 @@
   -webkit-text-fill-color: #5a6294 !important;
 }
 
-/* About — post-banner copy on gradient (white subtitles) */
+/* About — section copy on light panels */
 .site-page-shell[data-brand-page="about"] .about-split-copy h2,
 .site-page-shell[data-brand-page="about"] .about-section .about-block-head h2,
 .site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-head h2 {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
 }
 
 .site-page-shell[data-brand-page="about"] .about-split-copy p,
 .site-page-shell[data-brand-page="about"] .about-section .about-block-lead,
 .site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-lead,
 .site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-lead--on-light {
-  color: rgba(255, 255, 255, 0.9) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
 }
 
 /* About — Highlights pillar cards (white tiles, dark type) */

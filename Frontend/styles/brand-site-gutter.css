@@ -240,7 +240,7 @@
 }
 
 .site-page-shell[data-brand-page="home"] .home-events-calendar {
-  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x) !important;
+  padding: clamp(1rem, 2vw, 1.5rem) var(--site-gutter-x) clamp(2rem, 4vw, 3rem) !important;
 }
 
 .site-page-shell[data-brand-page="home"] .home-events-calendar__inner {

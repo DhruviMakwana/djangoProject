@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useClubroomData } from "../state/useClubroomData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { clubroomImageForVenue } from "@/shared/config/clubroomVenueImages";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import ClubShowcaseCard from "./ClubShowcaseCard";
@@ -56,7 +57,7 @@ export default function ClubroomPage() {
     title: fn.title,
     tag: fn.tag,
     desc: fn.description,
-    image: resolveImageUrl(fn.img_url, "clubroom", idx),
+    image: clubroomImageForVenue(fn.title) || resolveImageUrl(fn.img_url, "clubroom", idx),
   })) : [];
   const displayHighlightsHeader = highlightsHeader;
   const displayHighlights = highlights ? highlights.map((h, idx) => ({
@@ -74,7 +75,7 @@ export default function ClubroomPage() {
       name: v.name,
       vibe: v.vibe,
       desc: v.desc,
-      image: resolveImageUrl(v.img_url, "clubroom", vIdx + 4),
+      image: clubroomImageForVenue(v.name) || resolveImageUrl(v.img_url, "clubroom", vIdx + 4),
     }))
   })) : [];
   const displayCta = cta;
@@ -114,14 +115,6 @@ export default function ClubroomPage() {
             <p className="club-hero-lead">
               {displayHero.lead}
             </p>
-            <div className="club-hero-actions">
-              <a href={displayHero.btn1_link} className="club-btn club-btn--gold">
-                {displayHero.btn1_text}
-              </a>
-              <a href={displayHero.btn2_link} className="club-btn club-btn--outline">
-                {displayHero.btn2_text}
-              </a>
-            </div>
           </div>
         </section>
       ) : null}
@@ -163,7 +156,6 @@ export default function ClubroomPage() {
                   tag={f.tag}
                   title={f.title}
                   description={f.desc}
-                  ctaLabel="Enquire"
                 />
               ))}
             </ul>
@@ -189,7 +181,6 @@ export default function ClubroomPage() {
                   tag={displayHighlightsHeader?.kicker || "Included"}
                   title={h.title}
                   description={h.text}
-                  ctaLabel="Enquire"
                 />
               ))}
             </ul>
@@ -215,7 +206,6 @@ export default function ClubroomPage() {
                       tag={v.vibe}
                       title={v.name}
                       description={v.desc}
-                      ctaLabel="Book this room"
                     />
                   ))}
                 </ul>

@@ -5,7 +5,9 @@ import { useAboutData } from "../state/useAboutData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageImageBanner from "@/shared/components/PageImageBanner";
-import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import HeroBackdrop from "@/shared/components/HeroBackdrop";
+import GalleryImage from "@/shared/components/GalleryImage";
+import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import AboutPillarCard from "./AboutPillarCard";
 
 export default function AboutPage() {
@@ -53,38 +55,49 @@ export default function AboutPage() {
     return <BrandPageLoading label="Loading about" />;
   }
 
-  const imageOnly = hero && !showBannerContent(hero, true);
+  const heroData = hero || {};
+  const imageOnly = hero ? !showBannerContent(hero, true) : false;
 
   return (
     <main className={`about-page${imageOnly ? " about-page--banner-only" : ""}`}>
       {imageOnly ? (
         <PageImageBanner
           pageId="about"
-          hero={hero}
+          hero={heroData}
           className="about-page-banner page-image-banner"
-          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "About Magneto The Mall"}
+          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "About Magneto The Mall"}
           alt="About Magneto The Mall, Raipur"
         />
-      ) : hero ? (
+      ) : (
         <section className="about-hero" aria-label="About Magneto Mall">
-          <div className="about-hero-bg" aria-hidden="true" style={heroBgStyle(hero)} />
+          <HeroBackdrop hero={heroData} pageId="about" className="about-hero-bg" />
           <div className="about-hero-scrim" aria-hidden="true" />
           <div className="about-hero-mesh" aria-hidden="true" />
           <div className="about-hero-inner">
             <div className="about-hero-row">
-              <span className="about-hero-eyebrow">{hero.eyebrow}</span>
-              <span className="about-hero-pill">{hero.pill}</span>
+              {hero?.eyebrow ? <span className="about-hero-eyebrow">{hero.eyebrow}</span> : null}
+              {hero?.pill ? <span className="about-hero-pill">{hero.pill}</span> : null}
             </div>
-            <h1 className="about-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-            <p className="about-hero-lead">{hero.lead}</p>
+            <h1
+              className="about-hero-title"
+              dangerouslySetInnerHTML={{
+                __html:
+                  hero?.title ||
+                  'Pride of Raipur, <br /><span class="about-hero-accent">built on trust</span>',
+              }}
+            />
+            {hero?.lead ? <p className="about-hero-lead">{hero.lead}</p> : null}
             <div className="about-hero-actions">
-              <a href={hero.btn1_link || "/contact"} className="about-hero-btn about-hero-btn--primary">
-                {hero.btn1_text || "Contact us"}
+              <a
+                href={hero?.btn1_link || "/contact"}
+                className="about-hero-btn about-hero-btn--primary"
+              >
+                {hero?.btn1_text || "Contact us"}
               </a>
             </div>
           </div>
         </section>
-      ) : null}
+      )}
 
       {metrics && metrics.length > 0 && (
         <section className="about-metrics about-io" aria-label="Magneto in numbers">
@@ -115,7 +128,12 @@ export default function AboutPage() {
                   </div>
                   <figure className="about-split-figure">
                     <div className="about-split-frame">
-                      <img src={resolveImageUrl(s.img_url || s.image_url, "about", idx)} alt={s.title} loading="lazy" />
+                      <GalleryImage
+                        src={s.img_url || s.image_url}
+                        pool="about"
+                        index={idx}
+                        alt={s.title}
+                      />
                     </div>
                   </figure>
                 </>
@@ -123,7 +141,12 @@ export default function AboutPage() {
                 <>
                   <figure className="about-split-figure">
                     <div className="about-split-frame">
-                      <img src={resolveImageUrl(s.img_url || s.image_url, "about", idx)} alt={s.title} loading="lazy" />
+                      <GalleryImage
+                        src={s.img_url || s.image_url}
+                        pool="about"
+                        index={idx}
+                        alt={s.title}
+                      />
                     </div>
                   </figure>
                   <div className="about-split-copy">
@@ -169,7 +192,8 @@ export default function AboutPage() {
               {pillars.map((p, idx) => (
                 <AboutPillarCard
                   key={p.id || idx}
-                  image={resolveImageUrl(p.img_url || p.image_url || p.image, "about", idx)}
+                  image={p.img_url || p.image_url || p.image}
+                  imageIndex={idx}
                   title={p.title}
                   description={p.text}
                   icon={p.icon}

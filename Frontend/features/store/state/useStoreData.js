@@ -34,7 +34,7 @@ export function useStoreData() {
         id: b.id,
         name: b.name,
         tagline: b.tagline,
-        category: b.category,
+        category: b.category === "Hypermarket" ? "Supermarket" : b.category,
         floor: b.floor,
         image:
           resolveImageUrl(b.img_url || b.image_url, "store", idx) ||
@@ -42,28 +42,10 @@ export function useStoreData() {
           STORE_CARD_FALLBACK,
         size: b.size || "normal",
         order: b.order,
-        is_featured_slide: b.is_featured_slide,
-        slide_description: b.slide_description,
-        slide_category: b.slide_category
       }));
     }
     return [];
   }, [data]);
-
-  const heroSlides = useMemo(() => {
-    const featured = brands.filter(b => b.is_featured_slide);
-    if (featured.length > 0) {
-      return featured.map(b => ({
-        id: b.id,
-        name: b.name,
-        category: b.slide_category || b.category,
-        description: b.slide_description || b.tagline,
-        image: b.image,
-        floor: b.floor
-      }));
-    }
-    return [];
-  }, [brands]);
 
   const categories = useMemo(() => {
     const cats = new Set(brands.map(b => b.category).filter(Boolean));
@@ -78,7 +60,6 @@ export function useStoreData() {
   return {
     hero,
     brands,
-    heroSlides,
     categories,
     floors,
     isLoading

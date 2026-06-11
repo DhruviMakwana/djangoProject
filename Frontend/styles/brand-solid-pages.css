@@ -19,7 +19,7 @@ body[data-brand-page="home"] {
 
 .site-page-shell[data-brand-page="about"],
 body[data-brand-page="about"] {
-  --brand-page-background: var(--brand-surface-purple);
+  --brand-page-background: #faf8f5;
 }
 
 .site-page-shell[data-brand-page="events"],

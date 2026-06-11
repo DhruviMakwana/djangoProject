@@ -1,0 +1,340 @@
+/**
+ * Signature mall moments — cinematic spotlight slider (events page only)
+ */
+
+.events-signature-spotlight {
+  position: relative;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #0f1438 0%, #1a2050 48%, #12183f 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow:
+    0 32px 72px rgba(15, 20, 55, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.events-signature-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(242, 101, 34, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 10% 90%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.events-signature-spotlight__rim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 42px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+@media (min-width: 900px) {
+  .events-signature-spotlight__rim {
+    display: flex;
+  }
+
+  .events-signature-spotlight__stage {
+    margin-left: 42px;
+  }
+
+  .events-signature-spotlight__filmstrip {
+    margin-left: 42px;
+  }
+}
+
+.events-signature-spotlight__spine {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.85) !important;
+  -webkit-text-fill-color: rgba(212, 175, 55, 0.85) !important;
+}
+
+.events-signature-spotlight__stage {
+  position: relative;
+  z-index: 1;
+}
+
+.events-signature-spotlight__slide {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  min-height: 320px;
+}
+
+@media (min-width: 900px) {
+  .events-signature-spotlight__slide {
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 380px;
+  }
+}
+
+.events-signature-spotlight__visual {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.events-signature-spotlight__visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .events-signature-spotlight__visual {
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    min-height: 380px;
+  }
+
+  .events-signature-spotlight__visual img {
+    min-height: 380px;
+  }
+}
+
+.events-signature-spotlight__visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(15, 20, 56, 0.55) 100%);
+  pointer-events: none;
+}
+
+.events-signature-spotlight__date-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-align: center;
+  background: rgba(15, 20, 56, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.events-signature-spotlight__date-badge .day {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #ffffff !important;
+  line-height: 1;
+}
+
+.events-signature-spotlight__date-badge .mon,
+.events-signature-spotlight__date-badge .year {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4af37 !important;
+}
+
+.events-signature-spotlight__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  color: #ffffff;
+}
+
+.events-signature-spotlight__index {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.12) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.12) !important;
+  margin-bottom: 0.35rem;
+}
+
+.events-signature-spotlight__index-sep {
+  margin: 0 0.15em;
+  font-weight: 400;
+}
+
+.events-signature-spotlight__tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+  margin-bottom: 0.5rem;
+}
+
+.events-signature-spotlight__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.events-signature-spotlight__desc {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+  max-width: 28rem;
+}
+
+.events-signature-spotlight__time {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.events-signature-spotlight__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: transparent;
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.events-signature-spotlight__cta:hover {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #1a2050 !important;
+  -webkit-text-fill-color: #1a2050 !important;
+}
+
+.events-signature-spotlight__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(15, 20, 56, 0.75);
+  color: #ffffff !important;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+
+.events-signature-spotlight__nav:hover {
+  background: rgba(212, 175, 55, 0.9);
+  border-color: #d4af37;
+  color: #1a2050 !important;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.events-signature-spotlight__nav--prev {
+  left: 12px;
+}
+
+.events-signature-spotlight__nav--next {
+  right: 12px;
+}
+
+@media (min-width: 900px) {
+  .events-signature-spotlight__nav--prev {
+    left: auto;
+    right: calc(42% + 12px);
+  }
+
+  .events-signature-spotlight__nav--next {
+    right: 12px;
+  }
+}
+
+.events-signature-spotlight__filmstrip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.events-signature-spotlight__filmstrip::-webkit-scrollbar {
+  display: none;
+}
+
+.events-signature-spotlight__thumb {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.events-signature-spotlight__thumb.is-active {
+  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.events-signature-spotlight__thumb img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.events-signature-spotlight__thumb span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.85) !important;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Section head on orange events page — white type above spotlight */
+.site-page-shell[data-brand-page="events"] #events-featured .events-kicker,
+.site-page-shell[data-brand-page="events"] #events-featured h2,
+.site-page-shell[data-brand-page="events"] #events-featured p {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.site-page-shell[data-brand-page="events"] #events-featured p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+}

@@ -5,13 +5,19 @@ import { useStoreData } from "../state/useStoreData";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
 import { resolveStoreBrandLogo } from "@/shared/config/storeBrandLogos";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import HeroImageBanner from "@/shared/components/HeroImageBanner";
+import StoreBrandBanner from "@/shared/components/StoreBrandBanner";
+import {
+  isAllFilterActive,
+  isFilterActive,
+  matchesMultiFilter,
+  toggleMultiFilter,
+} from "@/shared/utils/multiFilter";
 import "@/styles/academia-public-pages.css";
 
 export default function StorePage() {
   const { hero, brands, categories, floors, isLoading } = useStoreData();
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [activeFloor, setActiveFloor] = useState("All Floors");
+  const [selectedCategories, setSelectedCategories] = useState(() => new Set());
+  const [selectedFloors, setSelectedFloors] = useState(() => new Set());
   const [brokenImages, setBrokenImages] = useState({});
 
   const markImageBroken = (id) => {
@@ -31,17 +37,17 @@ export default function StorePage() {
 
   const filtered = useMemo(() => {
     return brands.filter((b) => {
-      const catMatch = activeCategory === "All" || b.category === activeCategory;
-      const floorMatch = activeFloor === "All Floors" || b.floor === activeFloor;
+      const catMatch = matchesMultiFilter(selectedCategories, b.category);
+      const floorMatch = matchesMultiFilter(selectedFloors, b.floor);
       return catMatch && floorMatch;
     });
-  }, [brands, activeCategory, activeFloor]);
+  }, [brands, selectedCategories, selectedFloors]);
 
-  const hasFilters = activeCategory !== "All" || activeFloor !== "All Floors";
+  const hasFilters = !isAllFilterActive(selectedCategories) || !isAllFilterActive(selectedFloors);
 
   const clearAll = () => {
-    setActiveCategory("All");
-    setActiveFloor("All Floors");
+    setSelectedCategories(new Set());
+    setSelectedFloors(new Set());
   };
 
   const resolveCardClasses = (brand) => {
@@ -65,17 +71,11 @@ export default function StorePage() {
   }
 
   return (
-    <main className={`store-page ${!hero ? "no-hero" : " store-page--banner-only"}`}>
-      {hero ? (
-        <HeroImageBanner
-          pageId="store"
-          hero={hero}
-          className="store-hero-banner"
-          defaultShowContent={false}
-          srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
-          alt="Jewellery and luxury retail at Magneto The Mall, Raipur"
-        />
-      ) : null}
+    <main className="store-page store-page--banner-only">
+      <StoreBrandBanner
+        hero={hero}
+        srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
+      />
 
       <div className="store-body store-content-band">
         <aside className="store-sidebar">
@@ -85,8 +85,10 @@ export default function StorePage() {
               {categories.map((cat) => (
                 <button
                   key={cat}
-                  className={`st-filter-item${activeCategory === cat ? " active" : ""}`}
-                  onClick={() => setActiveCategory(cat)}
+                  type="button"
+                  className={`st-filter-item${isFilterActive(selectedCategories, cat, "All") ? " active" : ""}`}
+                  aria-pressed={isFilterActive(selectedCategories, cat, "All")}
+                  onClick={() => toggleMultiFilter(cat, "All", setSelectedCategories)}
                 >
                   <span className="st-filter-dot" />
                   {cat}
@@ -101,8 +103,10 @@ export default function StorePage() {
               {floors.map((f) => (
                 <button
                   key={f}
-                  className={`st-filter-item${activeFloor === f ? " active" : ""}`}
-                  onClick={() => setActiveFloor(f)}
+                  type="button"
+                  className={`st-filter-item${isFilterActive(selectedFloors, f, "All Floors") ? " active" : ""}`}
+                  aria-pressed={isFilterActive(selectedFloors, f, "All Floors")}
+                  onClick={() => toggleMultiFilter(f, "All Floors", setSelectedFloors)}
                 >
                   <span className="st-filter-dot" />
                   {f}

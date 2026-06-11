@@ -79,12 +79,21 @@ body.dark-mode .site-page-shell[data-brand-page="home"] .hero-split .hero-subtit
   color: #2b3990;
 }
 
-/* Hero banner image — stats overlay text white */
-.site-page-shell[data-brand-page="home"] .hero-showcase__statbar,
-.site-page-shell[data-brand-page="home"] .hero-showcase__stat strong,
-.site-page-shell[data-brand-page="home"] .hero-showcase__stat span {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+/* Hero banner — stats sit on white bar below image (readable navy text) */
+.site-page-shell[data-brand-page="home"] .hero-showcase__main--stacked .hero-showcase__statbar {
+  background: #f3f5fa;
+  border-top: 1px solid rgba(43, 57, 144, 0.12);
+  box-shadow: none;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-showcase__main--stacked .hero-showcase__stat strong {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-showcase__main--stacked .hero-showcase__stat span {
+  color: #5a6294 !important;
+  -webkit-text-fill-color: #5a6294 !important;
 }
 
 /* Events calendar */
@@ -124,6 +133,21 @@ body.dark-mode .site-page-shell[data-brand-page="home"] .hero-split .hero-subtit
 .site-page-shell[data-brand-page="home"] .brands-host-split-section__subtitle {
   color: #5a6294 !important;
   -webkit-text-fill-color: #5a6294 !important;
+}
+
+.site-page-shell[data-brand-page="home"] .brands-host-split__arrow {
+  border-color: rgba(43, 57, 144, 0.32) !important;
+  background: #ffffff !important;
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+  box-shadow: 0 4px 16px rgba(43, 57, 144, 0.14);
+}
+
+.site-page-shell[data-brand-page="home"] .brands-host-split__arrow:hover {
+  background: #2b3990 !important;
+  border-color: #2b3990 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
 /* Featured experiences — one column width, even gutters */

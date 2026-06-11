@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { loadMallMapPage } from "../services/mall-map.service";
 import { LAYOUTS_BY_FLOOR } from "@/shared/utils/mallMapLayouts";
 import { centerOf } from "@/shared/utils/mallMapBlocks";
+import { MALL_MAP_STORES_BY_FLOOR } from "@/shared/utils/mallMapStores";
 import { devConsoleError } from "@/core/utils/devLog";
 
 export function useMallMapData() {
@@ -39,7 +40,12 @@ export function useMallMapData() {
       });
   }, []);
 
+  const useDemoStores = allStores.length === 0;
   const storesByFloor = useMemo(() => {
+    if (useDemoStores) {
+      return MALL_MAP_STORES_BY_FLOOR;
+    }
+
     const map = {
       ground: [],
       first: [],
@@ -49,7 +55,6 @@ export function useMallMapData() {
 
     const TIERS = ["sm", "md", "lg", "xl"];
 
-    // Group backend stores by floor
     const grouped = allStores.reduce((acc, store) => {
       const fid = store.floor_id;
       if (acc[fid]) {
@@ -103,7 +108,7 @@ export function useMallMapData() {
     });
 
     return map;
-  }, [allStores]);
+  }, [allStores, useDemoStores]);
 
   const searchIndex = useMemo(() => {
     const list = [];
