@@ -47,8 +47,6 @@ from .models import (
     OfficesSplitSection,
     OfficesOperationsHeader,
     OfficesService,
-    OfficesInventoryHeader,
-    OfficesSuite,
     OfficesCta,
     StoreHero,
     StoreBrand,
@@ -256,7 +254,7 @@ class AboutCtaAdmin(admin.ModelAdmin):
     list_display = ['title', 'btn_text']
 
 
-# Clubroom Page
+# Office & Space (/clubroom) — club venues + offices sections
 @admin.register(ClubroomHero)
 class ClubroomHeroAdmin(admin.ModelAdmin):
     list_display = ['title_prefix', 'title_glow', 'show_banner_content', 'pill1', 'pill2']
@@ -311,13 +309,18 @@ class ClubroomCtaAdmin(admin.ModelAdmin):
     list_display = ['title', 'btn_text']
 
 
-# Offices Page
+# Offices — embedded on /clubroom#offices; hero image only on /clubroom/offices/enquire
 @admin.register(OfficesHero)
 class OfficesHeroAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker', 'show_banner_content']
+    list_display = ['banner_image_url']
     fieldsets = (
-        BANNER_FIELDSET,
-        ("Hero copy", {"fields": ("kicker", "title", "lead", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
+        (
+            "Enquiry page image",
+            {
+                "fields": ("banner_image_url",),
+                "description": "Side image on the office enquiry form. Main Office & Space content is edited under Clubroom / Offices models above.",
+            },
+        ),
     )
 
 

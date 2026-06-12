@@ -14,6 +14,9 @@ class MagnetoAppConfig(AppConfig):
             app_list = original_get_app_list(self_site, request, app_label)
             
             MODULE_MAPPING = {
+                # Shared banner slides (Store, Food Zone, Events, Fun & Games, Clubroom)
+                'PageBannerSlide': '0. Page Banner Slides',
+
                 # Home Page Module
                 'HeroSectionHome': '1. Home Page Module',
                 'IconicBoutiqueSection': '1. Home Page Module',
@@ -27,17 +30,17 @@ class MagnetoAppConfig(AppConfig):
                 'NewsletterMarqueeItem': '1. Home Page Module',
                 'NewsletterSubscriber': '1. Home Page Module',
                 'HomeEventsSection': '1. Home Page Module',
-                
+
                 # Events Page Module
                 'EventHero': '2. Events Page Module',
                 'EventHighlight': '2. Events Page Module',
                 'FeaturedEvent': '2. Events Page Module',
                 'UpcomingEvent': '2. Events Page Module',
-                
+
                 # Services Page Module
                 'ServiceHero': '3. Services Page Module',
                 'ServiceItem': '3. Services Page Module',
-                
+
                 # About Page Module
                 'AboutHero': '4. About Page Module',
                 'AboutMetric': '4. About Page Module',
@@ -46,72 +49,69 @@ class MagnetoAppConfig(AppConfig):
                 'AboutPillar': '4. About Page Module',
                 'AboutGalleryImage': '4. About Page Module',
                 'AboutCta': '4. About Page Module',
-                
-                # Clubroom Page Module
-                'ClubroomHero': '5. Clubroom Page Module',
-                'ClubroomMarqueeItem': '5. Clubroom Page Module',
-                'ClubroomFeaturedHeader': '5. Clubroom Page Module',
-                'ClubroomFeaturedNight': '5. Clubroom Page Module',
-                'ClubroomHighlightsHeader': '5. Clubroom Page Module',
-                'ClubroomHighlight': '5. Clubroom Page Module',
-                'ClubroomVenueSection': '5. Clubroom Page Module',
-                'ClubroomVenueItem': '5. Clubroom Page Module',
-                'ClubroomCta': '5. Clubroom Page Module',
-                
-                # Offices Page Module
-                'OfficesHero': '6. Offices Page Module',
-                'OfficesStat': '6. Offices Page Module',
-                'OfficesSplitSection': '6. Offices Page Module',
-                'OfficesOperationsHeader': '6. Offices Page Module',
-                'OfficesService': '6. Offices Page Module',
-                'OfficesInventoryHeader': '6. Offices Page Module',
-                'OfficesSuite': '6. Offices Page Module',
-                'OfficesCta': '6. Offices Page Module',
-                
-                # Store Page Module
-                'StoreHero': '7. Store Page Module',
-                'StoreBrand': '7. Store Page Module',
-                
-                # Food Zone Page Module
-                'FoodZoneHero': '8. Food Zone Page Module',
-                'FoodZoneRestaurant': '8. Food Zone Page Module',
-                
-                # Fun & Games Page Module
-                'FunGamesHero': '9. Fun & Games Page Module',
-                'FunGamesStat': '9. Fun & Games Page Module',
-                'FunGamesBanner': '9. Fun & Games Page Module',
-                'FunGamesFeature': '9. Fun & Games Page Module',
-                'FunGamesStory': '9. Fun & Games Page Module',
-                'FunGamesPass': '9. Fun & Games Page Module',
-                'FunGamesCta': '9. Fun & Games Page Module',
-                
-                # Movies Page Module
-                'MovieHero': '10. Movies Page Module',
-                'MovieExperience': '10. Movies Page Module',
-                'Movie': '10. Movies Page Module',
-                'MovieCategorySection': '10. Movies Page Module',
-                'MovieMarquee': '10. Movies Page Module',
-                'MovieCta': '10. Movies Page Module',
-                
-                # Contact Page Module
-                'ContactInquiry': '11. Contact Page Module',
-                'ContactHero': '11. Contact Page Module',
-                'ContactMarqueeItem': '11. Contact Page Module',
-                'ContactStat': '11. Contact Page Module',
-                'ContactReachInfo': '11. Contact Page Module',
-                'ContactDepartment': '11. Contact Page Module',
-                'ContactBottomCta': '11. Contact Page Module',
 
-                # PR & Media Module
-                'PrMediaHero': '14. PR & Media Module',
-                'PrMediaItem': '14. PR & Media Module',
+                # Office & Space (/clubroom) — club venues + embedded offices
+                'ClubroomHero': '5. Office & Space Module',
+                'ClubroomMarqueeItem': '5. Office & Space Module',
+                'ClubroomFeaturedHeader': '5. Office & Space Module',
+                'ClubroomFeaturedNight': '5. Office & Space Module',
+                'ClubroomHighlightsHeader': '5. Office & Space Module',
+                'ClubroomHighlight': '5. Office & Space Module',
+                'ClubroomVenueSection': '5. Office & Space Module',
+                'ClubroomVenueItem': '5. Office & Space Module',
+                'ClubroomCta': '5. Office & Space Module',
+                'OfficesHero': '5. Office & Space Module',
+                'OfficesStat': '5. Office & Space Module',
+                'OfficesSplitSection': '5. Office & Space Module',
+                'OfficesOperationsHeader': '5. Office & Space Module',
+                'OfficesService': '5. Office & Space Module',
+                'OfficesCta': '5. Office & Space Module',
+
+                # Store Page Module
+                'StoreHero': '6. Store Page Module',
+                'StoreBrand': '6. Store Page Module',
+
+                # Food Zone Page Module
+                'FoodZoneHero': '7. Food Zone Page Module',
+                'FoodZoneRestaurant': '7. Food Zone Page Module',
+
+                # Fun & Games Page Module
+                'FunGamesHero': '8. Fun & Games Page Module',
+                'FunGamesStat': '8. Fun & Games Page Module',
+                'FunGamesBanner': '8. Fun & Games Page Module',
+                'FunGamesFeature': '8. Fun & Games Page Module',
+                'FunGamesStory': '8. Fun & Games Page Module',
+                'FunGamesPass': '8. Fun & Games Page Module',
+                'FunGamesCta': '8. Fun & Games Page Module',
+
+                # Movies Page Module
+                'MovieHero': '9. Movies Page Module',
+                'MovieExperience': '9. Movies Page Module',
+                'Movie': '9. Movies Page Module',
+                'MovieCategorySection': '9. Movies Page Module',
+                'MovieMarquee': '9. Movies Page Module',
+                'MovieCta': '9. Movies Page Module',
+
+                # Contact page content (footer → Contact Us)
+                'ContactHero': '10. Contact Page Module',
+                'ContactMarqueeItem': '10. Contact Page Module',
+                'ContactStat': '10. Contact Page Module',
+                'ContactReachInfo': '10. Contact Page Module',
+                'ContactBottomCta': '10. Contact Page Module',
+
+                # Form submissions from site enquiry forms
+                'ContactInquiry': '11. Enquiry Submissions',
 
                 # Legal / Policy Module
                 'PrivacyPolicy': '12. Legal / Policy Module',
 
-                # Mall Map Module
+                # Mall Map Module (footer → Floor Map)
                 'MallMapStore': '13. Mall Map Module',
                 'FloorPlan': '13. Mall Map Module',
+
+                # PR & Media Module
+                'PrMediaHero': '14. PR & Media Module',
+                'PrMediaItem': '14. PR & Media Module',
             }
             
             virtual_apps = {}
@@ -161,8 +161,8 @@ class MagnetoAppConfig(AppConfig):
                             }
                         virtual_apps[app_label_orig]['models'].append(model)
             
-            new_app_list = list(virtual_apps.values())
-            
+            new_app_list = [app for app in virtual_apps.values() if app.get('models')]
+
             def sort_key(app):
                 lbl = app['app_label']
                 if lbl == 'auth':
