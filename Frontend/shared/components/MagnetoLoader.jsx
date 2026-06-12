@@ -1,10 +1,13 @@
 "use client";
 
-/** Magneto ribbon M mark only — crisp logo on white splash */
+import { BRAND_LOGO_MARK } from "@/shared/config/mallPhotos";
+
+/** Magneto ribbon M mark — crisp on white splash (2x asset, display-sized). */
 export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
   const isInline = variant === "inline";
   const isCompact = variant === "compact";
-  const size = isInline ? 72 : isCompact ? 120 : 160;
+  const displayHeight = isInline ? 72 : isCompact ? 120 : 160;
+  const displayWidth = Math.round(displayHeight * (337 / 320));
 
   return (
     <div
@@ -15,11 +18,11 @@ export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
     >
       <div className="magneto-loader__logo-stage">
         <img
-          src="/brand/logo-mark.png"
+          src={BRAND_LOGO_MARK}
           alt=""
           className="magneto-loader__logo magneto-loader__logo--mark"
-          width={size}
-          height={size}
+          width={displayWidth}
+          height={displayHeight}
           decoding="async"
         />
       </div>

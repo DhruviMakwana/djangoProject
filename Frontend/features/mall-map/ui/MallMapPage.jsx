@@ -81,35 +81,6 @@ export default function MallMapPage() {
   const [activeCategory, setActiveCategory] = useState(null);
   const swapTimer = useRef(null);
 
-  const [theme, setTheme] = useState("light");
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      setTheme(savedTheme);
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const nextTheme = prev === "light" ? "dark" : "light";
-      localStorage.setItem("theme", nextTheme);
-      return nextTheme;
-    });
-  };
-
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      if (theme === "dark") {
-        document.body.classList.remove("light-mode");
-        document.body.classList.add("dark-mode");
-      } else {
-        document.body.classList.remove("dark-mode");
-        document.body.classList.add("light-mode");
-      }
-    }
-  }, [theme]);
-
   const [query, setQuery] = useState("");
   const [resultsOpen, setResultsOpen] = useState(false);
 
@@ -212,17 +183,6 @@ export default function MallMapPage() {
 
   return (
     <main className="mall-map-page">
-      {/* THEME TOGGLE BUTTON */}
-      <div className="theme-toggle-wrapper">
-        <button 
-          className="theme-toggle-btn" 
-          onClick={toggleTheme} 
-          aria-label="Toggle dark/light theme"
-        >
-          {theme === 'light' ? '🌙' : '☀️'}
-        </button>
-      </div>
-
       <header className="mall-map-hero">
         <div className="mall-map-container mall-map-hero-inner">
           <p className="mall-map-kicker">Magneto · The Mall</p>

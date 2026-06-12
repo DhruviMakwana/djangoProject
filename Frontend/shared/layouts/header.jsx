@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import "@/styles/layout.css";
+import { BRAND_LOGO_WORDMARK } from "@/shared/config/mallPhotos";
 
 function isNavActive(pathname, href) {
   if (href === "/") return pathname === "/";
@@ -44,11 +45,11 @@ export default function Header() {
         <div className="nav-center">
           <a href="/" className="brand-lockup" aria-label="avinash Magneto Mall home">
             <img
-              src="/brand/logo-mark.png"
+              src={BRAND_LOGO_WORDMARK}
               alt="avinash Magneto Mall"
-              className="brand-lockup__logo brand-lockup__mark"
-              width={56}
-              height={56}
+              className="brand-lockup__logo brand-lockup__wordmark"
+              width={251}
+              height={52}
               decoding="async"
               fetchPriority="high"
             />

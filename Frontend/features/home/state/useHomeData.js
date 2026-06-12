@@ -71,35 +71,6 @@ export function useHomeData() {
   const [activeEventIndex, setActiveEventIndex] = useState(0);
   const [activeBrandIndex, setActiveBrandIndex] = useState(0);
 
-  const [theme, setTheme] = useState("light");
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      setTheme(savedTheme);
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const nextTheme = prev === "light" ? "dark" : "light";
-      localStorage.setItem("theme", nextTheme);
-      return nextTheme;
-    });
-  };
-
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      if (theme === "dark") {
-        document.body.classList.remove("light-mode");
-        document.body.classList.add("dark-mode");
-      } else {
-        document.body.classList.remove("dark-mode");
-        document.body.classList.add("light-mode");
-      }
-    }
-  }, [theme]);
-
   useEffect(() => {
     const count = Math.min(upcomingEvents.length, 4);
     if (!count) return;
@@ -142,7 +113,5 @@ export function useHomeData() {
     setActiveEventIndex,
     activeBrandIndex,
     setActiveBrandIndex,
-    theme,
-    toggleTheme
   };
 }

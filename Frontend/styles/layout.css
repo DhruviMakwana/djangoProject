@@ -141,20 +141,32 @@
 }
 
 .brand-lockup__logo,
-.brand-lockup__mark {
+.brand-lockup__mark,
+.brand-lockup__wordmark {
   display: block;
   height: 52px;
   width: auto;
-  max-width: 56px;
+  max-width: min(42vw, 260px);
   object-fit: contain;
+  object-position: center;
   flex-shrink: 0;
   background: transparent;
   transition: height 0.35s ease;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+
+.brand-lockup__mark {
+  max-width: 56px;
 }
 
 .header-glass.scrolled .brand-lockup__logo,
-.header-glass.scrolled .brand-lockup__mark {
+.header-glass.scrolled .brand-lockup__mark,
+.header-glass.scrolled .brand-lockup__wordmark {
   height: 44px;
+}
+
+.header-glass.scrolled .brand-lockup__mark {
   max-width: 48px;
 }
 

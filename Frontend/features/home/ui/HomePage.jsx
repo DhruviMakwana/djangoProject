@@ -37,8 +37,6 @@ export default function HomePage() {
     setActiveEventIndex,
     activeBrandIndex,
     setActiveBrandIndex,
-    theme,
-    toggleTheme
   } = useHomeData();
 
   if (isLoading) {
@@ -46,18 +44,7 @@ export default function HomePage() {
   }
 
   return (
-    <main className={`home-main ${theme}-mode`}>
-      {/* THEME TOGGLE BUTTON */}
-      <div className="theme-toggle-wrapper">
-        <button 
-          className="theme-toggle-btn" 
-          onClick={toggleTheme} 
-          aria-label="Toggle dark/light theme"
-        >
-          {theme === 'light' ? '🌙' : '☀️'}
-        </button>
-      </div>
-
+    <main className="home-main light-mode">
       {/* 1. UPCOMING EVENTS — full-width banner at top */}
       {upcomingEvents.length > 0 && (
         <HomeUpcomingEventsBanner events={upcomingEvents} lead />
