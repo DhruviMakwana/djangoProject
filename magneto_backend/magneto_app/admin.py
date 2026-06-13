@@ -397,7 +397,7 @@ class StoreBrandAdmin(admin.ModelAdmin):
     list_display = ['name', 'category', 'floor', 'size', 'order']
     list_editable = ['order', 'size']
     search_fields = ['name', 'category', 'floor']
-    fields = ('name', 'tagline', 'category', 'floor', 'size', 'order')
+    fields = ('name', 'tagline', 'category', 'floor', 'size', 'order','image_url')
     # NOT on frontend (logos from static manifest; banner slider is separate):
     # image_url, is_featured_slide, slide_description, slide_category
 
