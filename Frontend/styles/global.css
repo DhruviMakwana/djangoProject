@@ -3324,9 +3324,16 @@ h6 {
 }
 
 .club-hero-glow {
+  display: block;
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--color-gold);
   font-style: italic;
   text-shadow: none;
+  white-space: nowrap;
+  max-width: none;
 }
 
 .club-hero-lead {

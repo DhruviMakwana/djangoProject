@@ -111,36 +111,58 @@
   padding: 0 !important;
 }
 
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stats-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat-footer {
+  margin: 0;
+  padding: 14px 24px 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #2b3990;
+  background: #f3f5fa;
+  border-top: 1px solid rgba(43, 57, 144, 0.08);
+}
+
 .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__statbar {
   position: relative;
   bottom: auto;
   left: auto;
   right: auto;
   margin: 0;
-  padding: 20px 24px;
+  padding: 18px 20px;
   border-radius: 0;
   border-top: 1px solid rgba(43, 57, 144, 0.12);
   background: #f3f5fa;
   z-index: 12;
+  gap: 0.35rem;
+}
+
+.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 0.2rem;
 }
 
 .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat strong {
   color: #2b3990 !important;
   -webkit-text-fill-color: #2b3990 !important;
+  font-size: clamp(1rem, 1.55vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat span {
   color: #5a6294 !important;
   -webkit-text-fill-color: #5a6294 !important;
-}
-
-.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat strong {
-  font-size: 1.75rem;
-}
-
-.site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat span {
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  letter-spacing: 0.1em;
+  line-height: 1.35;
 }
 
 @media (max-width: 1024px) {
@@ -190,11 +212,22 @@
     left: 12px;
     right: 12px;
     bottom: 12px;
-    padding: 14px 12px;
+    padding: 14px 10px;
+    gap: 0.25rem;
   }
 
   .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat strong {
-    font-size: 1.35rem;
+    font-size: clamp(0.9rem, 3.2vw, 1.18rem);
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat span {
+    font-size: 0.6rem;
+    letter-spacing: 0.07em;
+  }
+
+  .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__stat-footer {
+    font-size: 0.72rem;
+    padding: 12px 14px 14px;
   }
 }
 

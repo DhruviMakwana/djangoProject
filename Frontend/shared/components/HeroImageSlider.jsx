@@ -38,19 +38,24 @@ export default function HeroImageSlider({ images, stats, showStats = true, stack
           imageNodes
         )}
         {displayStats ? (
-          <div className="hero-showcase__statbar">
-            <div className="hero-showcase__stat">
-              <strong>{stats.stat1_number}</strong>
-              <span>{stats.stat1_label}</span>
+          <div className="hero-showcase__stats-wrap">
+            <div className="hero-showcase__statbar">
+              <div className="hero-showcase__stat">
+                <strong>{stats.stat1_number}</strong>
+                <span>{stats.stat1_label}</span>
+              </div>
+              <div className="hero-showcase__stat">
+                <strong>{stats.stat2_number}</strong>
+                <span>{stats.stat2_label}</span>
+              </div>
+              <div className="hero-showcase__stat">
+                <strong>{stats.stat3_number}</strong>
+                <span>{stats.stat3_label}</span>
+              </div>
             </div>
-            <div className="hero-showcase__stat">
-              <strong>{stats.stat2_number}</strong>
-              <span>{stats.stat2_label}</span>
-            </div>
-            <div className="hero-showcase__stat">
-              <strong>{stats.stat3_number}</strong>
-              <span>{stats.stat3_label}</span>
-            </div>
+            {stats.stat_footer ? (
+              <p className="hero-showcase__stat-footer">{stats.stat_footer}</p>
+            ) : null}
           </div>
         ) : null}
       </div>

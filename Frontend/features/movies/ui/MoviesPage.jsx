@@ -6,22 +6,7 @@ import PageImageBanner from "@/shared/components/PageImageBanner";
 import HeroBackdrop from "@/shared/components/HeroBackdrop";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import { PVR_BOOKMYSHOW_URL, PVR_BOOK_LABEL, resolveBookMyShowUrl } from "@/shared/config/pvrCinema";
-import { experienceVisual } from "@/shared/utils/movieExperienceIcon";
 import BrandPageLoading from "@/shared/components/BrandPageLoading";
-
-function ExperienceIcon({ exp }) {
-  const visual = experienceVisual(exp);
-  if (visual.type === "mark") {
-    return (
-      <span className={visual.className} aria-hidden="true">
-        {visual.label}
-      </span>
-    );
-  }
-  return (
-    <span className="movies-exp-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: visual.html }} />
-  );
-}
 
 function MovieCardArticle({ m, spotlightId }) {
   const anchor = m.id === spotlightId ? `movie-${m.id}-grid` : `movie-${m.id}`;
@@ -55,7 +40,7 @@ function MovieCardArticle({ m, spotlightId }) {
 }
 
 export default function MoviesPage() {
-  const { hero, experiences, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
+  const { hero, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
 
   const spotlight = useMemo(() => {
     const pool = movies.filter((m) => m.category === "now-showing");
@@ -192,37 +177,6 @@ export default function MoviesPage() {
             . You can also contact{" "}
             <a href="/contact">PVR at Magneto The Mall</a> for assistance.
           </p>
-        </div>
-      </section>
-
-      <section className="movies-experience movies-io" aria-label="Premium cinema experience">
-        <div className="movies-container brand-surface-panel">
-          <header className="movies-experience-head">
-            <span className="movies-kicker-light">The experience</span>
-            <h2 className="movies-experience-title">Designed like a private screening room</h2>
-            <p className="movies-experience-lead">
-              From arrival to closing credits, every touchpoint is tuned for comfort, clarity, and a sense of occasion.
-            </p>
-          </header>
-          <ul className="movies-experience-grid">
-            {experiences.map((exp, idx) => (
-              <li key={idx} className="movies-experience-card">
-                <ExperienceIcon exp={exp} />
-                <h3>{exp.title}</h3>
-                <p>{exp.text}</p>
-                {exp.title?.toLowerCase().includes("bookmyshow") && (
-                  <a
-                    href={bookUrl}
-                    className="movies-exp-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {bookLabel} →
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

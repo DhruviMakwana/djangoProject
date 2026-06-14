@@ -283,10 +283,10 @@ class HomeEventsSection(models.Model):
 
 # 2. Events Page - Upcoming Events
 class UpcomingEvent(models.Model):
-    title = models.CharField(max_length=200)
-    tag = models.CharField(max_length=100)
+    title = models.CharField(max_length=200, blank=True, default="")
+    tag = models.CharField(max_length=100, blank=True, default="")
     event_date = models.DateTimeField(null=True, blank=True)
-    description = models.TextField()
+    description = models.TextField(blank=True, default="")
     image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     order = models.IntegerField(default=0)
 
@@ -1095,7 +1095,7 @@ class ContactReachInfo(models.Model):
         ),
     )
     phone = models.CharField(max_length=50, default="07712259301")
-    email = models.CharField(max_length=100, default="info@magnetothemall.com")
+    email = models.CharField(max_length=100, blank=True, default="")
     
     map_kicker = models.CharField(max_length=100, default="Arrival")
     map_title = models.CharField(max_length=200, default="Getting here")

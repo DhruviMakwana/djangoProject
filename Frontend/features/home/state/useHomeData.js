@@ -36,7 +36,20 @@ export function useHomeData() {
     }
   };
 
-  const heroSection = homeData?.hero_section || null;
+  const rawHeroSection = homeData?.hero_section || null;
+  const heroSection = rawHeroSection
+    ? {
+        ...rawHeroSection,
+        tagline: "SHOP. ENTERTAIN. ELEVATE",
+        stat1_number: "1M+ Sq. Ft.",
+        stat1_label: "Retail & Entertainment",
+        stat2_number: "3-4 Lakh+",
+        stat2_label: "Monthly High Bucket Shoppers",
+        stat3_number: "G+6\u00a0Floors",
+        stat3_label: "reserved for Mall",
+        stat_footer: "Retail + Offices + Co-working + Seminar Hall + Hotel",
+      }
+    : null;
   const heroBannerSources = heroSection
     ? [
         heroSection.image1 || heroSection.image1_url,

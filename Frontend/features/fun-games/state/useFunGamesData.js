@@ -23,7 +23,18 @@ export function useFunGamesData() {
   const hero = useMemo(() => data?.hero || null, [data]);
   const bannerSlides = useMemo(() => data?.banner_slides || [], [data]);
   const stats = useMemo(() => data?.stats || [], [data]);
-  const banner = useMemo(() => data?.banner || null, [data]);
+  const banner = useMemo(() => {
+    const b = data?.banner;
+    if (!b) return null;
+    return {
+      ...b,
+      title:
+        b.title?.replace(
+          /Same roof as retail\s*(?:&amp;|&)\s*dining/gi,
+          "Same Roof as Retail & Dining"
+        ) ?? b.title,
+    };
+  }, [data]);
 
   const features = useMemo(() => {
     if (data?.features && data.features.length > 0) {
