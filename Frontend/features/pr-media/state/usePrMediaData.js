@@ -2,10 +2,16 @@ import { useState, useEffect } from "react";
 import { loadPrMediaPage } from "../services/pr-media.service";
 import { devConsoleError } from "@/core/utils/devLog";
 
+const CATEGORIES = [
+  { id: "press", label: "Press" },
+  { id: "social", label: "Social" },
+  { id: "campaign", label: "Campaigns" },
+];
+
 export function usePrMediaData() {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("press");
 
   useEffect(() => {
     setIsLoading(true);
@@ -23,20 +29,7 @@ export function usePrMediaData() {
   const hero = data?.hero || null;
   const items = data?.items || [];
 
-  const categories = [
-    { id: "all", label: "All media" },
-    { id: "press", label: "Press" },
-    { id: "social", label: "Social" },
-    { id: "campaign", label: "Campaigns" },
-    { id: "screenshot", label: "Screenshots" },
-    { id: "video", label: "Video" },
-  ];
-
-  const filteredItems =
-    activeCategory === "all"
-      ? items
-      : items.filter((item) => item.category === activeCategory);
-
+  const filteredItems = items.filter((item) => item.category === activeCategory);
   const featuredItems = items.filter((item) => item.is_featured);
 
   return {
@@ -44,7 +37,7 @@ export function usePrMediaData() {
     items,
     filteredItems,
     featuredItems,
-    categories,
+    categories: CATEGORIES,
     activeCategory,
     setActiveCategory,
     isLoading,

@@ -19,8 +19,8 @@ AUDIT = {
         ("AboutHero", m.AboutHero),
         ("AboutMetric", m.AboutMetric),
         ("AboutSplitSection", m.AboutSplitSection),
-        ("AboutPillar", m.AboutPillar),
-        ("AboutGalleryImage", m.AboutGalleryImage),
+        ("AboutHighlightSection", m.AboutHighlightSection),
+        ("AboutHighlightCard", m.AboutHighlightCard),
     ],
     "Events (/events)": [
         ("EventHero", m.EventHero),
@@ -64,9 +64,7 @@ AUDIT = {
     ],
     "Clubroom (/clubroom)": [
         ("ClubroomHero", m.ClubroomHero),
-        ("ClubroomHighlight", m.ClubroomHighlight),
         ("ClubroomFeaturedNight", m.ClubroomFeaturedNight),
-        ("ClubroomVenueItem", m.ClubroomVenueItem),
     ],
     "Mall Map (/mall-map)": [
         ("MallMapStore", m.MallMapStore),

@@ -47,8 +47,8 @@ DEMO_ITEMS = [
     },
     {
         "title": "Brand activation — plaza",
-        "caption": "Pop-up or partner activation on the forecourt. Category: Screenshot / visual.",
-        "category": "screenshot",
+        "caption": "Pop-up or partner activation on the forecourt. Category: Campaign.",
+        "category": "campaign",
         "published_label": "Brand partner",
         "order": 4,
         "is_featured": False,
@@ -67,8 +67,8 @@ DEMO_ITEMS = [
     },
     {
         "title": "PVR premiere night",
-        "caption": "Cinema hospitality still — category Video still works for poster frames.",
-        "category": "video",
+        "caption": "Cinema hospitality still — category Social works for premiere coverage.",
+        "category": "social",
         "published_label": "PVR Magneto",
         "order": 6,
         "is_featured": False,

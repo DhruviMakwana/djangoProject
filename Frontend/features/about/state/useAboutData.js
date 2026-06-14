@@ -20,21 +20,21 @@ export function useAboutData() {
   }, []);
 
   const hero = aboutData?.hero || null;
-  const metrics = aboutData?.metrics || [];
+  const overviewFootnote = aboutData?.overview_footnote || null;
+  const overviewMetrics = aboutData?.overview_metrics || [];
+  const excellenceMetrics = aboutData?.excellence_metrics || [];
   const splits = aboutData?.splits || [];
-  const strip = aboutData?.strip || null;
-  const pillars = aboutData?.pillars || [];
-  const gallery = aboutData?.gallery || [];
-  const cta = aboutData?.cta || null;
+  const highlightSections = [...(aboutData?.highlight_sections || [])].sort(
+    (a, b) => (a.order ?? 99) - (b.order ?? 99)
+  );
 
   return {
     hero,
-    metrics,
+    overviewFootnote,
+    overviewMetrics,
+    excellenceMetrics,
     splits,
-    strip,
-    pillars,
-    gallery,
-    cta,
+    highlightSections,
     isLoading,
   };
 }

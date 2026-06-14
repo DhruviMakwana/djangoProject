@@ -28,19 +28,14 @@ from .models import (
     ServiceItem,
     AboutHero,
     AboutMetric,
+    AboutOverviewFootnote,
     AboutSplitSection,
-    AboutStrip,
-    AboutPillar,
-    AboutGalleryImage,
-    AboutCta,
+    AboutHighlightSection,
+    AboutHighlightCard,
     ClubroomHero,
     ClubroomMarqueeItem,
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
-    ClubroomHighlightsHeader,
-    ClubroomHighlight,
-    ClubroomVenueSection,
-    ClubroomVenueItem,
     ClubroomCta,
     OfficesHero,
     OfficesStat,
@@ -75,6 +70,8 @@ from .models import (
     PrivacyPolicy,
     PrMediaHero,
     PrMediaItem,
+    OffersHero,
+    OfferCard,
     MallMapStore,
     FloorPlan,
     PageBannerSlide,
@@ -222,8 +219,14 @@ class AboutHeroAdmin(admin.ModelAdmin):
 
 @admin.register(AboutMetric)
 class AboutMetricAdmin(admin.ModelAdmin):
-    list_display = ['value', 'label', 'order']
+    list_display = ['value', 'label', 'section', 'order']
     list_editable = ['order']
+    list_filter = ['section']
+
+
+@admin.register(AboutOverviewFootnote)
+class AboutOverviewFootnoteAdmin(admin.ModelAdmin):
+    list_display = ["text"]
 
 
 @admin.register(AboutSplitSection)
@@ -232,26 +235,19 @@ class AboutSplitSectionAdmin(admin.ModelAdmin):
     list_editable = ['order', 'is_reverse']
 
 
-@admin.register(AboutStrip)
-class AboutStripAdmin(admin.ModelAdmin):
-    list_display = ['kicker', 'title']
+@admin.register(AboutHighlightSection)
+class AboutHighlightSectionAdmin(admin.ModelAdmin):
+    list_display = ["key", "heading", "order"]
+    list_editable = ["order"]
+    fields = ("key", "heading", "intro", "image_url", "order")
 
 
-@admin.register(AboutPillar)
-class AboutPillarAdmin(admin.ModelAdmin):
-    list_display = ['title', 'order']
-    list_editable = ['order']
-
-
-@admin.register(AboutGalleryImage)
-class AboutGalleryImageAdmin(admin.ModelAdmin):
-    list_display = ['alt_text', 'is_tall', 'order']
-    list_editable = ['is_tall', 'order']
-
-
-@admin.register(AboutCta)
-class AboutCtaAdmin(admin.ModelAdmin):
-    list_display = ['title', 'btn_text']
+@admin.register(AboutHighlightCard)
+class AboutHighlightCardAdmin(admin.ModelAdmin):
+    list_display = ["heading", "section", "order"]
+    list_editable = ["order"]
+    list_filter = ["section"]
+    fields = ("section", "heading", "subheading", "content", "order")
 
 
 # Office & Space (/clubroom) — club venues + offices sections
@@ -278,29 +274,6 @@ class ClubroomFeaturedHeaderAdmin(admin.ModelAdmin):
 @admin.register(ClubroomFeaturedNight)
 class ClubroomFeaturedNightAdmin(admin.ModelAdmin):
     list_display = ['title', 'tag', 'order']
-    list_editable = ['order']
-
-
-@admin.register(ClubroomHighlightsHeader)
-class ClubroomHighlightsHeaderAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker']
-
-
-@admin.register(ClubroomHighlight)
-class ClubroomHighlightAdmin(admin.ModelAdmin):
-    list_display = ['title', 'order']
-    list_editable = ['order']
-
-
-@admin.register(ClubroomVenueSection)
-class ClubroomVenueSectionAdmin(admin.ModelAdmin):
-    list_display = ['title', 'kicker', 'order']
-    list_editable = ['order']
-
-
-@admin.register(ClubroomVenueItem)
-class ClubroomVenueItemAdmin(admin.ModelAdmin):
-    list_display = ['name', 'section', 'vibe', 'order']
     list_editable = ['order']
 
 
@@ -624,6 +597,22 @@ class PrMediaItemAdmin(admin.ModelAdmin):
     list_display = ['title', 'category', 'published_label', 'is_featured', 'order']
     list_editable = ['order', 'is_featured']
     list_filter = ['category', 'is_featured']
+
+
+@admin.register(OffersHero)
+class OffersHeroAdmin(admin.ModelAdmin):
+    list_display = ['title', 'eyebrow', 'show_banner_content']
+    fieldsets = (
+        BANNER_FIELDSET,
+        ("Hero copy", {"fields": ("eyebrow", "title", "lead")}),
+    )
+
+
+@admin.register(OfferCard)
+class OfferCardAdmin(admin.ModelAdmin):
+    list_display = ['title', 'order']
+    list_editable = ['order']
+    fields = ('title', 'description', 'image_url', 'order')
 
 
 @admin.register(PrivacyPolicy)

@@ -44,21 +44,16 @@ class MagnetoAppConfig(AppConfig):
                 # About Page Module
                 'AboutHero': '4. About Page Module',
                 'AboutMetric': '4. About Page Module',
+                'AboutOverviewFootnote': '4. About Page Module',
                 'AboutSplitSection': '4. About Page Module',
-                'AboutStrip': '4. About Page Module',
-                'AboutPillar': '4. About Page Module',
-                'AboutGalleryImage': '4. About Page Module',
-                'AboutCta': '4. About Page Module',
+                'AboutHighlightSection': '4. About Page Module',
+                'AboutHighlightCard': '4. About Page Module',
 
                 # Office & Space (/clubroom) — club venues + embedded offices
                 'ClubroomHero': '5. Office & Space Module',
                 'ClubroomMarqueeItem': '5. Office & Space Module',
                 'ClubroomFeaturedHeader': '5. Office & Space Module',
                 'ClubroomFeaturedNight': '5. Office & Space Module',
-                'ClubroomHighlightsHeader': '5. Office & Space Module',
-                'ClubroomHighlight': '5. Office & Space Module',
-                'ClubroomVenueSection': '5. Office & Space Module',
-                'ClubroomVenueItem': '5. Office & Space Module',
                 'ClubroomCta': '5. Office & Space Module',
                 'OfficesHero': '5. Office & Space Module',
                 'OfficesStat': '5. Office & Space Module',
@@ -112,6 +107,10 @@ class MagnetoAppConfig(AppConfig):
                 # PR & Media Module
                 'PrMediaHero': '14. PR & Media Module',
                 'PrMediaItem': '14. PR & Media Module',
+
+                # Offers Page Module
+                'OffersHero': '15. Offers Page Module',
+                'OfferCard': '15. Offers Page Module',
             }
             
             virtual_apps = {}

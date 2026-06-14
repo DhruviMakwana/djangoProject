@@ -23,9 +23,6 @@ export default function ClubroomPage() {
     marqueeItems,
     featuredHeader,
     featuredNights,
-    highlightsHeader,
-    highlights,
-    venueSections,
     cta,
   } = club;
 
@@ -66,29 +63,6 @@ export default function ClubroomPage() {
         tag: fn.tag,
         desc: fn.description,
         image: resolveImageUrl(fn.img_url || fn.image_url),
-      }))
-    : [];
-  const displayHighlightsHeader = highlightsHeader;
-  const displayHighlights = highlights
-    ? highlights.map((h) => ({
-        title: h.title,
-        text: h.text,
-        image: resolveImageUrl(h.img_url || h.image_url),
-      }))
-    : [];
-  const displayVenueSections = venueSections
-    ? venueSections.map((sec) => ({
-        id: sec.id,
-        kicker: sec.kicker,
-        title: sec.title,
-        lead: sec.lead,
-        items: (sec.items || []).map((v) => ({
-          id: v.id,
-          name: v.name,
-          vibe: v.vibe,
-          desc: v.desc,
-          image: resolveImageUrl(v.img_url || v.image_url),
-        })),
       }))
     : [];
   const displayCta = cta;
@@ -176,62 +150,6 @@ export default function ClubroomPage() {
             </ul>
           </div>
         </section>
-      )}
-
-      {displayHighlights.length > 0 && (
-        <section className="club-highlights" aria-label="Premium highlights">
-          <div className="club-container">
-            {displayHighlightsHeader && (
-              <header className="club-section-head club-section-head--tight club-io">
-                <span className="club-kicker">{displayHighlightsHeader.kicker}</span>
-                <h2>{displayHighlightsHeader.title}</h2>
-                <p className="club-section-lead">{displayHighlightsHeader.lead}</p>
-              </header>
-            )}
-            <ul className="club-highlight-grid">
-              {displayHighlights.map((h, idx) => (
-                <ClubShowcaseCard
-                  key={`${h.title}-${idx}`}
-                  image={h.image}
-                  tag={displayHighlightsHeader?.kicker || "Included"}
-                  title={h.title}
-                  description={h.text}
-                />
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {displayVenueSections.length > 0 && (
-        <div className="club-venues">
-          {displayVenueSections.map((sec) => (
-            <section
-              key={sec.id}
-              className="club-venue-section"
-              aria-labelledby={`club-${sec.id}-heading`}
-            >
-              <div className="club-container">
-                <header className="club-venue-head club-io">
-                  <span className="club-kicker">{sec.kicker}</span>
-                  <h2 id={`club-${sec.id}-heading`}>{sec.title}</h2>
-                  <p className="club-venue-lead">{sec.lead}</p>
-                </header>
-                <ul className={`club-venue-grid club-venue-grid--${sec.items.length}`}>
-                  {sec.items.map((v) => (
-                    <ClubShowcaseCard
-                      key={v.id}
-                      image={v.image}
-                      tag={v.vibe}
-                      title={v.name}
-                      description={v.desc}
-                    />
-                  ))}
-                </ul>
-              </div>
-            </section>
-          ))}
-        </div>
       )}
 
       {displayCta && (

@@ -74,6 +74,7 @@ body[data-brand-page] {
 
 /* Breathing room between header clearance and first in-page content */
 .site-page-shell:has(.events-page-banner) .events-promo-strip,
+.site-page-shell:has(.events-page-banner) .events-body--lead,
 .site-page-shell:has(.offices-page-banner) .offices-stats,
 .site-page-shell:has(.fun-page-banner) .fun-stats-strip,
 .site-page-shell:has(.food-zone-hero-banner) .food-zone-body,
@@ -81,6 +82,7 @@ body[data-brand-page] {
 .site-page-shell:has(.page-banner-slider) .store-content-band,
 .site-page-shell:has(.page-banner-slider) .food-zone-body,
 .site-page-shell:has(.page-banner-slider) .events-promo-strip,
+.site-page-shell:has(.page-banner-slider) .events-body--lead,
 .site-page-shell:has(.page-banner-slider) .fun-stats-strip,
 .site-page-shell:has(.page-banner-slider) .clubroom-marquee,
 .site-page-shell:has(.store-hero-block) .store-content-band {

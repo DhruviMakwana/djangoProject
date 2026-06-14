@@ -88,5 +88,6 @@ export function createMagnetoApiClient(opts) {
     getStore: () => getJson("/store-page-data/"),
     getSiteSettings: () => getJson("/site-settings/"),
     getPrMedia: () => getJson("/pr-media-page-data/"),
+    getOffers: () => getJson("/offers-page-data/"),
   };
 }

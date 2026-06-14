@@ -12,8 +12,6 @@ const CATEGORY_LABELS = {
   press: "Press",
   social: "Social",
   campaign: "Campaign",
-  screenshot: "Screenshot",
-  video: "Video",
 };
 
 export default function PrMediaPage() {

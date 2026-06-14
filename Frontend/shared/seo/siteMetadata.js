@@ -30,6 +30,7 @@ export const PUBLIC_ROUTES = [
   { path: "/services", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.85, changeFrequency: "monthly" },
   { path: "/pr-media", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/offers", priority: 0.7, changeFrequency: "weekly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
 ];
 

@@ -61,6 +61,7 @@ export default function Header() {
           <a href="/services" className={navLinkClass(pathname, "/services")}>Services</a>
           <a href="/about" className={navLinkClass(pathname, "/about")}>About Us</a>
           <a href="/pr-media" className={navLinkClass(pathname, "/pr-media")}>PR & Media</a>
+          <a href="/offers" className={navLinkClass(pathname, "/offers")}>Offers</a>
         </div>
 
         <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={toggleMenu} aria-label="Toggle Menu">
@@ -82,6 +83,7 @@ export default function Header() {
           <a href="/services" className={navLinkClass(pathname, "/services")} onClick={toggleMenu}>Services</a>
           <a href="/about" className={navLinkClass(pathname, "/about")} onClick={toggleMenu}>About Us</a>
           <a href="/pr-media" className={navLinkClass(pathname, "/pr-media")} onClick={toggleMenu}>PR & Media</a>
+          <a href="/offers" className={navLinkClass(pathname, "/offers")} onClick={toggleMenu}>Offers</a>
         </nav>
       </div>
     </header>

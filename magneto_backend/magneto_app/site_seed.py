@@ -34,6 +34,7 @@ from magneto_app.seed_privacy import run as seed_privacy
 from magneto_app.seed_scraped import run as seed_scraped
 from magneto_app.seed_services import run as seed_services
 from magneto_app.seed_pr_media import run as seed_pr_media
+from magneto_app.seed_offers import run as seed_offers
 
 
 def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
@@ -60,6 +61,7 @@ def run_full_seed(stdout, style, skip_presentation=False, skip_scraped=False):
         (7, "Guest services", lambda: seed_services(stdout, style, restore_defaults=True)),
         (8, "Privacy policy", lambda: seed_privacy(stdout, style)),
         (9, "PR & Media page", lambda: seed_pr_media(stdout, style, refresh=False)),
+        (10, "Offers page", lambda: seed_offers(stdout, style)),
     ])
 
     for number, label, fn in steps:

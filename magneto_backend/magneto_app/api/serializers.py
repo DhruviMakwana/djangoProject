@@ -21,19 +21,14 @@ from magneto_app.models import (
     ServiceItem,
     AboutHero,
     AboutMetric,
+    AboutOverviewFootnote,
     AboutSplitSection,
-    AboutStrip,
-    AboutPillar,
-    AboutGalleryImage,
-    AboutCta,
+    AboutHighlightSection,
+    AboutHighlightCard,
     ClubroomHero,
     ClubroomMarqueeItem,
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
-    ClubroomHighlightsHeader,
-    ClubroomHighlight,
-    ClubroomVenueSection,
-    ClubroomVenueItem,
     ClubroomCta,
     OfficesHero,
     OfficesStat,
@@ -71,6 +66,8 @@ from magneto_app.models import (
     MallMapStore,
     PrMediaHero,
     PrMediaItem,
+    OffersHero,
+    OfferCard,
     PageBannerSlide,
 )
 
@@ -291,7 +288,7 @@ class UpcomingEventSerializer(serializers.ModelSerializer):
     def get_year(self, obj):
         if obj.event_date:
             return str(obj.event_date.year)
-        return "" 
+        return ""
 
 
 class ServiceHeroSerializer(serializers.ModelSerializer):
@@ -323,6 +320,12 @@ class AboutMetricSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
+class AboutOverviewFootnoteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AboutOverviewFootnote
+        fields = "__all__"
+
+
 class AboutSplitSectionSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
 
@@ -339,52 +342,31 @@ class AboutSplitSectionSerializer(serializers.ModelSerializer):
         return None
 
 
-class AboutStripSerializer(serializers.ModelSerializer):
+class AboutHighlightCardSerializer(serializers.ModelSerializer):
     class Meta:
-        model = AboutStrip
-        fields = '__all__'
+        model = AboutHighlightCard
+        fields = "__all__"
 
 
-class AboutPillarSerializer(serializers.ModelSerializer):
+class AboutHighlightSectionSerializer(serializers.ModelSerializer):
     img_url = serializers.SerializerMethodField()
-    icon = serializers.SerializerMethodField()
+    cards = serializers.SerializerMethodField()
 
     class Meta:
-        model = AboutPillar
-        fields = '__all__'
+        model = AboutHighlightSection
+        fields = "__all__"
 
     def get_img_url(self, obj):
         if obj.image_url:
-            request = self.context.get('request')
+            request = self.context.get("request")
             if request:
                 return request.build_absolute_uri(obj.image_url.url)
             return obj.image_url.url
         return None
 
-    def get_icon(self, obj):
-        return _get_svg_or_url(obj.icon, self.context)
-
-
-class AboutGalleryImageSerializer(serializers.ModelSerializer):
-    img_url = serializers.SerializerMethodField()
-
-    class Meta:
-        model = AboutGalleryImage
-        fields = '__all__'
-
-    def get_img_url(self, obj):
-        if obj.image_url:
-            request = self.context.get('request')
-            if request:
-                return request.build_absolute_uri(obj.image_url.url)
-            return obj.image_url.url
-        return None
-
-
-class AboutCtaSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = AboutCta
-        fields = '__all__'
+    def get_cards(self, obj):
+        cards = AboutHighlightCard.objects.filter(section=obj.key).order_by("order", "id")
+        return AboutHighlightCardSerializer(cards, many=True, context=self.context).data
 
 
 # Clubroom Page Serializers
@@ -420,52 +402,6 @@ class ClubroomFeaturedNightSerializer(serializers.ModelSerializer):
                 return request.build_absolute_uri(obj.image_url.url)
             return obj.image_url.url
         return None
-
-
-class ClubroomHighlightsHeaderSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ClubroomHighlightsHeader
-        fields = '__all__'
-
-
-class ClubroomHighlightSerializer(serializers.ModelSerializer):
-    img_url = serializers.SerializerMethodField()
-
-    class Meta:
-        model = ClubroomHighlight
-        fields = '__all__'
-
-    def get_img_url(self, obj):
-        if obj.image_url:
-            request = self.context.get('request')
-            if request:
-                return request.build_absolute_uri(obj.image_url.url)
-            return obj.image_url.url
-        return None
-
-
-class ClubroomVenueItemSerializer(serializers.ModelSerializer):
-    img_url = serializers.SerializerMethodField()
-
-    class Meta:
-        model = ClubroomVenueItem
-        fields = '__all__'
-
-    def get_img_url(self, obj):
-        if obj.image_url:
-            request = self.context.get('request')
-            if request:
-                return request.build_absolute_uri(obj.image_url.url)
-            return obj.image_url.url
-        return None
-
-
-class ClubroomVenueSectionSerializer(serializers.ModelSerializer):
-    items = ClubroomVenueItemSerializer(many=True, read_only=True)
-
-    class Meta:
-        model = ClubroomVenueSection
-        fields = '__all__'
 
 
 class ClubroomCtaSerializer(serializers.ModelSerializer):
@@ -819,6 +755,38 @@ class PrMediaItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = PrMediaItem
+        fields = "__all__"
+
+    def get_img_url(self, obj):
+        if obj.image_url:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
+
+
+class OffersHeroSerializer(serializers.ModelSerializer):
+    banner_image_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OffersHero
+        fields = "__all__"
+
+    def get_banner_image_url(self, obj):
+        if not obj.banner_image_url:
+            return None
+        request = self.context.get("request")
+        if request:
+            return request.build_absolute_uri(obj.banner_image_url.url)
+        return obj.banner_image_url.url
+
+
+class OfferCardSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = OfferCard
         fields = "__all__"
 
     def get_img_url(self, obj):

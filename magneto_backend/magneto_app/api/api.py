@@ -16,6 +16,7 @@ from magneto_app.services import (
     get_contact_page_data,
     get_site_settings,
     get_pr_media_page_data,
+    get_offers_page_data,
 )
 from magneto_app.api.serializers import (
     NewsletterSubscriberSerializer,
@@ -165,6 +166,14 @@ class PrMediaPageDataAPIView(APIView):
 
     def get(self, request, *args, **kwargs):
         data = get_pr_media_page_data(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class OffersPageDataAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        data = get_offers_page_data(request)
         return Response(data, status=status.HTTP_200_OK)
 
 

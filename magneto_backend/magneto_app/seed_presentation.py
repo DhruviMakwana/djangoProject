@@ -28,11 +28,10 @@ from magneto_app.models import (
     NewsletterMarqueeItem,
     AboutHero,
     AboutMetric,
+    AboutOverviewFootnote,
     AboutSplitSection,
-    AboutStrip,
-    AboutPillar,
-    AboutGalleryImage,
-    AboutCta,
+    AboutHighlightSection,
+    AboutHighlightCard,
     EventHero,
     EventHighlight,
     FeaturedEvent,
@@ -264,12 +263,23 @@ class Command(BaseCommand):
 
         AboutMetric.objects.all().delete()
         for m in [
-            {"value": "29+", "label": "Years of excellence", "order": 1},
-            {"value": "60+", "label": "Landmark projects", "order": 2},
-            {"value": "2Cr+", "label": "Sq ft developed", "order": 3},
-            {"value": "250K+", "label": "Digital community", "order": 4},
+            {"value": "1M+", "label": "Sq. Ft. Retail & Entertainment", "section": "mall_overview", "order": 1},
+            {"value": "3-4 Lakh+", "label": "Monthly High Bucket Shoppers", "section": "mall_overview", "order": 2},
+            {"value": "G+6 Floors", "label": "reserved for Mall", "section": "mall_overview", "order": 3},
+            {"value": "29+", "label": "Years of excellence", "section": "excellence", "order": 1},
+            {"value": "60+", "label": "Landmark projects", "section": "excellence", "order": 2},
+            {"value": "2Cr+", "label": "Sq ft developed", "section": "excellence", "order": 3},
+            {"value": "250K+", "label": "Digital community", "section": "excellence", "order": 4},
         ]:
             AboutMetric.objects.create(**m)
+
+        footnote = AboutOverviewFootnote.objects.first()
+        footnote_text = "Retail + Offices + Co-working + Seminar Hall + Hotel"
+        if footnote:
+            footnote.text = footnote_text
+            footnote.save()
+        else:
+            AboutOverviewFootnote.objects.create(text=footnote_text)
 
         AboutSplitSection.objects.all().delete()
         splits = [
@@ -280,8 +290,9 @@ class Command(BaseCommand):
                     "Vision: Redefining the skyline of Central India by building communities, not just structures."
                 ),
                 "para2": (
-                    "Magneto The Mall carries that same commitment—premium retail, thoughtful architecture, "
-                    "and experiences designed for Raipur and the region."
+                    "Founded in 1996, our journey is built on a foundation of trust, transparency, quality, "
+                    "and timely delivery. Magneto The Mall carries that same commitment—premium retail, "
+                    "thoughtful architecture, and experiences designed for Raipur and the region."
                 ),
                 "image_url": EXTERIOR,
                 "is_reverse": False,
@@ -307,86 +318,108 @@ class Command(BaseCommand):
             s["image_url"] = media_path(s["image_url"], "about", f"split_{s['order']}")
             AboutSplitSection.objects.create(**s)
 
-        strip = AboutStrip.objects.first()
-        if strip:
-            strip.kicker = "What our customers say"
-            strip.title = "Raipur's best shopping destination"
-            strip.text = (
-                "The most powerful testament to Magneto's excellence comes from our shoppers—"
-                "real experiences, real loyalty, real impact."
-            )
-            strip.save()
+        AboutHighlightCard.objects.all().delete()
+        landmark_section, _ = AboutHighlightSection.objects.update_or_create(
+            key=AboutHighlightSection.SECTION_LANDMARK,
+            defaults={
+                "heading": "Landmark Achievement",
+                "intro": "",
+                "order": 1,
+                "image_url": media_path(ppt(10, 1), "about_highlights", "landmark_section_image"),
+            },
+        )
+        landmark_section.order = 1
+        landmark_section.save(update_fields=["order"])
+        growth_section, _ = AboutHighlightSection.objects.update_or_create(
+            key=AboutHighlightSection.SECTION_GROWTH,
+            defaults={
+                "heading": "Driving Growth",
+                "order": 2,
+                "intro": (
+                    "At Magneto, we don't just host brands — we build their stories through powerful "
+                    "marketing, high-energy events, and a dynamic creator ecosystem that drives measurable "
+                    "impact. From seasonal festivals to immersive atrium décor that transforms every month, "
+                    "every experience is designed to keep audiences engaged and coming back."
+                ),
+                "image_url": None,
+            },
+        )
+        growth_section.order = 2
+        growth_section.save(update_fields=["order"])
 
-        AboutPillar.objects.all().delete()
-        OFFICIAL = "/images/official"
-        pillar_images = [
-            f"{OFFICIAL}/store-gallery-07.jpg",
-            f"{OFFICIAL}/food-gallery-07.jpg",
-            f"{OFFICIAL}/offices-gallery-07.jpg",
-            f"{OFFICIAL}/guestrooms-gallery-08.jpg",
-        ]
-        pillars = [
+        landmark_cards = [
             (
-                "Influencer ecosystem",
-                "Robust collaboration with Central India's top lifestyle and fashion influencers.",
-                pillar_images[0],
+                AboutHighlightSection.SECTION_LANDMARK,
+                "Milestone Moment",
+                "",
+                (
+                    "Lifestyle's 100th store launch at Magneto is a defining testament to the mall's "
+                    "stature as a premier retail address in India."
+                ),
                 1,
             ),
             (
-                "Heavy digital presence",
-                "Data-driven social media marketing with a massive local following across Raipur.",
-                pillar_images[1],
+                AboutHighlightSection.SECTION_LANDMARK,
+                "Best Mall — Central India",
+                "Award",
+                "Recognized for unparalleled retail standards and visitor experience across the region.",
                 2,
             ),
             (
-                "Monthly calendar",
-                "Seasonal festivals and thematic atrium décor that transforms the mall every month.",
-                pillar_images[2],
+                AboutHighlightSection.SECTION_LANDMARK,
+                "Community Impact Recognition",
+                "",
+                "Recognized for unparalleled retail standards and visitor experience across the region.",
                 3,
             ),
             (
-                "Celebrity favorite",
-                "When celebrities visit Chhattisgarh, Magneto is where they choose to be seen.",
-                pillar_images[3],
+                AboutHighlightSection.SECTION_LANDMARK,
+                "Curated Diversity",
+                "",
+                (
+                    "From fast fashion to slow, handcrafted textiles — Magneto speaks to every style "
+                    "sensibility under one roof."
+                ),
                 4,
             ),
         ]
-        icon_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>'
-        for title, text, img, order in pillars:
-            AboutPillar.objects.create(
-                title=title,
-                text=text,
-                image_url=media_path(img, "about_pillars", f"official_pillar_{order}"),
-                icon=get_or_create_file(icon_svg, "about_pillars_icons", f"ppt_icon_{order}"),
-                order=order,
-            )
-
-        AboutGalleryImage.objects.all().delete()
-        gallery_sources = [
-            (f"{OFFICIAL}/store-shopping-banner.jpg", "Magneto Mall — shopping atrium", True),
-            (f"{OFFICIAL}/food-gallery-07.jpg", "Food court and dining deck", False),
-            (f"{OFFICIAL}/offices-gallery-07.jpg", "Magneto offices and business hub", False),
-            (f"{OFFICIAL}/guestrooms-gallery-07.jpg", "Clubroom guest experience", False),
-            (f"{OFFICIAL}/fun-games-banner.jpg", "Fun & games entertainment zone", False),
+        growth_cards = [
+            (
+                AboutHighlightSection.SECTION_GROWTH,
+                "Monthly Calendar",
+                "",
+                (
+                    "High-octane seasonal festivals and thematic Atrium Décor that transforms the mall's "
+                    "personality every month, creating fresh reasons to visit."
+                ),
+                1,
+            ),
+            (
+                AboutHighlightSection.SECTION_GROWTH,
+                "Influencer Ecosystem",
+                "",
+                (
+                    "Robust collaboration with Central India's top lifestyle and fashion influencers "
+                    "to drive footfall and digital visibility."
+                ),
+                2,
+            ),
+            (
+                AboutHighlightSection.SECTION_GROWTH,
+                "Heavy Digital Presence",
+                "",
+                "Data-driven social media marketing with a massive local following.",
+                3,
+            ),
         ]
-        for order, (img, alt, tall) in enumerate(gallery_sources, 1):
-            AboutGalleryImage.objects.create(
-                image_url=media_path(img, "about_gallery", f"ppt_g_{order}"),
-                alt_text=alt,
-                is_tall=tall,
+        for section, heading, subheading, content, order in landmark_cards + growth_cards:
+            AboutHighlightCard.objects.create(
+                section=section,
+                heading=heading,
+                subheading=subheading,
+                content=content,
                 order=order,
             )
-
-        cta = AboutCta.objects.first()
-        if cta:
-            cta.title = "Scale your brand with the best"
-            cta.text = (
-                "Magneto is not just a retail space—it's a growth partner. "
-                "Be part of the most vibrant retail community in Central India."
-            )
-            cta.btn_text = "Contact leasing"
-            cta.btn_link = "/contact"
-            cta.save()
 
         self.stdout.write(self.style.SUCCESS("  About"))
 

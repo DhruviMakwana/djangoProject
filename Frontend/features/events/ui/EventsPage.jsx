@@ -32,6 +32,40 @@ function EventsPromoCta({ href, children }) {
   );
 }
 
+function EventsCardGrid({ events, gridClassName = "events-upcoming-grid" }) {
+  if (!events.length) return null;
+
+  return (
+    <div className="events-scroll-wrap">
+      <ul className={gridClassName}>
+        {events.map((e, idx) => (
+          <li key={e.id || idx} className="events-upcoming-card events-io">
+            <article className="events-upcoming-poster">
+              <img
+                src={e.img_url || e.image_url}
+                alt={e.title || "Event at Magneto The Mall"}
+                width={640}
+                height={400}
+                loading="lazy"
+                className="events-upcoming-poster__img"
+              />
+              <div className="events-upcoming-poster__scrim" aria-hidden="true" />
+              <div className="events-upcoming-poster__content">
+                {e.tag ? <span className="events-upcoming-tag">{e.tag}</span> : null}
+                <h3 className="events-upcoming-title">{e.title}</h3>
+                {e.description ? <p className="events-upcoming-desc">{e.description}</p> : null}
+                <time className="events-upcoming-date" dateTime={e.date_iso || undefined}>
+                  {e.date_display || `${e.day} ${e.month} ${e.year}`}
+                </time>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function EventsPage() {
   const { isLoading, hero, bannerSlides, highlights, featured, upcoming } = useEventsData();
 
@@ -71,6 +105,31 @@ export default function EventsPage() {
         </section>
       ) : null}
 
+      {upcoming.length > 0 && (
+        <section className="events-body events-body--lead" aria-labelledby="events-upcoming-heading">
+          <div className="events-container">
+            <header className="events-section-head events-io" id="events-upcoming">
+              <span className="events-kicker">Coming up</span>
+              <h2 id="events-upcoming-heading">Upcoming events</h2>
+              <p>Seasonal décor, cultural programming, and brand-first activations across the atrium and plaza.</p>
+            </header>
+            <EventsCardGrid events={upcoming} />
+          </div>
+        </section>
+      )}
+
+      <section className="events-body" aria-labelledby="events-featured-heading">
+        <div className="events-container">
+          <header className="events-section-head events-io" id="events-featured">
+            <span className="events-kicker">Featured</span>
+            <h2 id="events-featured-heading">Signature mall events</h2>
+            <p>Flagship appearances and anchor celebrations that draw crowds to Magneto throughout the year.</p>
+          </header>
+
+          {featured.length > 0 && <EventsFeaturedSpotlight featured={featured} />}
+        </div>
+      </section>
+
       {promoHighlights.length > 0 && (
         <section className="events-promo-strip events-io" aria-label="Magneto events ecosystem">
           <div className="events-container">
@@ -101,53 +160,8 @@ export default function EventsPage() {
         </section>
       )}
 
-      <section className="events-body" aria-labelledby="events-featured-heading">
+      <section className="events-body events-body--tail" aria-labelledby="event-enquiry-heading">
         <div className="events-container">
-          <header className="events-section-head events-io" id="events-featured">
-            <span className="events-kicker">Featured</span>
-            <h2 id="events-featured-heading">Signature mall moments</h2>
-            <p>Flagship appearances and anchor celebrations that draw crowds to Magneto throughout the year.</p>
-          </header>
-
-          {featured.length > 0 && <EventsFeaturedSpotlight featured={featured} />}
-
-          {upcoming.length > 0 && (
-            <>
-              <header className="events-section-head events-io" id="events-upcoming">
-                <span className="events-kicker">Coming up</span>
-                <h2>Upcoming events</h2>
-                <p>Seasonal décor, cultural programming, and brand-first activations across the atrium and plaza.</p>
-              </header>
-              <div className="events-scroll-wrap">
-                <ul className="events-upcoming-grid">
-                  {upcoming.map((e, idx) => (
-                    <li key={e.id || idx} className="events-upcoming-card events-io">
-                      <article className="events-upcoming-poster">
-                        <img
-                          src={e.img_url || e.image_url}
-                          alt={e.title || "Upcoming event at Magneto The Mall"}
-                          width={640}
-                          height={400}
-                          loading="lazy"
-                          className="events-upcoming-poster__img"
-                        />
-                        <div className="events-upcoming-poster__scrim" aria-hidden="true" />
-                        <div className="events-upcoming-poster__content">
-                          {e.tag ? <span className="events-upcoming-tag">{e.tag}</span> : null}
-                          <h3 className="events-upcoming-title">{e.title}</h3>
-                          {e.description ? <p className="events-upcoming-desc">{e.description}</p> : null}
-                          <time className="events-upcoming-date" dateTime={e.date_iso || undefined}>
-                            {e.date_display || `${e.day} ${e.month} ${e.year}`}
-                          </time>
-                        </div>
-                      </article>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </>
-          )}
-
           <section
             className="events-enquiry-promo events-io"
             id="event-enquiry"

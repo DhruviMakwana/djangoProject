@@ -21,20 +21,20 @@ class User(AbstractUser):
 
 # 1. Hero Section
 class HeroSectionHome(models.Model):
-    tagline = models.CharField(max_length=100, default="Curated Luxury")
-    title = models.CharField(max_length=200, default="The Magneto <br /> Experience")
-    subtitle = models.TextField(default="Discover a world where architectural grandeur meets exclusive designer collections. Your journey into high-end retail excellence starts here.")
-    btn1_text = models.CharField(max_length=50, default="Explore Collections")
-    btn1_link = models.CharField(max_length=200, default="#")
-    btn2_text = models.CharField(max_length=50, default="Book Concierge")
-    btn2_link = models.CharField(max_length=200, default="#")
+    tagline = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    subtitle = models.TextField(blank=True, default="")
+    btn1_text = models.CharField(max_length=50, blank=True, default="")
+    btn1_link = models.CharField(max_length=200, blank=True, default="#")
+    btn2_text = models.CharField(max_length=50, blank=True, default="")
+    btn2_link = models.CharField(max_length=200, blank=True, default="#")
     
-    stat1_number = models.CharField(max_length=50, default="120+")
-    stat1_label = models.CharField(max_length=50, default="Stores")
-    stat2_number = models.CharField(max_length=50, default="30+")
-    stat2_label = models.CharField(max_length=50, default="Dining Spots")
-    stat3_number = models.CharField(max_length=50, default="4K")
-    stat3_label = models.CharField(max_length=50, default="Cinemaplex")
+    stat1_number = models.CharField(max_length=50, blank=True, default="")
+    stat1_label = models.CharField(max_length=50, blank=True, default="")
+    stat2_number = models.CharField(max_length=50, blank=True, default="")
+    stat2_label = models.CharField(max_length=50, blank=True, default="")
+    stat3_number = models.CharField(max_length=50, blank=True, default="")
+    stat3_label = models.CharField(max_length=50, blank=True, default="")
 
     image1_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     image2_url = models.FileField(upload_to='uploads/', blank=True, null=True)
@@ -206,11 +206,11 @@ class NewsletterSubscriber(models.Model):
 
 # 7. Events Page - Hero
 class EventHero(models.Model):
-    season = models.CharField(max_length=100, default="Spring season 2026")
-    live_text = models.CharField(max_length=100, default="Live · Limited seats")
-    eyebrow = models.CharField(max_length=100, default="Festivals & experiences")
-    title = models.CharField(max_length=200, default="The city's stage, under our dome")
-    lead = models.TextField(default="International-calibre productions, brand-first activations, and family weekends—curated so every visit feels like opening night.")
+    season = models.CharField(max_length=100, blank=True, default="")
+    live_text = models.CharField(max_length=100, blank=True, default="")
+    eyebrow = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
@@ -301,9 +301,9 @@ class UpcomingEvent(models.Model):
 
 # 11. Services Page - Hero
 class ServiceHero(models.Model):
-    tag = models.CharField(max_length=100, default="Signature Amenities")
-    title = models.CharField(max_length=200, default="Bespoke Luxury <br /> <span>Services</span>")
-    description = models.TextField(default="Elevating your shopping journey with personalized care and seamless convenience. Discover the pinnacle of hospitality at Magneto Mall.")
+    tag = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    description = models.TextField(blank=True, default="")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
@@ -334,14 +334,14 @@ class ServiceItem(models.Model):
 
 # 13. About Page - Hero
 class AboutHero(models.Model):
-    eyebrow = models.CharField(max_length=100, default="Since opening")
-    pill = models.CharField(max_length=100, default="International · Member ICSC")
-    title = models.CharField(max_length=200, default="A destination built for <br /> <span class=\"about-hero-accent\">discerning curiosity</span>")
-    lead = models.TextField(default="Magneto Mall unites global retail, elevated dining, and cultural programming in architecture conceived as a contemporary gallery—open, luminous, and unmistakably premium.")
-    btn1_text = models.CharField(max_length=50, default="Our story")
-    btn1_link = models.CharField(max_length=200, default="#about-intro")
-    btn2_text = models.CharField(max_length=50, default="Partner with us")
-    btn2_link = models.CharField(max_length=200, default="/contact")
+    eyebrow = models.CharField(max_length=100, blank=True, default="")
+    pill = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
+    btn1_text = models.CharField(max_length=50, blank=True, default="")
+    btn1_link = models.CharField(max_length=200, blank=True, default="#about-intro")
+    btn2_text = models.CharField(max_length=50, blank=True, default="")
+    btn2_link = models.CharField(max_length=200, blank=True, default="/contact")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
@@ -355,117 +355,127 @@ class AboutHero(models.Model):
 
 # 14. About Page - Metrics
 class AboutMetric(models.Model):
-    value = models.CharField(max_length=50)
-    label = models.CharField(max_length=100)
+    SECTION_CHOICES = [
+        ("mall_overview", "After banner (1M+, footfall, floors)"),
+        ("excellence", "Page end (29+, 60+, 2Cr+, 250K+)"),
+    ]
+
+    value = models.CharField(max_length=50, blank=True, default="", verbose_name="Number")
+    label = models.CharField(max_length=100, blank=True, default="", verbose_name="Description")
+    section = models.CharField(
+        max_length=20, choices=SECTION_CHOICES, default="excellence", verbose_name="Section on page"
+    )
     order = models.IntegerField(default=0)
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "14. About Metric"
-        verbose_name_plural = "14. About Metrics"
+        verbose_name = "About metric"
+        verbose_name_plural = "About metrics"
 
     def __str__(self):
-        return f"{self.value} - {self.label}"
+        return f"{self.value} - {self.label}" if self.value or self.label else f"Metric #{self.id}"
 
 
-# 15. About Page - Split Sections (Intro & Vision)
+class AboutOverviewFootnote(models.Model):
+    text = models.CharField(
+        max_length=300,
+        blank=True,
+        default="",
+        verbose_name="Footnote under overview cards",
+    )
+
+    class Meta:
+        verbose_name = "About overview footnote"
+        verbose_name_plural = "About overview footnote"
+
+    def __str__(self):
+        return self.text[:60] if self.text else "Overview footnote"
+
+
+# 15. About Page - Split Sections (trusted brand + landmark)
 class AboutSplitSection(models.Model):
-    kicker = models.CharField(max_length=100)
-    title = models.CharField(max_length=200)
-    para1 = models.TextField()
-    para2 = models.TextField(blank=True, null=True)
-    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
-    is_reverse = models.BooleanField(default=False)
+    kicker = models.CharField(max_length=100, blank=True, default="", verbose_name="Small label")
+    title = models.CharField(max_length=200, blank=True, default="", verbose_name="Heading")
+    para1 = models.TextField(blank=True, default="", verbose_name="First paragraph")
+    para2 = models.TextField(blank=True, default="", verbose_name="Second paragraph")
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True, verbose_name="Section photo")
+    is_reverse = models.BooleanField(default=False, verbose_name="Image on left")
     order = models.IntegerField(default=0)
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "15. About Split Section"
-        verbose_name_plural = "15. About Split Sections"
+        verbose_name = "About split section"
+        verbose_name_plural = "About split sections"
 
     def __str__(self):
-        return self.title
+        return self.title or f"Split section #{self.id}"
 
 
-# 16. About Page - Strip Banner
-class AboutStrip(models.Model):
-    kicker = models.CharField(max_length=100, default="Experience")
-    title = models.CharField(max_length=200, default="Arrive once, stay through the day")
-    text = models.TextField(default="Morning coffee on the terrace, midday appointments in private suites, an afternoon exhibition, dinner with skyline views, and a late screening—Magneto is orchestrated so time slows down and every hour has its own texture.")
+# 16. About Page - PPT highlight sections (slide 10 & 11)
+class AboutHighlightSection(models.Model):
+    SECTION_LANDMARK = "landmark"
+    SECTION_GROWTH = "growth"
+    SECTION_CHOICES = [
+        (SECTION_LANDMARK, "Landmark Achievement (PPT slide 10)"),
+        (SECTION_GROWTH, "Driving Growth (PPT slide 11)"),
+    ]
 
-    class Meta:
-        verbose_name = "16. About Strip Banner"
-        verbose_name_plural = "16. About Strip Banner"
+    key = models.CharField(max_length=20, choices=SECTION_CHOICES, unique=True, verbose_name="Section")
+    heading = models.CharField(max_length=200, blank=True, default="", verbose_name="Section heading")
+    intro = models.TextField(blank=True, default="", verbose_name="Introduction paragraph")
+    image_url = models.FileField(
+        upload_to="uploads/",
+        blank=True,
+        null=True,
+        verbose_name="Section image (shown above cards, separate from card text)",
+    )
 
-    def __str__(self):
-        return "About Strip Banner Settings"
-
-
-# 17. About Page - Pillars
-class AboutPillar(models.Model):
-    title = models.CharField(max_length=200)
-    text = models.TextField()
-    icon = models.FileField(upload_to='uploads/', blank=True, null=True)
-    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
-    order = models.IntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', 'id']
-        verbose_name = "17. About Pillar"
-        verbose_name_plural = "17. About Pillars"
-
-    def __str__(self):
-        return self.title
-
-
-# 18. About Page - Gallery Images
-class AboutGalleryImage(models.Model):
-    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
-    alt_text = models.CharField(max_length=200, blank=True, null=True)
-    is_tall = models.BooleanField(default=False)
-    order = models.IntegerField(default=0)
+    order = models.IntegerField(default=0, verbose_name="Section order on page")
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "18. About Gallery Image"
-        verbose_name_plural = "18. About Gallery Images"
+        verbose_name = "About highlight section"
+        verbose_name_plural = "About highlight sections"
 
     def __str__(self):
-        return self.alt_text or f"Gallery Image #{self.id}"
+        return self.get_key_display()
 
 
-# 19. About Page - CTA Banner
-class AboutCta(models.Model):
-    title = models.CharField(max_length=200, default="Plan your next chapter with us")
-    text = models.TextField(default="Leasing, activations, press, and guest services—reach the team that shapes Magneto every day.")
-    btn_text = models.CharField(max_length=50, default="Contact concierge")
-    btn_link = models.CharField(max_length=200, default="/contact")
+class AboutHighlightCard(models.Model):
+    SECTION_CHOICES = AboutHighlightSection.SECTION_CHOICES
+
+    section = models.CharField(max_length=20, choices=SECTION_CHOICES, verbose_name="Section")
+    heading = models.CharField(max_length=200, blank=True, default="", verbose_name="Card heading")
+    subheading = models.CharField(max_length=200, blank=True, default="", verbose_name="Card subheading (optional)")
+    content = models.TextField(blank=True, default="", verbose_name="Card content")
+    order = models.IntegerField(default=0)
 
     class Meta:
-        verbose_name = "19. About CTA Banner"
-        verbose_name_plural = "19. About CTA Banner"
+        ordering = ['section', 'order', 'id']
+        verbose_name = "About highlight card"
+        verbose_name_plural = "About highlight cards"
 
     def __str__(self):
-        return "About CTA Banner Settings"
+        return self.heading or f"Card #{self.id}"
 
 
 # 20. Clubroom Page - Hero
 class ClubroomHero(models.Model):
-    pill1 = models.CharField(max_length=100, default="Level 5 - After dark")
-    pill2 = models.CharField(max_length=100, default="Dress smart - 21+")
-    title_prefix = models.CharField(max_length=100, default="Magneto")
-    title_glow = models.CharField(max_length=100, default="Club Room")
-    lead = models.TextField(default="A nightlife destination with bars, wine rooms, private booths, and a main-floor club designed for late dinners, DJ nights, and bottle service.")
-    btn1_text = models.CharField(max_length=100, default="Reserve a table")
-    btn1_link = models.CharField(max_length=200, default="/contact")
-    btn2_text = models.CharField(max_length=100, default="Tonight's lineup")
-    btn2_link = models.CharField(max_length=200, default="#club-featured")
+    pill1 = models.CharField(max_length=100, blank=True, default="")
+    pill2 = models.CharField(max_length=100, blank=True, default="")
+    title_prefix = models.CharField(max_length=100, blank=True, default="")
+    title_glow = models.CharField(max_length=100, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
+    btn1_text = models.CharField(max_length=100, blank=True, default="")
+    btn1_link = models.CharField(max_length=200, blank=True, default="/contact")
+    btn2_text = models.CharField(max_length=100, blank=True, default="")
+    btn2_link = models.CharField(max_length=200, blank=True, default="#club-featured")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
-        verbose_name = "20. Clubroom Hero"
-        verbose_name_plural = "20. Clubroom Hero"
+        verbose_name = "Office & Space banner"
+        verbose_name_plural = "Office & Space banner"
 
     def __str__(self):
         return "Clubroom Hero Settings"
@@ -478,129 +488,73 @@ class ClubroomMarqueeItem(models.Model):
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "21. Clubroom Marquee Item"
-        verbose_name_plural = "21. Clubroom Marquee Items"
+        verbose_name = "Office & Space marquee line"
+        verbose_name_plural = "Office & Space marquee lines"
 
     def __str__(self):
         return self.text
 
 
-# 22. Clubroom Page - Featured Nights Header & Cards
+# 22. Clubroom Page - Featured section
 class ClubroomFeaturedHeader(models.Model):
-    kicker = models.CharField(max_length=100, default="Featured nights")
-    title = models.CharField(max_length=200, default="Experiences that own the weekend")
-    lead = models.TextField(default="Programming, service, and sound are treated like part of the venue experience, not a side note.")
+    kicker = models.CharField(max_length=100, default="Featured nights", verbose_name="Small label")
+    title = models.CharField(max_length=200, default="Experiences that own the weekend", verbose_name="Section heading")
+    lead = models.TextField(
+        default="Programming, service, and sound are treated like part of the venue experience, not a side note.",
+        verbose_name="Section description",
+    )
 
     class Meta:
-        verbose_name = "22. Clubroom Featured Header"
-        verbose_name_plural = "22. Clubroom Featured Header"
+        verbose_name = "Office & Space featured header"
+        verbose_name_plural = "Office & Space featured header"
 
     def __str__(self):
-        return "Clubroom Featured Header"
+        return self.title or "Featured header"
 
 
 class ClubroomFeaturedNight(models.Model):
-    title = models.CharField(max_length=200)
-    tag = models.CharField(max_length=100)
-    description = models.TextField()
-    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
+    title = models.CharField(max_length=200, verbose_name="Card title")
+    tag = models.CharField(max_length=100, verbose_name="Card tag")
+    description = models.TextField(verbose_name="Card description")
+    image_url = models.FileField(upload_to='uploads/', blank=True, null=True, verbose_name="Card photo")
     order = models.IntegerField(default=0)
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "22. Clubroom Featured Night Card"
-        verbose_name_plural = "22. Clubroom Featured Night Cards"
+        verbose_name = "Office & Space featured card"
+        verbose_name_plural = "Office & Space featured cards"
 
     def __str__(self):
         return self.title
 
 
-# 23. Clubroom Page - Highlights Header & Cards
-class ClubroomHighlightsHeader(models.Model):
-    kicker = models.CharField(max_length=100, default="The standard")
-    title = models.CharField(max_length=200, default="Drinks, ambience, seating")
-    lead = models.TextField(default="Three reasons guests stay longer, book again, and bring a bigger group next time.")
-
-    class Meta:
-        verbose_name = "23. Clubroom Highlights Header"
-        verbose_name_plural = "23. Clubroom Highlights Header"
-
-    def __str__(self):
-        return "Clubroom Highlights Header"
-
-
-class ClubroomHighlight(models.Model):
-    title = models.CharField(max_length=200)
-    text = models.TextField()
-    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
-    order = models.IntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', 'id']
-        verbose_name = "23. Clubroom Highlight Card"
-        verbose_name_plural = "23. Clubroom Highlight Cards"
-
-    def __str__(self):
-        return self.title
-
-
-# 24. Clubroom Page - Venue Sections & Items
-class ClubroomVenueSection(models.Model):
-    kicker = models.CharField(max_length=100)
-    title = models.CharField(max_length=200)
-    lead = models.TextField()
-    order = models.IntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', 'id']
-        verbose_name = "24. Clubroom Venue Section"
-        verbose_name_plural = "24. Clubroom Venue Sections"
-
-    def __str__(self):
-        return self.title
-
-
-class ClubroomVenueItem(models.Model):
-    section = models.ForeignKey(ClubroomVenueSection, on_delete=models.CASCADE, related_name='items')
-    name = models.CharField(max_length=200)
-    vibe = models.CharField(max_length=200)
-    desc = models.TextField()
-    image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
-    order = models.IntegerField(default=0)
-
-    class Meta:
-        ordering = ['order', 'id']
-        verbose_name = "24. Clubroom Venue Item"
-        verbose_name_plural = "24. Clubroom Venue Items"
-
-    def __str__(self):
-        return self.name
-
-
-# 25. Clubroom Page - CTA Banner
+# 23. Clubroom Page - CTA Banner
 class ClubroomCta(models.Model):
-    title = models.CharField(max_length=200, default="Buyouts & brand nights")
-    text = models.TextField(default="Full-floor takeovers, launch parties, and artist after-events with production, security, and hospitality managed through one Magneto desk.")
-    btn_text = models.CharField(max_length=100, default="Plan an event")
-    btn_link = models.CharField(max_length=200, default="/contact")
+    title = models.CharField(max_length=200, default="Buyouts & brand nights", verbose_name="Heading")
+    text = models.TextField(
+        default="Full-floor takeovers, launch parties, and artist after-events with production, security, and hospitality managed through one Magneto desk.",
+        verbose_name="Description",
+    )
+    btn_text = models.CharField(max_length=100, default="Plan an event", verbose_name="Button text")
+    btn_link = models.CharField(max_length=200, default="/contact", verbose_name="Button link")
 
     class Meta:
-        verbose_name = "25. Clubroom CTA Banner"
-        verbose_name_plural = "25. Clubroom CTA Banner"
+        verbose_name = "Office & Space enquiry banner"
+        verbose_name_plural = "Office & Space enquiry banner"
 
     def __str__(self):
-        return "Clubroom CTA Banner Settings"
+        return self.title or "Enquiry banner"
 
 
 # 26. Offices Page - Hero
 class OfficesHero(models.Model):
-    kicker = models.CharField(max_length=100, default="Work above the plaza")
-    title = models.CharField(max_length=200, default="Offices at Magneto")
-    lead = models.TextField(default="Grade-A workspace with strong infrastructure, 24/7 security, and a professional arrival experience designed for modern businesses.")
-    btn1_text = models.CharField(max_length=100, default="Schedule a tour")
-    btn1_link = models.CharField(max_length=200, default="/contact")
-    btn2_text = models.CharField(max_length=100, default="View specifications")
-    btn2_link = models.CharField(max_length=200, default="#offices-spec")
+    kicker = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
+    btn1_text = models.CharField(max_length=100, blank=True, default="")
+    btn1_link = models.CharField(max_length=200, blank=True, default="/contact")
+    btn2_text = models.CharField(max_length=100, blank=True, default="")
+    btn2_link = models.CharField(max_length=200, blank=True, default="#offices-spec")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
@@ -720,9 +674,9 @@ class OfficesCta(models.Model):
 
 # 32. Store Page
 class StoreHero(models.Model):
-    tagline = models.CharField(max_length=100, default="Iconic Boutiques")
-    title = models.CharField(max_length=200, default="The Magneto<br /><em>Store</em>")
-    description = models.TextField(default="World's most coveted brands under one roof — from haute couture to statement footwear and timeless jewellery. Luxury curated for the discerning few.")
+    tagline = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    description = models.TextField(blank=True, default="")
     stat1_num = models.CharField(max_length=50, default="10+")
     stat1_label = models.CharField(max_length=50, default="Brands")
     stat2_num = models.CharField(max_length=50, default="4")
@@ -763,9 +717,9 @@ class StoreBrand(models.Model):
 
 # 33. Food Zone Page
 class FoodZoneHero(models.Model):
-    tagline = models.CharField(max_length=100, default="Culinary Experiences")
-    title = models.CharField(max_length=200, default="Food &amp; <span>Dining</span>")
-    description = models.TextField(default="From casual bites to fine dining — explore Magneto Mall's curated collection of restaurants, cafés, and bars, each offering a distinct culinary journey.")
+    tagline = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    description = models.TextField(blank=True, default="")
     image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
     stat1_num = models.CharField(max_length=50, default="9+")
@@ -833,13 +787,13 @@ class FoodZoneRestaurant(models.Model):
 
 # 34. Fun & Games Page
 class FunGamesHero(models.Model):
-    kicker = models.CharField(max_length=100, default="Play - Compete - Celebrate")
-    title = models.CharField(max_length=200, default="Fun &amp; <span class=\"fun-hero-title-accent\">Games</span>")
-    lead = models.TextField(default="A high-energy entertainment deck inside Magneto with arcades, VR missions, boutique bowling, laser games, and esports for families, friends, and parties.")
-    btn1_text = models.CharField(max_length=50, default="Book a lane")
-    btn1_link = models.CharField(max_length=200, default="/contact")
-    btn2_text = models.CharField(max_length=50, default="Explore experiences")
-    btn2_link = models.CharField(max_length=200, default="#fun-experiences")
+    kicker = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
+    btn1_text = models.CharField(max_length=50, blank=True, default="")
+    btn1_link = models.CharField(max_length=200, blank=True, default="/contact")
+    btn2_text = models.CharField(max_length=50, blank=True, default="")
+    btn2_link = models.CharField(max_length=200, blank=True, default="#fun-experiences")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
@@ -941,9 +895,9 @@ class FunGamesCta(models.Model):
 
 # 35. Movies Page
 class MovieHero(models.Model):
-    eyebrow = models.CharField(max_length=100, default="Magneto Cinemas - Level 4")
-    title = models.CharField(max_length=200, default="Where every frame feels <em>monumental</em>")
-    lead = models.TextField(default="Laser projection, powered recliners, and concierge-calibre service screening international releases day-and-date with major global cities.")
+    eyebrow = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
     formats = models.CharField(max_length=200, default="IMAX, 4DX, Dolby Atmos", help_text="Comma-separated formats")
     stat1_num = models.CharField(max_length=50, default="8")
     stat1_label = models.CharField(max_length=50, default="Auditoriums")
@@ -1074,15 +1028,15 @@ class ContactInquiry(models.Model):
 
 # 37. Contact Page Models
 class ContactHero(models.Model):
-    season_text = models.CharField(max_length=100, default="Guest relations")
-    languages_text = models.CharField(max_length=200, default="UTC−5 · English · Español · 中文")
-    eyebrow = models.CharField(max_length=100, default="Contact")
-    title = models.CharField(max_length=200, default="Arrive with clarity, <em class=\"contact-hero-accent\">leave with ease</em>")
-    lead = models.TextField(default="One address for concierge, leasing, activations, and cinema hospitality. We route every note to the right studio desk—typically within one business day.")
-    btn1_text = models.CharField(max_length=100, default="Send a message")
-    btn1_link = models.CharField(max_length=200, default="#contact-form")
-    btn2_text = models.CharField(max_length=100, default="View map")
-    btn2_link = models.CharField(max_length=200, default="#contact-map")
+    season_text = models.CharField(max_length=100, blank=True, default="")
+    languages_text = models.CharField(max_length=200, blank=True, default="")
+    eyebrow = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
+    btn1_text = models.CharField(max_length=100, blank=True, default="")
+    btn1_link = models.CharField(max_length=200, blank=True, default="#contact-form")
+    btn2_text = models.CharField(max_length=100, blank=True, default="")
+    btn2_link = models.CharField(max_length=200, blank=True, default="#contact-map")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
@@ -1196,26 +1150,16 @@ class ContactBottomCta(models.Model):
 # 38. Privacy Policy Model
 # 14. PR & Media Page
 class PrMediaHero(models.Model):
-    eyebrow = models.CharField(max_length=100, default="Press & media")
-    title = models.CharField(
-        max_length=200,
-        default="Magneto in the <em>spotlight</em>",
-    )
-    lead = models.TextField(
-        default=(
-            "Campaigns, press coverage, social highlights, and mall moments "
-            "captured for partners and visitors."
-        )
-    )
+    eyebrow = models.CharField(max_length=100, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    lead = models.TextField(blank=True, default="")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
     show_banner_content = models.BooleanField(default=True)
-    gallery_kicker = models.CharField(max_length=100, default="Gallery")
-    gallery_title = models.CharField(max_length=200, default="Press, campaigns & social")
-    gallery_lead = models.TextField(
-        default="Screenshots, campaign visuals, and coverage curated by the Magneto team."
-    )
-    spotlight_kicker = models.CharField(max_length=100, default="Highlights")
-    spotlight_title = models.CharField(max_length=200, default="Featured coverage")
+    gallery_kicker = models.CharField(max_length=100, blank=True, default="")
+    gallery_title = models.CharField(max_length=200, blank=True, default="")
+    gallery_lead = models.TextField(blank=True, default="")
+    spotlight_kicker = models.CharField(max_length=100, blank=True, default="")
+    spotlight_title = models.CharField(max_length=200, blank=True, default="")
 
     class Meta:
         verbose_name = "14. PR & Media Hero"
@@ -1230,13 +1174,11 @@ class PrMediaItem(models.Model):
         ("press", "Press coverage"),
         ("social", "Social media"),
         ("campaign", "Campaign"),
-        ("screenshot", "Screenshot / visual"),
-        ("video", "Video still"),
     ]
 
     title = models.CharField(max_length=200)
     caption = models.TextField(blank=True)
-    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default="screenshot")
+    category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default="press")
     image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
     external_link = models.URLField(blank=True)
     published_label = models.CharField(
@@ -1254,6 +1196,37 @@ class PrMediaItem(models.Model):
 
     def __str__(self):
         return self.title
+
+
+# 15. Offers Page
+class OffersHero(models.Model):
+    eyebrow = models.CharField(max_length=100, blank=True, default="", verbose_name="Banner small label")
+    title = models.CharField(max_length=200, blank=True, default="", verbose_name="Banner heading")
+    lead = models.TextField(blank=True, default="", verbose_name="Banner description")
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
+
+    class Meta:
+        verbose_name = "Offers banner"
+        verbose_name_plural = "Offers banner"
+
+    def __str__(self):
+        return "Offers Hero"
+
+
+class OfferCard(models.Model):
+    title = models.CharField(max_length=200, blank=True, default="", verbose_name="Offer title")
+    description = models.TextField(blank=True, default="", verbose_name="Offer description")
+    image_url = models.FileField(upload_to="uploads/", blank=True, null=True, verbose_name="Offer photo")
+    order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Offer card"
+        verbose_name_plural = "Offer cards"
+
+    def __str__(self):
+        return self.title or f"Offer #{self.id}"
 
 
 class PrivacyPolicy(models.Model):

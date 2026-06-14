@@ -16,23 +16,20 @@ from magneto_app.models import (
     HomeEventsSection,
     PrMediaHero,
     PrMediaItem,
+    OffersHero,
+    OfferCard,
     ServiceHero,
     ServiceItem,
     AboutHero,
     AboutMetric,
+    AboutOverviewFootnote,
     AboutSplitSection,
-    AboutStrip,
-    AboutPillar,
-    AboutGalleryImage,
-    AboutCta,
+    AboutHighlightSection,
+    AboutHighlightCard,
     ClubroomHero,
     ClubroomMarqueeItem,
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
-    ClubroomHighlightsHeader,
-    ClubroomHighlight,
-    ClubroomVenueSection,
-    ClubroomVenueItem,
     ClubroomCta,
     OfficesHero,
     OfficesStat,
@@ -84,23 +81,20 @@ from magneto_app.api.serializers import (
     HomeEventsSectionSerializer,
     PrMediaHeroSerializer,
     PrMediaItemSerializer,
+    OffersHeroSerializer,
+    OfferCardSerializer,
     ServiceHeroSerializer,
     ServiceItemSerializer,
     AboutHeroSerializer,
     AboutMetricSerializer,
+    AboutOverviewFootnoteSerializer,
     AboutSplitSectionSerializer,
-    AboutStripSerializer,
-    AboutPillarSerializer,
-    AboutGalleryImageSerializer,
-    AboutCtaSerializer,
+    AboutHighlightSectionSerializer,
+    AboutHighlightCardSerializer,
     ClubroomHeroSerializer,
     ClubroomMarqueeItemSerializer,
     ClubroomFeaturedHeaderSerializer,
     ClubroomFeaturedNightSerializer,
-    ClubroomHighlightsHeaderSerializer,
-    ClubroomHighlightSerializer,
-    ClubroomVenueSectionSerializer,
-    ClubroomVenueItemSerializer,
     ClubroomCtaSerializer,
     OfficesHeroSerializer,
     OfficesStatSerializer,
@@ -221,22 +215,35 @@ def get_services_page_data(request):
 def get_about_page_data(request):
     hero = AboutHero.objects.first()
     metrics = AboutMetric.objects.all()
+    footnote = AboutOverviewFootnote.objects.first()
     splits = AboutSplitSection.objects.all()
-    strip = AboutStrip.objects.first()
-    pillars = AboutPillar.objects.all()
-    gallery = AboutGalleryImage.objects.all()
-    cta = AboutCta.objects.first()
+    highlight_sections = AboutHighlightSection.objects.all().order_by("order", "id")
 
     context = {'request': request}
 
     return {
         "hero": AboutHeroSerializer(hero, context=context).data if hero else None,
-        "metrics": AboutMetricSerializer(metrics, many=True, context=context).data,
+        "overview_footnote": AboutOverviewFootnoteSerializer(footnote, context=context).data if footnote else None,
+        "overview_metrics": AboutMetricSerializer(
+            metrics.filter(section="mall_overview"), many=True, context=context
+        ).data,
+        "excellence_metrics": AboutMetricSerializer(
+            metrics.filter(section="excellence"), many=True, context=context
+        ).data,
         "splits": AboutSplitSectionSerializer(splits, many=True, context=context).data,
-        "strip": AboutStripSerializer(strip, context=context).data if strip else None,
-        "pillars": AboutPillarSerializer(pillars, many=True, context=context).data,
-        "gallery": AboutGalleryImageSerializer(gallery, many=True, context=context).data,
-        "cta": AboutCtaSerializer(cta, context=context).data if cta else None,
+        "highlight_sections": AboutHighlightSectionSerializer(
+            highlight_sections, many=True, context=context
+        ).data,
+    }
+
+
+def get_offers_page_data(request):
+    hero = OffersHero.objects.first()
+    cards = OfferCard.objects.all()
+    context = {"request": request}
+    return {
+        "hero": OffersHeroSerializer(hero, context=context).data if hero else None,
+        "cards": OfferCardSerializer(cards, many=True, context=context).data,
     }
 
 
@@ -245,9 +252,6 @@ def get_clubroom_page_data(request):
     marquee = ClubroomMarqueeItem.objects.all()
     featured_header = ClubroomFeaturedHeader.objects.first()
     featured_nights = ClubroomFeaturedNight.objects.all()
-    highlights_header = ClubroomHighlightsHeader.objects.first()
-    highlights = ClubroomHighlight.objects.all()
-    venue_sections = ClubroomVenueSection.objects.prefetch_related('items').all()
     cta = ClubroomCta.objects.first()
 
     context = {'request': request}
@@ -258,9 +262,6 @@ def get_clubroom_page_data(request):
         "marquee_items": ClubroomMarqueeItemSerializer(marquee, many=True, context=context).data,
         "featured_header": ClubroomFeaturedHeaderSerializer(featured_header, context=context).data if featured_header else None,
         "featured_nights": ClubroomFeaturedNightSerializer(featured_nights, many=True, context=context).data,
-        "highlights_header": ClubroomHighlightsHeaderSerializer(highlights_header, context=context).data if highlights_header else None,
-        "highlights": ClubroomHighlightSerializer(highlights, many=True, context=context).data,
-        "venue_sections": ClubroomVenueSectionSerializer(venue_sections, many=True, context=context).data,
         "cta": ClubroomCtaSerializer(cta, context=context).data if cta else None,
     }
 

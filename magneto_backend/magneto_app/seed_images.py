@@ -2,9 +2,7 @@
 from django.core.management.base import BaseCommand
 
 from magneto_app.mall_photos import (
-    ABOUT_GALLERY,
     ATRIUM_MULTI,
-    CORRIDOR_CROSSWORD,
     EXPERIENCE_POOL,
     EXTERIOR,
     FOOD_COURT,
@@ -18,12 +16,9 @@ from magneto_app.mall_photos import (
     resolve_fun_photo,
 )
 from magneto_app.models import (
-    AboutGalleryImage,
-    AboutPillar,
     AboutSplitSection,
+    AboutHighlightSection,
     ClubroomFeaturedNight,
-    ClubroomHighlight,
-    ClubroomVenueItem,
     ExtraordinaryExperience,
     FunGamesFeature,
     IconicBoutiqueBrand,
@@ -61,22 +56,13 @@ class Command(BaseCommand):
             split.save()
         self.stdout.write(f"  About splits: {AboutSplitSection.objects.count()}")
 
-        for i, pillar in enumerate(AboutPillar.objects.order_by("order"), 0):
-            pools = [STORE_POOL, [FOOD_COURT, ATRIUM_MULTI], [EXTERIOR, CORRIDOR_CROSSWORD], [STORES_LIFESTYLE]]
-            img = pools[i % len(pools)][i % len(pools[i % len(pools)])]
-            pillar.image_url = media(img, "about_pillars", f"pillar_{pillar.order}")
-            pillar.save()
-        self.stdout.write(f"  About pillars: {AboutPillar.objects.count()}")
-
-        AboutGalleryImage.objects.all().delete()
-        for order, (img, alt, tall) in enumerate(ABOUT_GALLERY, 1):
-            AboutGalleryImage.objects.create(
-                image_url=media(img, "about_gallery", f"gallery_{order}"),
-                alt_text=alt,
-                is_tall=tall,
-                order=order,
-            )
-        self.stdout.write(f"  About gallery: {len(ABOUT_GALLERY)} photos")
+        landmark = AboutHighlightSection.objects.filter(
+            key=AboutHighlightSection.SECTION_LANDMARK
+        ).first()
+        if landmark and not landmark.image_url:
+            landmark.image_url = media(STORES_LIFESTYLE, "about_highlights", "landmark_section_image")
+            landmark.save()
+        self.stdout.write("  About highlight sections updated")
 
         for i, f in enumerate(FunGamesFeature.objects.order_by("order"), 0):
             matched = resolve_fun_photo(f.title)
@@ -97,29 +83,8 @@ class Command(BaseCommand):
             night.image_url = media(club_pool[i % len(club_pool)], "clubroom", f"night_{night.order}")
             night.save()
 
-        for i, h in enumerate(ClubroomHighlight.objects.order_by("order"), 0):
-            h.image_url = media(club_pool[(i + 1) % len(club_pool)], "clubroom_highlights", f"hl_{h.order}")
-            h.save()
-
-        from magneto_app.mall_photos import ATRIUM_PVR, FOOD_COURT
-
-        venue_photos = {
-            "10 downing street pub": FOOD_COURT,
-            "10 downing street": FOOD_COURT,
-            "pvr cinemas": ATRIUM_PVR,
-            "deluxe room": f"{official}/guestrooms-gallery-08.jpg",
-            "executive suite": f"{official}/guestrooms-gallery-09.jpg",
-        }
-        for item in ClubroomVenueItem.objects.order_by("section__order", "order"):
-            key = (item.name or "").strip().lower()
-            path = venue_photos.get(key, club_pool[item.order % len(club_pool)])
-            item.image_url = media(path, "clubroom_venue", f"venue_{item.order}_{item.section_id}")
-            item.save()
-
         self.stdout.write(
-            f"  Clubroom cards: {ClubroomFeaturedNight.objects.count()} featured, "
-            f"{ClubroomHighlight.objects.count()} highlights, "
-            f"{ClubroomVenueItem.objects.count()} venue items"
+            f"  Office & Space featured cards: {ClubroomFeaturedNight.objects.count()}"
         )
 
         self.stdout.write(self.style.SUCCESS("Real mall photos applied to all sections."))
