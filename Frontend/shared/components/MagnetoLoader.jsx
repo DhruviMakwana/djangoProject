@@ -1,13 +1,12 @@
 "use client";
 
-import { BRAND_LOGO_MARK } from "@/shared/config/mallPhotos";
+import { BRAND_LOADER_IMAGE } from "@/shared/config/mallPhotos";
 
-/** Magneto ribbon M mark — crisp on white splash (2x asset, display-sized). */
+/** Magneto “Toh chalein” loader — shown on route and page data loading. */
 export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
   const isInline = variant === "inline";
   const isCompact = variant === "compact";
-  const displayHeight = isInline ? 72 : isCompact ? 120 : 160;
-  const displayWidth = Math.round(displayHeight * (337 / 320));
+  const maxHeight = isInline ? 72 : isCompact ? 140 : 220;
 
   return (
     <div
@@ -18,11 +17,10 @@ export default function MagnetoLoader({ variant = "full", label = "Loading" }) {
     >
       <div className="magneto-loader__logo-stage">
         <img
-          src={BRAND_LOGO_MARK}
+          src={BRAND_LOADER_IMAGE}
           alt=""
-          className="magneto-loader__logo magneto-loader__logo--mark"
-          width={displayWidth}
-          height={displayHeight}
+          className="magneto-loader__logo magneto-loader__logo--campaign"
+          style={{ maxHeight: `min(52vw, ${maxHeight}px)` }}
           decoding="async"
         />
       </div>

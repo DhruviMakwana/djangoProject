@@ -31,6 +31,8 @@ from magneto_app.models import (
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
     ClubroomCta,
+    ClubroomBrandCollabHeader,
+    ClubroomBrandCollabCard,
     OfficesHero,
     OfficesStat,
     OfficesSplitSection,
@@ -96,6 +98,8 @@ from magneto_app.api.serializers import (
     ClubroomFeaturedHeaderSerializer,
     ClubroomFeaturedNightSerializer,
     ClubroomCtaSerializer,
+    ClubroomBrandCollabHeaderSerializer,
+    ClubroomBrandCollabCardSerializer,
     OfficesHeroSerializer,
     OfficesStatSerializer,
     OfficesSplitSectionSerializer,
@@ -252,6 +256,8 @@ def get_clubroom_page_data(request):
     marquee = ClubroomMarqueeItem.objects.all()
     featured_header = ClubroomFeaturedHeader.objects.first()
     featured_nights = ClubroomFeaturedNight.objects.all()
+    brand_collab_header = ClubroomBrandCollabHeader.objects.first()
+    brand_collab_cards = ClubroomBrandCollabCard.objects.all()
     cta = ClubroomCta.objects.first()
 
     context = {'request': request}
@@ -262,6 +268,8 @@ def get_clubroom_page_data(request):
         "marquee_items": ClubroomMarqueeItemSerializer(marquee, many=True, context=context).data,
         "featured_header": ClubroomFeaturedHeaderSerializer(featured_header, context=context).data if featured_header else None,
         "featured_nights": ClubroomFeaturedNightSerializer(featured_nights, many=True, context=context).data,
+        "brand_collab_header": ClubroomBrandCollabHeaderSerializer(brand_collab_header, context=context).data if brand_collab_header else None,
+        "brand_collab_cards": ClubroomBrandCollabCardSerializer(brand_collab_cards, many=True, context=context).data,
         "cta": ClubroomCtaSerializer(cta, context=context).data if cta else None,
     }
 

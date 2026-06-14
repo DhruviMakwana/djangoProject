@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useClubroomData } from "../state/useClubroomData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import ClubroomEnquiryForm from "./ClubroomEnquiryForm";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import "@/styles/brand-events-enquiry.css";
 
 export default function ClubroomEnquirePage() {
   const { isLoading, hero, featuredNights } = useClubroomData();
+  const showPageLoader = useBrandPageLoading(isLoading);
   const heroImage = resolveImageUrl(hero?.banner_image_url);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading clubroom enquiry" />;
   }
 

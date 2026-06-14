@@ -2,7 +2,7 @@
 import { useState, useMemo } from "react";
 import "@/styles/academia-public-pages.css";
 import { useFoodZoneData } from "../state/useFoodZoneData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
@@ -25,6 +25,7 @@ const BuildingIcon = () => (
 );
 export default function FoodZonePage() {
   const { hero, bannerSlides, restaurants, categories, cuisines, floors, isLoading } = useFoodZoneData();
+  const showPageLoader = useBrandPageLoading(isLoading);
   const [selectedCategories, setSelectedCategories] = useState(() => new Set());
   const [selectedCuisines, setSelectedCuisines] = useState(() => new Set());
   const [selectedFloors, setSelectedFloors] = useState(() => new Set());
@@ -51,7 +52,7 @@ export default function FoodZonePage() {
     !isAllFilterActive(selectedCuisines) ||
     !isAllFilterActive(selectedFloors);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading food zone" />;
   }
 

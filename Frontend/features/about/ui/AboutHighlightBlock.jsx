@@ -1,5 +1,3 @@
-import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-
 const LANDMARK_TONES = ["teal", "blue", "blue", "purple"];
 
 function AboutHighlightTextCard({ heading, subheading, content, tone }) {
@@ -18,13 +16,12 @@ function AboutHighlightTextCard({ heading, subheading, content, tone }) {
 export default function AboutHighlightBlock({ section }) {
   if (!section) return null;
 
-  const image = resolveImageUrl(section.img_url || section.image_url);
   const cards = (section.cards || []).filter(
     (c) => c.heading || c.subheading || c.content
   );
   const sectionKey = section.key || "landmark";
 
-  if (!section.heading && !section.intro && !image && cards.length === 0) {
+  if (!section.heading && !section.intro && cards.length === 0) {
     return null;
   }
 
@@ -38,22 +35,8 @@ export default function AboutHighlightBlock({ section }) {
           <h2 className="about-highlight-section__heading">{section.heading}</h2>
         ) : null}
 
-        {image && sectionKey !== "landmark" ? (
-          <figure className="about-highlight-section__image about-io">
-            <img
-              src={image}
-              alt={section.heading || "Magneto The Mall"}
-              loading="lazy"
-            />
-          </figure>
-        ) : null}
-
         {section.intro ? (
-          <p
-            className={`about-highlight-section__intro about-io${
-              sectionKey === "growth" ? " about-highlight-section__intro--plain" : ""
-            }`}
-          >
+          <p className="about-highlight-section__intro about-highlight-section__intro--plain about-io">
             {section.intro}
           </p>
         ) : null}

@@ -471,3 +471,23 @@
   display: block !important;
   vertical-align: top;
 }
+
+/* About — image banner must fill width/height (overrides generic page-image-banner) */
+.site-page-shell[data-brand-page="about"] .about-page-banner.page-image-banner {
+  position: relative;
+  min-height: min(52vh, 520px) !important;
+  max-height: min(72vh, 680px);
+  overflow: hidden !important;
+  background: #1e2a5e;
+}
+
+.site-page-shell[data-brand-page="about"] .about-page-banner.page-image-banner img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center;
+}

@@ -77,6 +77,11 @@ body[data-brand-page="privacy"] {
   --brand-page-background: var(--brand-surface-purple);
 }
 
+.site-page-shell[data-brand-page="offers"],
+body[data-brand-page="offers"] {
+  --brand-page-background: var(--brand-surface-orange);
+}
+
 /* Solid page colour — header is opaque white; no white band (prevents scroll gap) */
 .site-page-shell,
 body[data-brand-page] {

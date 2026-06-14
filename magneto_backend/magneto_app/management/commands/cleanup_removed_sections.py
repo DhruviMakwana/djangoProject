@@ -8,4 +8,4 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         purge_removed_frontend_sections(self.stdout, self.style)
-        self.stdout.write(self.style.SUCCESS("Cleanup complete. Run seed_offices to refresh Offizo copy."))
+        self.stdout.write(self.style.SUCCESS("Cleanup complete. Run seed_management to refresh CMS data."))

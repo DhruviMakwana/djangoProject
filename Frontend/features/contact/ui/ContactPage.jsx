@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useContactData } from "../state/useContactData";
 import { submitContactInquiry } from "../services/contact.service";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
+import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
@@ -12,11 +13,18 @@ import "@/styles/academia-public-pages.css";
 export default function ContactPage() {
   const siteContact = useSiteSettings();
   const { isLoading, hero, marquee, stats, reachInfo, bottomCta } = useContactData();
+  const showPageLoader = useBrandPageLoading(isLoading);
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  if (isLoading) {
+  useScrollReveal(".contact-io", !showPageLoader, {
+    rootMargin: "0px 0px -6% 0px",
+    threshold: 0.08,
+    revision: stats.length,
+  });
+
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading contact" />;
   }
 

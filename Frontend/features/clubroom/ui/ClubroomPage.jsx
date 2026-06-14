@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
 import { useClubroomData } from "../state/useClubroomData";
 import { useOfficesData } from "@/features/offices/state/useOfficesData";
 import OfficesSections from "@/features/offices/ui/OfficesSections";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
+import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import ClubShowcaseCard from "./ClubShowcaseCard";
+import BrandCollabCard from "./BrandCollabCard";
 
 /** Office & Space — clubroom guestrooms/venues + Offizo workspaces. */
 export default function ClubroomPage() {
@@ -16,6 +17,7 @@ export default function ClubroomPage() {
   const offices = useOfficesData();
 
   const isLoading = club.isLoading || offices.isLoading;
+  const showPageLoader = useBrandPageLoading(isLoading);
 
   const {
     hero,
@@ -23,33 +25,18 @@ export default function ClubroomPage() {
     marqueeItems,
     featuredHeader,
     featuredNights,
+    brandCollabHeader,
+    brandCollabCards,
     cta,
   } = club;
 
-  useEffect(() => {
-    if (isLoading) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nodes = document.querySelectorAll(".club-io, .offices-io");
-    if (reduced) {
-      nodes.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
-    );
-    nodes.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, [isLoading]);
+  useScrollReveal(".club-io, .offices-io", !showPageLoader, {
+    rootMargin: "0px 0px -8% 0px",
+    threshold: 0.06,
+    revision: featuredNights.length + brandCollabCards.length,
+  });
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading office and space" />;
   }
 
@@ -64,6 +51,16 @@ export default function ClubroomPage() {
         desc: fn.description,
         image: resolveImageUrl(fn.img_url || fn.image_url),
       }))
+    : [];
+  const displayBrandCollab = brandCollabCards
+    ? brandCollabCards
+        .map((card) => ({
+          id: card.id,
+          title: card.title,
+          desc: card.description,
+          image: resolveImageUrl(card.img_url || card.image_url),
+        }))
+        .filter((card) => card.title || card.desc || card.image)
     : [];
   const displayCta = cta;
 
@@ -162,6 +159,38 @@ export default function ClubroomPage() {
             <a href={displayCta.btn_link} className="club-btn club-btn--gold">
               {displayCta.btn_text}
             </a>
+          </div>
+        </section>
+      )}
+
+      {displayBrandCollab.length > 0 && (
+        <section
+          className="club-brand-collab-wrap"
+          id="brand-collaboration"
+          aria-labelledby="club-brand-collab-heading"
+        >
+          <div className="club-container">
+            <header className="club-section-head club-io">
+              {brandCollabHeader?.kicker ? (
+                <span className="club-kicker">{brandCollabHeader.kicker}</span>
+              ) : null}
+              <h2 id="club-brand-collab-heading">
+                {brandCollabHeader?.title || "Brand & collaboration"}
+              </h2>
+              {brandCollabHeader?.lead ? (
+                <p className="club-section-lead">{brandCollabHeader.lead}</p>
+              ) : null}
+            </header>
+            <ul className="club-brand-collab-grid">
+              {displayBrandCollab.map((card) => (
+                <BrandCollabCard
+                  key={card.id}
+                  image={card.image}
+                  title={card.title}
+                  description={card.desc}
+                />
+              ))}
+            </ul>
           </div>
         </section>
       )}

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useStoreData } from "../state/useStoreData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import {
@@ -15,6 +15,7 @@ import "@/styles/academia-public-pages.css";
 
 export default function StorePage() {
   const { hero, bannerSlides, brands, categories, floors, isLoading } = useStoreData();
+  const showPageLoader = useBrandPageLoading(isLoading);
   const [selectedCategories, setSelectedCategories] = useState(() => new Set());
   const [selectedFloors, setSelectedFloors] = useState(() => new Set());
   const [brokenImages, setBrokenImages] = useState({});
@@ -60,7 +61,7 @@ export default function StorePage() {
       .slice(0, 2)
       .toUpperCase();
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading store" />;
   }
 

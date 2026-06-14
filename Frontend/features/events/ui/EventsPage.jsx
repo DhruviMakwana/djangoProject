@@ -3,7 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
+import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import EventsFeaturedSpotlight from "./EventsFeaturedSpotlight";
@@ -68,8 +69,15 @@ function EventsCardGrid({ events, gridClassName = "events-upcoming-grid" }) {
 
 export default function EventsPage() {
   const { isLoading, hero, bannerSlides, highlights, featured, upcoming } = useEventsData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  if (isLoading) {
+  useScrollReveal(".events-io", !showPageLoader, {
+    rootMargin: "0px 0px -8% 0px",
+    threshold: 0.06,
+    revision: featured.length + upcoming.length,
+  });
+
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading events" />;
   }
 

@@ -2,26 +2,25 @@
 
 import React from "react";
 import { useServicesData } from "../state/useServicesData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import "@/styles/academia-public-pages.css";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
 import ServicesEnquiryForm from "./ServicesEnquiryForm";
+import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 
 function resolveIconSrc(icon) {
   if (!icon) return null;
   const value = icon.trim();
   if (value.startsWith("<svg")) return null;
-  if (value.startsWith("http://") || value.startsWith("https://") || value.startsWith("/")) {
-    return value;
-  }
-  return `/${value.replace(/^\/+/, "")}`;
+  return resolveImageUrl(value);
 }
 
 export default function ServicesPage() {
   const { hero, services, isLoading } = useServicesData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading services" />;
   }
 

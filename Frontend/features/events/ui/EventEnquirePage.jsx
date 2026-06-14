@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import EventEnquiryForm from "./EventEnquiryForm";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import "@/styles/academia-public-pages.css";
 
 export default function EventEnquirePage() {
   const { isLoading, upcoming, featured } = useEventsData();
+  const showPageLoader = useBrandPageLoading(isLoading);
   const heroImage =
     resolveImageUrl(featured[0]?.img_url || featured[0]?.image_url) ||
     resolveImageUrl(upcoming[0]?.img_url || upcoming[0]?.image_url);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading event enquiry" />;
   }
 

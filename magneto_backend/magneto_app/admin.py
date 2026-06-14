@@ -37,6 +37,8 @@ from .models import (
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
     ClubroomCta,
+    ClubroomBrandCollabHeader,
+    ClubroomBrandCollabCard,
     OfficesHero,
     OfficesStat,
     OfficesSplitSection,
@@ -280,6 +282,17 @@ class ClubroomFeaturedNightAdmin(admin.ModelAdmin):
 @admin.register(ClubroomCta)
 class ClubroomCtaAdmin(admin.ModelAdmin):
     list_display = ['title', 'btn_text']
+
+
+@admin.register(ClubroomBrandCollabHeader)
+class ClubroomBrandCollabHeaderAdmin(admin.ModelAdmin):
+    list_display = ['title', 'kicker']
+
+
+@admin.register(ClubroomBrandCollabCard)
+class ClubroomBrandCollabCardAdmin(admin.ModelAdmin):
+    list_display = ['title', 'order']
+    list_editable = ['order']
 
 
 # Offices — embedded on /clubroom#offices; hero image only on /clubroom/offices/enquire

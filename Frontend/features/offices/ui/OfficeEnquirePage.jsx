@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useOfficesData } from "../state/useOfficesData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import OfficeEnquiryForm from "./OfficeEnquiryForm";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import "@/styles/brand-events-enquiry.css";
 
 export default function OfficeEnquirePage() {
   const { isLoading, hero } = useOfficesData();
+  const showPageLoader = useBrandPageLoading(isLoading);
   const heroImage = resolveImageUrl(hero?.banner_image_url);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading office enquiry" />;
   }
 

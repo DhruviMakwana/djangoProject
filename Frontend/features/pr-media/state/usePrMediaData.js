@@ -3,6 +3,7 @@ import { loadPrMediaPage } from "../services/pr-media.service";
 import { devConsoleError } from "@/core/utils/devLog";
 
 const CATEGORIES = [
+  { id: "new_launch", label: "New Launch" },
   { id: "press", label: "Press" },
   { id: "social", label: "Social" },
   { id: "campaign", label: "Campaigns" },
@@ -11,7 +12,7 @@ const CATEGORIES = [
 export function usePrMediaData() {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState("press");
+  const [activeCategory, setActiveCategory] = useState("new_launch");
 
   useEffect(() => {
     setIsLoading(true);

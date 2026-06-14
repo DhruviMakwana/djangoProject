@@ -24,6 +24,8 @@ export function useClubroomData() {
   const marqueeItems = clubroomData?.marquee_items || [];
   const featuredHeader = clubroomData?.featured_header || null;
   const featuredNights = clubroomData?.featured_nights || [];
+  const brandCollabHeader = clubroomData?.brand_collab_header || null;
+  const brandCollabCards = clubroomData?.brand_collab_cards || [];
   const cta = clubroomData?.cta || null;
 
   return {
@@ -32,6 +34,8 @@ export function useClubroomData() {
     marqueeItems,
     featuredHeader,
     featuredNights,
+    brandCollabHeader,
+    brandCollabCards,
     cta,
     isLoading,
   };

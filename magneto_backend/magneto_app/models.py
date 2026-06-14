@@ -546,6 +546,35 @@ class ClubroomCta(models.Model):
         return self.title or "Enquiry banner"
 
 
+# 24. Clubroom Page - Brand & Collaboration
+class ClubroomBrandCollabHeader(models.Model):
+    kicker = models.CharField(max_length=100, blank=True, default="", verbose_name="Small label")
+    title = models.CharField(max_length=200, blank=True, default="", verbose_name="Section heading")
+    lead = models.TextField(blank=True, default="", verbose_name="Section description")
+
+    class Meta:
+        verbose_name = "Brand & collaboration header"
+        verbose_name_plural = "Brand & collaboration header"
+
+    def __str__(self):
+        return self.title or "Brand & collaboration"
+
+
+class ClubroomBrandCollabCard(models.Model):
+    title = models.CharField(max_length=200, blank=True, default="", verbose_name="Brand name")
+    description = models.TextField(blank=True, default="", verbose_name="Collaboration description")
+    image_url = models.FileField(upload_to="uploads/", blank=True, null=True, verbose_name="Brand photo")
+    order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Brand & collaboration card"
+        verbose_name_plural = "Brand & collaboration cards"
+
+    def __str__(self):
+        return self.title or f"Brand card #{self.id}"
+
+
 # 26. Offices Page - Hero
 class OfficesHero(models.Model):
     kicker = models.CharField(max_length=100, blank=True, default="")
@@ -1041,8 +1070,8 @@ class ContactHero(models.Model):
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
-        verbose_name = "37. Contact Hero"
-        verbose_name_plural = "37. Contact Hero"
+        verbose_name = "Contact Hero"
+        verbose_name_plural = "Contact Hero"
 
     def __str__(self):
         return "Contact Page Hero Settings"
@@ -1054,8 +1083,8 @@ class ContactMarqueeItem(models.Model):
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "37. Contact Marquee Item"
-        verbose_name_plural = "37. Contact Marquee Items"
+        verbose_name = "Contact Marquee Item"
+        verbose_name_plural = "Contact Marquee Items"
 
     def __str__(self):
         return self.text
@@ -1069,8 +1098,8 @@ class ContactStat(models.Model):
 
     class Meta:
         ordering = ['order', 'id']
-        verbose_name = "37. Contact Stat"
-        verbose_name_plural = "37. Contact Stats"
+        verbose_name = "Contact Stat"
+        verbose_name_plural = "Contact Stats"
 
     def __str__(self):
         return f"{self.value} - {self.label}"
@@ -1106,8 +1135,8 @@ class ContactReachInfo(models.Model):
     )
 
     class Meta:
-        verbose_name = "37. Contact Reach Info"
-        verbose_name_plural = "37. Contact Reach Info"
+        verbose_name = "Contact Reach Info"
+        verbose_name_plural = "Contact Reach Info"
 
     def __str__(self):
         return "Contact Page Reach Info & Map Settings"
@@ -1140,8 +1169,8 @@ class ContactBottomCta(models.Model):
     btn_link = models.CharField(max_length=200, default="mailto:visits@magnetomall.example")
 
     class Meta:
-        verbose_name = "37. Contact Bottom CTA"
-        verbose_name_plural = "37. Contact Bottom CTA"
+        verbose_name = "Contact Bottom CTA"
+        verbose_name_plural = "Contact Bottom CTA"
 
     def __str__(self):
         return "Contact Bottom CTA Settings"
@@ -1174,6 +1203,7 @@ class PrMediaItem(models.Model):
         ("press", "Press coverage"),
         ("social", "Social media"),
         ("campaign", "Campaign"),
+        ("new_launch", "New launch"),
     ]
 
     title = models.CharField(max_length=200)

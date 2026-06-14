@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
 import { useOfficesData } from "../state/useOfficesData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
+import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import ContentOverBanner from "@/shared/components/ContentOverBanner";
@@ -20,31 +20,13 @@ export default function OfficesPage() {
     cta,
     isLoading
   } = useOfficesData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  useEffect(() => {
-    if (isLoading) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nodes = document.querySelectorAll(".offices-io");
-    if (reduced) {
-      nodes.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.07 }
-    );
-    nodes.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, [isLoading]);
+  useScrollReveal(".offices-io", !showPageLoader, {
+    revision: stats.length + splits.length + suites.length,
+  });
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading offices" />;
   }
 

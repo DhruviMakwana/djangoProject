@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useMoviesData } from "../state/useMoviesData";
 import PageImageBanner from "@/shared/components/PageImageBanner";
 import HeroBackdrop from "@/shared/components/HeroBackdrop";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import { PVR_BOOKMYSHOW_URL, PVR_BOOK_LABEL, resolveBookMyShowUrl } from "@/shared/config/pvrCinema";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
+import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 
 function MovieCardArticle({ m, spotlightId }) {
   const anchor = m.id === spotlightId ? `movie-${m.id}-grid` : `movie-${m.id}`;
@@ -41,6 +42,7 @@ function MovieCardArticle({ m, spotlightId }) {
 
 export default function MoviesPage() {
   const { hero, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
   const spotlight = useMemo(() => {
     const pool = movies.filter((m) => m.category === "now-showing");
@@ -67,43 +69,21 @@ export default function MoviesPage() {
   const bookUrl = resolveBookMyShowUrl(cta?.btn_link);
   const bookLabel = cta?.btn_text || PVR_BOOK_LABEL;
 
-  useEffect(() => {
-    if (isLoading) return;
-
-    const nodes = document.querySelectorAll(".movies-io");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      nodes.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    // Now-showing block is above the fold — show immediately (no scroll-reveal delay)
-    document
-      .querySelectorAll(
-        ".movies-spotlight, .movies-section-head, .movies-category-section, .movies-category-section .movie-card"
-      )
-      .forEach((el) => el.classList.add("is-visible"));
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -4% 0px", threshold: 0.02 }
-    );
-    nodes.forEach((el) => {
-      if (!el.classList.contains("is-visible")) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, [isLoading, nowShowingMovies.length, spotlight?.id]);
+  useScrollReveal(".movies-io", !showPageLoader, {
+    rootMargin: "0px 0px -4% 0px",
+    threshold: 0.02,
+    revision: nowShowingMovies.length + (spotlight?.id ?? 0),
+    markVisibleImmediately: [
+      ".movies-spotlight",
+      ".movies-section-head",
+      ".movies-category-section",
+      ".movies-category-section .movie-card",
+    ],
+  });
 
   const imageOnly = hero && !showBannerContent(hero, true);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading movies" />;
   }
 

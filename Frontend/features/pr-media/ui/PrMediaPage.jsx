@@ -1,9 +1,7 @@
 "use client";
 
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import PageImageBanner from "@/shared/components/PageImageBanner";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import ContentOverBanner from "@/shared/components/ContentOverBanner";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { usePrMediaData } from "../state/usePrMediaData";
 import "@/styles/brand-pr-media-page.css";
@@ -12,6 +10,7 @@ const CATEGORY_LABELS = {
   press: "Press",
   social: "Social",
   campaign: "Campaign",
+  new_launch: "New Launch",
 };
 
 export default function PrMediaPage() {
@@ -24,25 +23,17 @@ export default function PrMediaPage() {
     activeCategory,
     setActiveCategory,
   } = usePrMediaData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading PR and media" />;
   }
 
-  const imageOnly = hero && !showBannerContent(hero, false);
   const spotlight = featuredItems.length > 0 ? featuredItems : filteredItems.slice(0, 2);
 
   return (
-    <main className={`pr-media-page${imageOnly ? " pr-media-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageImageBanner
-          pageId="pr-media"
-          hero={hero}
-          className="pr-media-page-banner page-image-banner"
-          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "PR and Media at Magneto The Mall"}
-          alt="PR and media at Magneto The Mall, Raipur"
-        />
-      ) : hero ? (
+    <main className="pr-media-page">
+      {hero ? (
         <ContentOverBanner
           hero={hero}
           className="pr-media-hero"
@@ -51,7 +42,7 @@ export default function PrMediaPage() {
           innerClassName="pr-media-hero-inner pr-media-container"
           ariaLabel="PR and Media at Magneto"
         >
-          <span className="pr-media-kicker">{hero.eyebrow}</span>
+          <span className="pr-media-kicker">{hero.eyebrow || "PR & Media"}</span>
           <h1 className="pr-media-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
           <p className="pr-media-hero-lead">{hero.lead}</p>
         </ContentOverBanner>

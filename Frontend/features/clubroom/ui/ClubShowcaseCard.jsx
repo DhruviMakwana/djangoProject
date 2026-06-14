@@ -10,14 +10,18 @@ export default function ClubShowcaseCard({
   return (
     <li className={`club-showcase-card club-io ${className}`.trim()}>
       <article className="club-showcase-card__inner">
-        <img
-          className="club-showcase-card__img"
-          src={image}
-          alt=""
-          width={1000}
-          height={667}
-          loading="lazy"
-        />
+        {image ? (
+          <img
+            className="club-showcase-card__img"
+            src={image}
+            alt=""
+            width={1000}
+            height={667}
+            loading="lazy"
+          />
+        ) : (
+          <div className="club-showcase-card__placeholder" aria-hidden="true" />
+        )}
         <div className="club-showcase-card__scrim" aria-hidden="true" />
         <div className="club-showcase-card__frame" aria-hidden="true" />
         <div className="club-showcase-card__content">

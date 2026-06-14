@@ -1,38 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
 import { useFunGamesData } from "../state/useFunGamesData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
+import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import ContentOverBanner from "@/shared/components/ContentOverBanner";
 import { showBannerContent } from "@/shared/utils/bannerDisplay";
 
 export default function FunGamesPage() {
   const { hero, bannerSlides, stats, banner, features, story, passes, cta, isLoading } = useFunGamesData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nodes = document.querySelectorAll(".fun-io");
-    if (reduced) {
-      nodes.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.07 }
-    );
-    nodes.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, [isLoading]); // Re-run intersection observer if content finishes loading
+  useScrollReveal(".fun-io", !showPageLoader, {
+    revision: stats.length + features.length + passes.length,
+  });
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading fun and games" />;
   }
 

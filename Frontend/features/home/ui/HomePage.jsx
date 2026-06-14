@@ -8,7 +8,7 @@ import HeroImageSlider from "@/shared/components/HeroImageSlider";
 import HomeEventsCalendar from "@/shared/components/HomeEventsCalendar";
 import HomeUpcomingEventsBanner from "@/shared/components/HomeUpcomingEventsBanner";
 import HomeBrandsHostSplit from "@/shared/components/HomeBrandsHostSplit";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useHomeData } from "../state/useHomeData";
 import { resolveHref } from "@/shared/utils/resolveHref";
 
@@ -39,7 +39,9 @@ export default function HomePage() {
     setActiveBrandIndex,
   } = useHomeData();
 
-  if (isLoading) {
+  const showPageLoader = useBrandPageLoading(isLoading);
+
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading home" />;
   }
 

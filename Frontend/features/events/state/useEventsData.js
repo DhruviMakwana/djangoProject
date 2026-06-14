@@ -20,29 +20,6 @@ export function useEventsData() {
       });
   }, []);
 
-  useEffect(() => {
-    if (isLoading || !eventData) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nodes = document.querySelectorAll(".events-io");
-    if (reduced) {
-      nodes.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
-    );
-    nodes.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, [isLoading, eventData]);
-
   const hero = eventData?.hero || null;
   const highlights = eventData?.highlights || [];
   const featuredRaw = eventData?.featured || [];

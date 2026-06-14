@@ -30,6 +30,8 @@ from magneto_app.models import (
     ClubroomFeaturedHeader,
     ClubroomFeaturedNight,
     ClubroomCta,
+    ClubroomBrandCollabHeader,
+    ClubroomBrandCollabCard,
     OfficesHero,
     OfficesStat,
     OfficesSplitSection,
@@ -74,6 +76,9 @@ from magneto_app.models import (
 
 def _get_svg_or_url(obj_field, context):
     if obj_field:
+        name = (obj_field.name or "").strip()
+        if name.startswith("http://") or name.startswith("https://"):
+            return name
         if obj_field.name.lower().endswith('.svg'):
             try:
                 with open(obj_field.path, 'r', encoding='utf-8') as f:
@@ -408,6 +413,28 @@ class ClubroomCtaSerializer(serializers.ModelSerializer):
     class Meta:
         model = ClubroomCta
         fields = '__all__'
+
+
+class ClubroomBrandCollabHeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClubroomBrandCollabHeader
+        fields = "__all__"
+
+
+class ClubroomBrandCollabCardSerializer(serializers.ModelSerializer):
+    img_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ClubroomBrandCollabCard
+        fields = "__all__"
+
+    def get_img_url(self, obj):
+        if obj.image_url:
+            request = self.context.get("request")
+            if request:
+                return request.build_absolute_uri(obj.image_url.url)
+            return obj.image_url.url
+        return None
 
 
 # Offices Page Serializers

@@ -306,6 +306,7 @@ JAZZMIN_SETTINGS = {
     "site_header": "Magneto Mall",
     "site_brand": "Magneto",
     "welcome_sign": "Welcome to Magneto Admin",
+    "custom_js": ["admin/sidebar-scroll.js"],
 }
 
 TINYMCE_DEFAULT_CONFIG = {

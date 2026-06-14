@@ -21,13 +21,14 @@ body[data-brand-page] {
   background-attachment: scroll;
 }
 
-/* Home + clubroom + about — hero handles header offset (no shell gap) */
+/* Home + clubroom + about text hero — flush under header */
 .site-page-shell:has(.hero-split),
 .site-page-shell[data-brand-page="home"],
 .site-page-shell:has(.club-hero),
 .site-page-shell[data-brand-page="clubroom"],
 .site-page-shell:has(.about-hero),
-.site-page-shell:has(.about-page-banner),
+.site-page-shell:has(.offers-hero),
+.site-page-shell:has(.pr-media-hero),
 .site-page-shell[data-brand-page="about"] {
   padding-top: 0;
   --site-shell-white-band: 0;

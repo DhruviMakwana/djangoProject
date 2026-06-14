@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePrivacyData } from "../state/usePrivacyData";
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import "@/styles/academia-public-pages.css";
 
 export default function PrivacyPage() {
   const { data, isLoading, error } = usePrivacyData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading privacy policy" />;
   }
 

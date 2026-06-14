@@ -57,21 +57,23 @@
 }
 
 .magneto-loader__logo,
-.magneto-loader__logo--mark {
+.magneto-loader__logo--mark,
+.magneto-loader__logo--campaign {
   display: block;
   width: auto;
   height: auto;
+  max-width: min(88vw, 420px);
   object-fit: contain;
   object-position: center;
   background: transparent;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: high-quality;
-  animation: magnetoLoaderLogoPulse 1.8s ease-in-out infinite;
+  animation: magnetoLoaderLogoPulse 1s ease-in-out infinite;
 }
 
 .magneto-loader--compact .magneto-loader__logo,
 .magneto-loader--full .magneto-loader__logo {
-  max-height: min(42vw, 160px);
+  max-height: min(52vw, 220px);
 }
 
 .magneto-loader--inline .magneto-loader__logo {

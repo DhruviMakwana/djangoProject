@@ -1,73 +1,49 @@
 "use client";
 
-import BrandPageLoading from "@/shared/components/BrandPageLoading";
-import PageImageBanner from "@/shared/components/PageImageBanner";
+import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import ContentOverBanner from "@/shared/components/ContentOverBanner";
-import { resolveHeroBannerUrl, showBannerContent } from "@/shared/utils/bannerDisplay";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { useOffersData } from "../state/useOffersData";
 import "@/styles/brand-offers-page.css";
 
 export default function OffersPage() {
   const { isLoading, loadError, hero, cards } = useOffersData();
+  const showPageLoader = useBrandPageLoading(isLoading);
 
-  if (isLoading) {
+  if (showPageLoader) {
     return <BrandPageLoading label="Loading offers" />;
   }
-
-  const imageOnly = hero && !showBannerContent(hero, false);
-  const bannerSrc = resolveHeroBannerUrl(hero);
-  const showImageBanner = imageOnly && bannerSrc;
-  const showTextHero = hero && !imageOnly;
-  const showFallbackHero = !showImageBanner && !showTextHero;
 
   const visibleCards = cards.filter(
     (c) => c.title || c.description || c.img_url || c.image_url
   );
 
   return (
-    <main className={`offers-page${showImageBanner ? " offers-page--banner-only" : ""}`}>
-      {showImageBanner ? (
-        <PageImageBanner
-          pageId="offers"
-          hero={hero}
-          className="offers-page-banner page-image-banner"
-          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Offers at Magneto The Mall"}
-          alt="Offers at Magneto The Mall, Raipur"
-        />
-      ) : null}
-
-      {showTextHero ? (
-        <ContentOverBanner
-          hero={hero}
-          className="offers-hero"
-          bgClassName="offers-hero-bg"
-          scrimClassName="offers-hero-scrim"
-          innerClassName="offers-hero-inner offers-container"
-          ariaLabel="Offers at Magneto"
-        >
-          {hero.eyebrow ? <span className="offers-kicker">{hero.eyebrow}</span> : null}
-          {hero.title ? (
-            <h1 className="offers-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-          ) : (
-            <h1 className="offers-hero-title">Offers</h1>
-          )}
-          {hero.lead ? <p className="offers-hero-lead">{hero.lead}</p> : null}
-        </ContentOverBanner>
-      ) : null}
-
-      {showFallbackHero ? (
-        <section className="offers-fallback-hero" aria-label="Offers at Magneto">
-          <div className="offers-container">
-            <h1 className="offers-fallback-hero__title">Offers</h1>
-            {loadError ? (
-              <p className="offers-fallback-hero__note">
-                We could not load offers right now. Please refresh the page or try again shortly.
-              </p>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
+    <main className="offers-page">
+      <ContentOverBanner
+        hero={hero}
+        className="offers-hero"
+        bgClassName="offers-hero-bg"
+        scrimClassName="offers-hero-scrim"
+        innerClassName="offers-hero-inner offers-container"
+        ariaLabel="Offers at Magneto"
+      >
+        {hero?.eyebrow ? <span className="offers-kicker">{hero.eyebrow}</span> : (
+          <span className="offers-kicker">Magneto The Mall</span>
+        )}
+        {hero?.title ? (
+          <h1 className="offers-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
+        ) : (
+          <h1 className="offers-hero-title">Offers &amp; promotions</h1>
+        )}
+        {hero?.lead ? (
+          <p className="offers-hero-lead">{hero.lead}</p>
+        ) : (
+          <p className="offers-hero-lead">
+            Shopping deals, dining specials, and seasonal celebrations at Raipur&apos;s premier mall.
+          </p>
+        )}
+      </ContentOverBanner>
 
       <section className="offers-list-section" aria-label="Current offers">
         <div className="offers-container">

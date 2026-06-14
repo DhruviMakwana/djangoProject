@@ -5177,6 +5177,8 @@ body[data-brand-page="privacy"] {
 .site-page-shell .contact-page,
 .site-page-shell .mall-map-page,
 .site-page-shell .privacy-page-container,
+.site-page-shell .offers-page,
+.site-page-shell .pr-media-page,
 body.light-mode .site-page-shell .home-main.light-mode,
 body.dark-mode .site-page-shell .home-main.dark-mode {
   background: transparent !important;
@@ -5196,7 +5198,9 @@ body.dark-mode .site-page-shell .home-main.dark-mode {
 .site-page-shell .contact-page,
 .site-page-shell .mall-map-page,
 .site-page-shell .services-page,
-.site-page-shell .privacy-page-container {
+.site-page-shell .privacy-page-container,
+.site-page-shell .offers-page,
+.site-page-shell .pr-media-page {
   background: transparent !important;
 }
 
