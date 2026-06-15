@@ -29,6 +29,8 @@ class MagnetoAppConfig(AppConfig):
     def ready(self):
         from django.contrib import admin
 
+        from . import signals  # noqa: F401 — register image compression on save
+
         original_get_app_list = admin.AdminSite.get_app_list
 
         MODULE_MAPPING = {
