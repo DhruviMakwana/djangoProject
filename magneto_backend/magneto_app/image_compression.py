@@ -115,23 +115,13 @@ def _save_image(image: Image.Image, ext: str) -> bytes | None:
     return buffer.getvalue()
 
 
-def compress_uploaded_file(uploaded_file) -> ContentFile | None:
+def compress_image_bytes(name: str, original_bytes: bytes) -> ContentFile | None:
     """
-    Compress a newly uploaded raster image.
+    Compress raster image bytes.
 
-    Returns a replacement ContentFile when compression helps, otherwise None
-    so the original upload is kept unchanged.
+    Returns a replacement ContentFile when compression helps, otherwise None.
     """
-    name = getattr(uploaded_file, "name", "") or ""
     if _should_skip(name):
-        return None
-
-    try:
-        uploaded_file.seek(0)
-        original_bytes = uploaded_file.read()
-        uploaded_file.seek(0)
-    except (OSError, ValueError) as exc:
-        logger.warning("Could not read upload %s: %s", name, exc)
         return None
 
     if not original_bytes:
@@ -164,7 +154,6 @@ def compress_uploaded_file(uploaded_file) -> ContentFile | None:
     original_size = len(original_bytes)
     compressed_size = len(compressed_bytes)
 
-    # Keep original if savings are negligible — avoids needless re-encoding.
     if compressed_size >= original_size * 0.97:
         return None
 
@@ -184,6 +173,70 @@ def compress_uploaded_file(uploaded_file) -> ContentFile | None:
         100 * (1 - compressed_size / original_size),
     )
     return ContentFile(compressed_bytes, name=os.path.basename(output_name))
+
+
+def compress_uploaded_file(uploaded_file) -> ContentFile | None:
+    """
+    Compress a newly uploaded raster image.
+
+    Returns a replacement ContentFile when compression helps, otherwise None
+    so the original upload is kept unchanged.
+    """
+    name = getattr(uploaded_file, "name", "") or ""
+
+    try:
+        uploaded_file.seek(0)
+        original_bytes = uploaded_file.read()
+        uploaded_file.seek(0)
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not read upload %s: %s", name, exc)
+        return None
+
+    return compress_image_bytes(name, original_bytes)
+
+
+def compress_stored_file(field_file) -> ContentFile | None:
+    """Compress an image already saved on the model field."""
+    if not field_file:
+        return None
+
+    try:
+        name = field_file.name
+    except (ValueError, AttributeError):
+        return None
+
+    if not name:
+        return None
+
+    storage = field_file.storage
+    if not storage.exists(name):
+        return None
+
+    try:
+        with field_file.open("rb") as handle:
+            original_bytes = handle.read()
+    except OSError as exc:
+        logger.warning("Could not read stored file %s: %s", name, exc)
+        return None
+
+    return compress_image_bytes(name, original_bytes)
+
+
+def iter_upload_fields(model):
+    from django.db.models import FileField, ImageField
+
+    for field in model._meta.concrete_fields:
+        if isinstance(field, (FileField, ImageField)):
+            yield field
+
+
+def iter_models_with_upload_fields(app_label="magneto_app"):
+    from django.apps import apps
+
+    for model in apps.get_app_config(app_label).get_models():
+        fields = list(iter_upload_fields(model))
+        if fields:
+            yield model, fields
 
 
 def field_has_new_upload(field_file) -> bool:

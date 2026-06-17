@@ -1,16 +1,9 @@
 """Model signals for magneto_app."""
 
-from django.db.models import FileField, ImageField
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
 
-from .image_compression import compress_uploaded_file, field_has_new_upload
-
-
-def _iter_upload_fields(model):
-    for field in model._meta.concrete_fields:
-        if isinstance(field, (FileField, ImageField)):
-            yield field
+from .image_compression import compress_uploaded_file, field_has_new_upload, iter_upload_fields
 
 
 @receiver(pre_save)
@@ -22,10 +15,10 @@ def compress_model_image_uploads(sender, instance, **kwargs):
     if sender._meta.app_label != "magneto_app":
         return
 
-    if not any(True for _ in _iter_upload_fields(sender)):
+    if not any(True for _ in iter_upload_fields(sender)):
         return
 
-    for field in _iter_upload_fields(sender):
+    for field in iter_upload_fields(sender):
         field_file = getattr(instance, field.name)
         if not field_has_new_upload(field_file):
             continue
