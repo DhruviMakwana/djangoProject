@@ -1,7 +1,14 @@
 /** Shared SEO constants — Magneto The Mall, Raipur */
 
 export const SITE_NAME = "Magneto The Mall Raipur";
-export const SITE_URL = "https://www.magnetothemall.com";
+
+// =============================================================================
+// SITE_URL — only ONE line below should be active
+// BLOCK A — LIVE: https://www.magnetothemall.com  (Status: OFF)
+// BLOCK B — DEV:  http://localhost:3000          (Status: ON)
+// =============================================================================
+// export const SITE_URL = "https://www.magnetothemall.com";  // BLOCK A — LIVE
+export const SITE_URL = "http://localhost:3000"; // BLOCK B — DEV (active now)
 export const SITE_LOCALE = "en_IN";
 export const SITE_DESCRIPTION =
   "Avinash Magneto The Mall on G.E. Road, Raipur — 120+ brands, food court, PVR Cinemas, events, and family entertainment. Open 11 AM – 10 PM daily.";
