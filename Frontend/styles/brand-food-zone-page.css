@@ -35,7 +35,7 @@
   line-height: 1.6;
 }
 
-.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner {
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) {
   position: relative;
   display: block;
   width: 100%;
@@ -50,7 +50,7 @@
   line-height: 0;
 }
 
-.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner img {
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) img {
   position: relative;
   width: 100% !important;
   height: auto !important;
@@ -99,7 +99,7 @@
 }
 
 .site-page-shell[data-brand-page="food-zone"] .food-zone-page--banner-only .food-zone-body {
-  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem)) clamp(3rem, 5vw, 4rem);
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 5vw, 4rem);
   max-width: var(--site-content-max, 1400px);
   margin: 0 auto;
   gap: clamp(1.5rem, 3vw, 2.5rem);

@@ -24,10 +24,7 @@ export function useFoodZoneData() {
   const hero = useMemo(() => {
     const h = data?.hero || null;
     if (!h) return null;
-    return {
-      ...h,
-      image_url: resolveImageUrl(h.banner_image_url || h.image_url),
-    };
+    return { ...h };
   }, [data]);
 
   const restaurants = useMemo(() => {

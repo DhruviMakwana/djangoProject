@@ -5,7 +5,8 @@
 
 :root,
 .site-page-shell {
-  --site-gutter-x: clamp(2rem, 5vw, 4rem);
+  /* Matches Offers page — one consistent left/right gap sitewide */
+  --site-gutter-x: clamp(1.25rem, 4vw, 3rem);
   --site-content-max: 1400px;
   --site-column-width: min(var(--site-content-max), calc(100% - 2 * var(--site-gutter-x)));
   --section-pad-x: var(--site-gutter-x);
@@ -19,8 +20,43 @@
   --contact-pad-x: var(--site-gutter-x);
 }
 
-/* Shared content column — edge aligns across sections (no inner gutter on wrappers) */
+@media (max-width: 767px) {
+  :root,
+  .site-page-shell {
+    --site-page-gap-bottom: clamp(1rem, 2.5vw, 1.5rem);
+  }
+}
+
+/* Full-bleed banners — edge-to-edge (no accidental side inset) */
 .site-page-shell :is(
+    .page-banner-slider,
+    .page-image-banner,
+    .events-page-banner,
+    .fun-page-banner,
+    .offices-page-banner,
+    .store-hero-banner,
+    .food-zone-hero-banner,
+    .offers-page-banner,
+    .about-page-banner,
+    .services-page-banner,
+    .contact-page-banner,
+    .clubroom-page-banner,
+    .pr-media-hero,
+    .offers-hero
+  ) {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Shared content column — Offers-style inset (full width + side padding) */
+.site-page-shell :is(
+    .offers-container,
+    .pr-media-container,
     .movies-container,
     .events-container,
     .about-container:not(.about-cta-inner),
@@ -39,17 +75,18 @@
     .fun-stats-inner,
     .fun-intro .fun-container,
     .movies-grid,
-    .store-body:not(.store-content-band),
+    .store-body,
+    .store-content-band,
     .food-zone-body,
     .services-grid,
     .privacy-page-container
   ) {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
   box-sizing: border-box !important;
 }
 
@@ -94,12 +131,12 @@
 
 /* Movies marquee — align with site column like other sections */
 .site-page-shell[data-brand-page="movies"] .movies-marquee {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
   box-sizing: border-box;
   border-radius: 12px;
   overflow: hidden;
@@ -122,31 +159,31 @@
     .club-marquee-inner,
     .club-container:not(.club-cta-inner)
   ) {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
   box-sizing: border-box !important;
 }
 
 .site-page-shell[data-brand-page="clubroom"] .club-cta-inner {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding: clamp(2rem, 3.5vw, 2.75rem) !important;
+  padding: clamp(2rem, 3.5vw, 2.75rem) var(--site-gutter-x) !important;
   box-sizing: border-box !important;
 }
 
 .site-page-shell .services-hero-inner {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
 }
 
 .site-page-shell[data-brand-page="home"] .hero-split {
@@ -155,8 +192,8 @@
 }
 
 .site-page-shell .dining-interactive-section {
-  padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(2rem, 3.5vw, 2.75rem);
-  width: var(--site-column-width) !important;
+  padding: clamp(1.25rem, 2.5vw, 2rem) var(--site-gutter-x) clamp(2rem, 3.5vw, 2.75rem);
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
@@ -231,12 +268,12 @@
 }
 
 .site-page-shell[data-brand-page="home"] .video-showcase-section {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
 }
 
 .site-page-shell[data-brand-page="home"] .home-events-calendar {
@@ -250,21 +287,23 @@
 }
 
 .site-page-shell[data-brand-page="home"] .newsletter-section {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
 }
 
-/* About — symmetric horizontal inset after banner */
+/* About — section backgrounds full-bleed; inner containers use shared gutter */
 .site-page-shell[data-brand-page="about"] :is(
     .about-metrics,
     .about-section,
     .about-section--gallery,
     .about-cta
   ) {
-  padding-left: var(--site-gutter-x) !important;
-  padding-right: var(--site-gutter-x) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
   box-sizing: border-box;
 }
 
@@ -273,8 +312,8 @@
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
 }
 
 /* Full-bleed photo strip — background edge-to-edge, text inset from left */
@@ -295,12 +334,12 @@
 
 /* Contact — match site column (no extra inner gutter) */
 .site-page-shell[data-brand-page="contact"] .contact-container {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
   box-sizing: border-box;
 }
 
@@ -311,11 +350,12 @@
 }
 
 .site-page-shell .fz-hero-inner {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
+  max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
 }
 
 .site-page-shell .store-hero-left {
@@ -330,10 +370,10 @@
     .offices-cta-box,
     .about-cta-inner
   ) {
-  width: var(--site-column-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max) !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  padding: clamp(2rem, 3.5vw, 2.75rem) !important;
+  padding: clamp(2rem, 3.5vw, 2.75rem) var(--site-gutter-x) !important;
   box-sizing: border-box !important;
 }

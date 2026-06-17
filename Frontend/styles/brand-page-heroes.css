@@ -238,8 +238,8 @@
   background-position: center !important;
 }
 
-/* Fun & Games — image-only PPT banner */
-.site-page-shell[data-brand-page="fun-games"] .fun-page-banner {
+/* Fun & Games — image-only PPT banner (single slide) */
+.site-page-shell[data-brand-page="fun-games"] .fun-page-banner:not(.page-banner-slider--multi) {
   position: relative;
   display: block;
   width: 100%;
@@ -254,7 +254,7 @@
   line-height: 0;
 }
 
-.site-page-shell[data-brand-page="fun-games"] .fun-page-banner img {
+.site-page-shell[data-brand-page="fun-games"] .fun-page-banner:not(.page-banner-slider--multi) img {
   position: relative;
   width: 100% !important;
   height: auto !important;
@@ -280,11 +280,16 @@
 
 .site-page-shell[data-brand-page="fun-games"] .fun-stats-strip {
   margin-top: 0;
-  padding: clamp(2rem, 4vw, 3rem) var(--site-gutter-x, clamp(2rem, 5vw, 4rem));
+  padding: clamp(2rem, 4vw, 3rem) 0;
   display: flex;
   justify-content: center;
   background: transparent;
   border: none;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-page--banner-only {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .site-page-shell[data-brand-page="fun-games"] .fun-intro,
@@ -357,8 +362,8 @@
   }
 }
 
-/* Offices — image-only banner */
-.site-page-shell[data-brand-page="offices"] .offices-page-banner {
+/* Offices — image-only banner (single slide) */
+.site-page-shell[data-brand-page="offices"] .offices-page-banner:not(.page-banner-slider--multi) {
   position: relative;
   display: block;
   width: 100%;
@@ -373,7 +378,7 @@
   line-height: 0;
 }
 
-.site-page-shell[data-brand-page="offices"] .offices-page-banner img {
+.site-page-shell[data-brand-page="offices"] .offices-page-banner:not(.page-banner-slider--multi) img {
   position: relative;
   width: 100% !important;
   height: auto !important;
@@ -430,12 +435,12 @@
 }
 
 /* Food Zone — banner flush under header */
-.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner {
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) {
   padding-top: 0 !important;
   overflow: visible !important;
 }
 
-.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner img {
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) img {
   object-fit: contain !important;
   object-position: top center !important;
   width: 100% !important;
@@ -444,8 +449,8 @@
   margin: 0 auto;
 }
 
-/* Shared image-only banners (about, services, contact, movies, clubroom) */
-.site-page-shell .page-image-banner {
+/* Shared image-only banners (about, services, contact, movies, clubroom) — single slide */
+.site-page-shell .page-image-banner:not(.page-banner-slider--multi) {
   position: relative;
   display: block;
   width: 100%;
@@ -460,7 +465,7 @@
   line-height: 0;
 }
 
-.site-page-shell .page-image-banner img {
+.site-page-shell .page-image-banner:not(.page-banner-slider--multi) img {
   position: relative;
   width: 100% !important;
   height: auto !important;

@@ -2,9 +2,9 @@
 
 import { useMemo } from "react";
 import { useMoviesData } from "../state/useMoviesData";
-import PageImageBanner from "@/shared/components/PageImageBanner";
+import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import HeroBackdrop from "@/shared/components/HeroBackdrop";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import { PVR_BOOKMYSHOW_URL, PVR_BOOK_LABEL, resolveBookMyShowUrl } from "@/shared/config/pvrCinema";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
@@ -41,7 +41,7 @@ function MovieCardArticle({ m, spotlightId }) {
 }
 
 export default function MoviesPage() {
-  const { hero, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
+  const { hero, bannerSlides, movies, categorySections, marquee, cta, isLoading } = useMoviesData();
   const showPageLoader = useBrandPageLoading(isLoading);
 
   const spotlight = useMemo(() => {
@@ -81,20 +81,21 @@ export default function MoviesPage() {
     ],
   });
 
-  const imageOnly = hero && !showBannerContent(hero, true);
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: true });
 
   if (showPageLoader) {
     return <BrandPageLoading label="Loading movies" />;
   }
 
   return (
-    <main className={`movies-page${!hero ? " no-hero" : ""}${imageOnly ? " movies-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageImageBanner
+    <main className={`movies-page${!hero ? " no-hero" : ""}${bannerOnly ? " movies-page--banner-only" : ""}`}>
+      {bannerOnly ? (
+        <PageBannerSlider
           pageId="movies"
           hero={hero}
+          bannerSlides={bannerSlides}
           className="movies-page-banner page-image-banner"
-          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Magneto Cinemas at Magneto The Mall"}
+          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Magneto Cinemas at Magneto The Mall"}
           alt="Magneto Cinemas at Magneto The Mall, Raipur"
         />
       ) : hero ? (

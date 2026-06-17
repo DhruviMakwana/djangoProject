@@ -1,6 +1,6 @@
 import { resolveImageUrl } from "./resolveImageUrl";
 
-/** Hero primary + CMS extra slides → unique list for banner slider. */
+/** Hero primary + secondary image + CMS extra slides → unique list for banner slider. */
 export function collectBannerSlides(hero, bannerSlides = [], defaultAlt = "") {
   const seen = new Set();
   const out = [];
@@ -11,7 +11,10 @@ export function collectBannerSlides(hero, bannerSlides = [], defaultAlt = "") {
     out.push({ src, alt: alt || defaultAlt });
   };
 
-  push(resolveHeroBannerUrl(hero), defaultAlt);
+  if (hero) {
+    push(resolveImageUrl(hero.banner_image_url), defaultAlt);
+    push(resolveImageUrl(hero.image_url), defaultAlt);
+  }
 
   for (const slide of bannerSlides) {
     push(
@@ -21,6 +24,39 @@ export function collectBannerSlides(hero, bannerSlides = [], defaultAlt = "") {
   }
 
   return out;
+}
+
+export function hasBannerImages(hero, bannerSlides = [], defaultAlt = "") {
+  return collectBannerSlides(hero, bannerSlides, defaultAlt).length > 0;
+}
+
+export function hasMultipleBannerImages(hero, bannerSlides = [], defaultAlt = "") {
+  return collectBannerSlides(hero, bannerSlides, defaultAlt).length > 1;
+}
+
+/**
+ * Store-style carousel when multiple images exist, or single image-only banner.
+ */
+export function shouldUseBannerSlider(
+  hero,
+  bannerSlides = [],
+  { contentDefault = false, alwaysSlider = false } = {}
+) {
+  if (!hasBannerImages(hero, bannerSlides)) return false;
+  if (alwaysSlider) return true;
+  if (hasMultipleBannerImages(hero, bannerSlides)) return true;
+  return !showBannerContent(hero, contentDefault);
+}
+
+/** Whether to render text-over-banner hero (single image + CMS content on banner). */
+export function shouldUseContentOverBanner(
+  hero,
+  bannerSlides = [],
+  { contentDefault = false, alwaysSlider = false } = {}
+) {
+  if (!hero || alwaysSlider) return false;
+  if (!showBannerContent(hero, contentDefault)) return false;
+  return !hasMultipleBannerImages(hero, bannerSlides);
 }
 
 /** Whether the hero should render text/content on the banner (vs image-only). */

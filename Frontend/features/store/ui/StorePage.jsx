@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useStoreData } from "../state/useStoreData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageBannerSlider from "@/shared/components/PageBannerSlider";
+import PageBanner from "@/shared/components/PageBanner";
 import {
   isAllFilterActive,
   isFilterActive,
@@ -67,10 +67,11 @@ export default function StorePage() {
 
   return (
     <main className="store-page store-page--banner-only">
-      <PageBannerSlider
+      <PageBanner
         pageId="store"
         hero={hero}
         bannerSlides={bannerSlides}
+        alwaysSlider
         className="store-hero-banner"
         srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
         alt="Luxury shopping at Magneto The Mall, Raipur"

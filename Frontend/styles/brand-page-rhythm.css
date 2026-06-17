@@ -101,8 +101,8 @@ body[data-brand-page] {
 }
 
 .site-page-shell[data-brand-page="movies"] .movies-experience {
-  padding-left: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
-  padding-right: var(--site-gutter-x, clamp(2rem, 5vw, 4rem)) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 
 .site-page-shell[data-brand-page="movies"] .movies-experience .movies-container.brand-surface-panel {

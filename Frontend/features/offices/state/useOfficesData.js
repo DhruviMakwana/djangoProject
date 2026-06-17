@@ -20,6 +20,7 @@ export function useOfficesData() {
   }, []);
 
   const hero = officesData?.hero || null;
+  const bannerSlides = officesData?.banner_slides || [];
   const stats = officesData?.stats || [];
   const splits = officesData?.splits || [];
   const operationsHeader = officesData?.operations_header || null;
@@ -30,6 +31,7 @@ export function useOfficesData() {
 
   return {
     hero,
+    bannerSlides,
     stats,
     splits,
     operationsHeader,

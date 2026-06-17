@@ -4,8 +4,8 @@ import "@/styles/academia-public-pages.css";
 import { useFoodZoneData } from "../state/useFoodZoneData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageBannerSlider from "@/shared/components/PageBannerSlider";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import PageBanner from "@/shared/components/PageBanner";
+import { hasBannerImages, shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import {
   isAllFilterActive,
   isFilterActive,
@@ -56,18 +56,23 @@ export default function FoodZonePage() {
     return <BrandPageLoading label="Loading food zone" />;
   }
 
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false });
+
   return (
-    <main className={`food-zone-page ${!hero ? "no-hero" : " food-zone-page--banner-only"}`}>
-      {hero && !showBannerContent(hero, false) ? (
-        <PageBannerSlider
-          pageId="food-zone"
-          hero={hero}
-          bannerSlides={bannerSlides}
-          className="food-zone-hero-banner"
-          srHeading="Food Zone at Magneto The Mall, Raipur — Dining on G.E. Road"
-          alt="Dining and food zone at Magneto The Mall, Raipur"
-        />
-      ) : null}
+    <main
+      className={`food-zone-page${
+        !hasBannerImages(hero, bannerSlides) ? " no-hero" : bannerOnly ? " food-zone-page--banner-only" : ""
+      }`}
+    >
+      <PageBanner
+        pageId="food-zone"
+        hero={hero}
+        bannerSlides={bannerSlides}
+        className="food-zone-hero-banner"
+        contentDefault={false}
+        srHeading="Food Zone at Magneto The Mall, Raipur — Dining on G.E. Road"
+        alt="Dining and food zone at Magneto The Mall, Raipur"
+      />
 
       {/* BODY */}
       <div className="food-zone-body">

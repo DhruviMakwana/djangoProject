@@ -7,7 +7,7 @@ import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/Brand
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
-import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import { heroBgStyle, shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import ClubShowcaseCard from "./ClubShowcaseCard";
 import BrandCollabCard from "./BrandCollabCard";
 
@@ -70,17 +70,17 @@ export default function ClubroomPage() {
     offices.services.length > 0 ||
     offices.cta;
 
-  const imageOnly = displayHero && !showBannerContent(displayHero, true);
+  const bannerOnly = shouldUseBannerSlider(displayHero, bannerSlides, { contentDefault: true });
 
   return (
-    <main className={`club-page${imageOnly ? " club-page--banner-only" : ""}`}>
-      {imageOnly ? (
+    <main className={`club-page${bannerOnly ? " club-page--banner-only" : ""}`}>
+      {bannerOnly ? (
         <PageBannerSlider
           pageId="clubroom"
           hero={displayHero}
           bannerSlides={bannerSlides}
           className="clubroom-page-banner page-image-banner"
-          srHeading={`${displayHero.title_prefix || "Magneto"} ${displayHero.title_glow || "Office & Space"}`}
+          srHeading={`${displayHero?.title_prefix || "Magneto"} ${displayHero?.title_glow || "Office & Space"}`}
           alt="Office and Space at Magneto The Mall, Raipur"
         />
       ) : displayHero ? (

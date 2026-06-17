@@ -20,10 +20,12 @@ export function useServicesData() {
   }, []);
 
   const hero = servicesData?.hero || null;
+  const bannerSlides = servicesData?.banner_slides || [];
   const services = servicesData?.services || [];
 
   return {
     hero,
+    bannerSlides,
     services,
     isLoading,
   };

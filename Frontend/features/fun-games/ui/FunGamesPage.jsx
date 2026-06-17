@@ -3,9 +3,8 @@
 import { useFunGamesData } from "../state/useFunGamesData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
-import PageBannerSlider from "@/shared/components/PageBannerSlider";
-import ContentOverBanner from "@/shared/components/ContentOverBanner";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import PageBanner from "@/shared/components/PageBanner";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 
 export default function FunGamesPage() {
   const { hero, bannerSlides, stats, banner, features, story, passes, cta, isLoading } = useFunGamesData();
@@ -19,41 +18,41 @@ export default function FunGamesPage() {
     return <BrandPageLoading label="Loading fun and games" />;
   }
 
-  const imageOnly = hero && !showBannerContent(hero, false);
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false });
 
   return (
-    <main className={`fun-page ${!hero ? "no-hero" : ""}${imageOnly ? " fun-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageBannerSlider
-          pageId="fun"
-          hero={hero}
-          bannerSlides={bannerSlides}
-          className="fun-page-banner"
-          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Magneto The Mall"}
-          alt="Fun and Games at Magneto The Mall, Raipur"
-        />
-      ) : hero ? (
-        <ContentOverBanner
-          hero={hero}
-          className="fun-hero"
-          bgClassName="fun-hero-bg"
-          scrimClassName="fun-hero-scrim"
-          innerClassName="fun-hero-inner fun-container"
-          ariaLabel="Fun and Games at Magneto"
-        >
-          <span className="fun-kicker">{hero.kicker}</span>
-          <h1 className="fun-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-          <p className="fun-hero-lead">{hero.lead}</p>
-          <div className="fun-hero-actions">
-            {hero.btn1_text && (
-              <a href={hero.btn1_link} className="fun-btn fun-btn--gold">{hero.btn1_text}</a>
-            )}
-            {hero.btn2_text && (
-              <a href={hero.btn2_link} className="fun-btn fun-btn--outline">{hero.btn2_text}</a>
-            )}
-          </div>
-        </ContentOverBanner>
-      ) : null}
+    <main className={`fun-page ${!hero ? "no-hero" : ""}${bannerOnly ? " fun-page--banner-only" : ""}`}>
+      <PageBanner
+        pageId="fun"
+        hero={hero}
+        bannerSlides={bannerSlides}
+        contentDefault={false}
+        className="fun-page-banner"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Magneto The Mall"}
+        alt="Fun and Games at Magneto The Mall, Raipur"
+        contentOverBanner={{
+          className: "fun-hero",
+          bgClassName: "fun-hero-bg",
+          scrimClassName: "fun-hero-scrim",
+          innerClassName: "fun-hero-inner fun-container",
+          ariaLabel: "Fun and Games at Magneto",
+          children: (
+            <>
+              <span className="fun-kicker">{hero?.kicker}</span>
+              <h1 className="fun-hero-title" dangerouslySetInnerHTML={{ __html: hero?.title || "" }} />
+              <p className="fun-hero-lead">{hero?.lead}</p>
+              <div className="fun-hero-actions">
+                {hero?.btn1_text && (
+                  <a href={hero.btn1_link} className="fun-btn fun-btn--gold">{hero.btn1_text}</a>
+                )}
+                {hero?.btn2_text && (
+                  <a href={hero.btn2_link} className="fun-btn fun-btn--outline">{hero.btn2_text}</a>
+                )}
+              </div>
+            </>
+          ),
+        }}
+      />
 
       {stats && stats.length > 0 && (
         <section className="fun-stats-strip fun-stats-showcase" aria-label="Fun and Games at a glance">

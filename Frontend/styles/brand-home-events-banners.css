@@ -554,8 +554,8 @@
   }
 }
 
-/* Events — full PPT banner */
-.site-page-shell[data-brand-page="events"] .events-page-banner {
+/* Events — full PPT banner (single slide) */
+.site-page-shell[data-brand-page="events"] .events-page-banner:not(.page-banner-slider--multi) {
   position: relative !important;
   display: block !important;
   width: 100%;
@@ -572,7 +572,7 @@
   align-items: unset !important;
 }
 
-.site-page-shell[data-brand-page="events"] .events-page-banner img {
+.site-page-shell[data-brand-page="events"] .events-page-banner:not(.page-banner-slider--multi) img {
   position: relative !important;
   width: 100% !important;
   height: auto !important;

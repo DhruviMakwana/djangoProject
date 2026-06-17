@@ -1332,6 +1332,13 @@ class PageBannerSlide(models.Model):
         ("events", "Events"),
         ("fun_games", "Fun & Games"),
         ("clubroom", "Office & Space"),
+        ("offices", "Offices"),
+        ("movies", "Movies"),
+        ("services", "Services"),
+        ("contact", "Contact"),
+        ("about", "About"),
+        ("offers", "Offers"),
+        ("pr_media", "PR & Media"),
     ]
 
     page = models.CharField(max_length=32, choices=PAGE_CHOICES, db_index=True)

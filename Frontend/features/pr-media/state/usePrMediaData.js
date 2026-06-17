@@ -28,6 +28,7 @@ export function usePrMediaData() {
   }, []);
 
   const hero = data?.hero || null;
+  const bannerSlides = data?.banner_slides || [];
   const items = data?.items || [];
 
   const filteredItems = items.filter((item) => item.category === activeCategory);
@@ -35,6 +36,7 @@ export function usePrMediaData() {
 
   return {
     hero,
+    bannerSlides,
     items,
     filteredItems,
     featuredItems,

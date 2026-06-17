@@ -1,13 +1,13 @@
 "use client";
 
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
-import ContentOverBanner from "@/shared/components/ContentOverBanner";
+import PageBanner from "@/shared/components/PageBanner";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { useOffersData } from "../state/useOffersData";
 import "@/styles/brand-offers-page.css";
 
 export default function OffersPage() {
-  const { isLoading, loadError, hero, cards } = useOffersData();
+  const { isLoading, loadError, hero, bannerSlides, cards } = useOffersData();
   const showPageLoader = useBrandPageLoading(isLoading);
 
   if (showPageLoader) {
@@ -20,30 +20,42 @@ export default function OffersPage() {
 
   return (
     <main className="offers-page">
-      <ContentOverBanner
+      <PageBanner
+        pageId="offers"
         hero={hero}
-        className="offers-hero"
-        bgClassName="offers-hero-bg"
-        scrimClassName="offers-hero-scrim"
-        innerClassName="offers-hero-inner offers-container"
+        bannerSlides={bannerSlides}
+        contentDefault={false}
+        className="offers-page-banner"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Offers at Magneto The Mall"}
+        alt="Offers at Magneto The Mall, Raipur"
         ariaLabel="Offers at Magneto"
-      >
-        {hero?.eyebrow ? <span className="offers-kicker">{hero.eyebrow}</span> : (
-          <span className="offers-kicker">Magneto The Mall</span>
-        )}
-        {hero?.title ? (
-          <h1 className="offers-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-        ) : (
-          <h1 className="offers-hero-title">Offers &amp; promotions</h1>
-        )}
-        {hero?.lead ? (
-          <p className="offers-hero-lead">{hero.lead}</p>
-        ) : (
-          <p className="offers-hero-lead">
-            Shopping deals, dining specials, and seasonal celebrations at Raipur&apos;s premier mall.
-          </p>
-        )}
-      </ContentOverBanner>
+        contentOverBanner={{
+          className: "offers-hero",
+          bgClassName: "offers-hero-bg",
+          scrimClassName: "offers-hero-scrim",
+          innerClassName: "offers-hero-inner offers-container",
+          ariaLabel: "Offers at Magneto",
+          children: (
+            <>
+              {hero?.eyebrow ? <span className="offers-kicker">{hero.eyebrow}</span> : (
+                <span className="offers-kicker">Magneto The Mall</span>
+              )}
+              {hero?.title ? (
+                <h1 className="offers-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
+              ) : (
+                <h1 className="offers-hero-title">Offers &amp; promotions</h1>
+              )}
+              {hero?.lead ? (
+                <p className="offers-hero-lead">{hero.lead}</p>
+              ) : (
+                <p className="offers-hero-lead">
+                  Shopping deals, dining specials, and seasonal celebrations at Raipur&apos;s premier mall.
+                </p>
+              )}
+            </>
+          ),
+        }}
+      />
 
       <section className="offers-list-section" aria-label="Current offers">
         <div className="offers-container">

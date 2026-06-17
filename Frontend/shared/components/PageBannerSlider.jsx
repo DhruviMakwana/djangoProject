@@ -7,7 +7,7 @@ const ROTATE_MS = 5000;
 
 /**
  * Full-width page banner — auto-slider when multiple CMS images exist.
- * Hero banner_image_url is slide 1; PageBannerSlide rows are slides 2+.
+ * Hero banner_image_url + image_url (when distinct), then PageBannerSlide rows.
  */
 export default function PageBannerSlider({
   pageId,
@@ -50,6 +50,40 @@ export default function PageBannerSlider({
     return () => clearInterval(id);
   }, [visible.length]);
 
+  const goTo = useCallback(
+    (index) => {
+      if (!visible.length) return;
+      const next = ((index % visible.length) + visible.length) % visible.length;
+      setActive(next);
+    },
+    [visible.length]
+  );
+
+  const touchStartX = useRef(null);
+
+  const onTouchStart = useCallback((event) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+    pausedRef.current = true;
+  }, []);
+
+  const onTouchEnd = useCallback(
+    (event) => {
+      const startX = touchStartX.current;
+      touchStartX.current = null;
+      if (startX == null || visible.length <= 1) {
+        pausedRef.current = false;
+        return;
+      }
+
+      const delta = event.changedTouches[0].clientX - startX;
+      if (Math.abs(delta) >= 48) {
+        goTo(active + (delta < 0 ? 1 : -1));
+      }
+      pausedRef.current = false;
+    },
+    [active, goTo, visible.length]
+  );
+
   if (!visible.length) return null;
 
   const isSlider = visible.length > 1;
@@ -78,6 +112,8 @@ export default function PageBannerSlider({
       onMouseLeave={resume}
       onFocusCapture={pause}
       onBlurCapture={resume}
+      onTouchStart={isSlider ? onTouchStart : undefined}
+      onTouchEnd={isSlider ? onTouchEnd : undefined}
     >
       {srHeading ? <h1 className={`${pageId}-sr-heading`}>{srHeading}</h1> : null}
       <div className="page-banner-slider__stage">
@@ -105,7 +141,7 @@ export default function PageBannerSlider({
               aria-selected={idx === active}
               aria-label={`Slide ${idx + 1} of ${visible.length}`}
               className={idx === active ? "is-active" : ""}
-              onClick={() => setActive(idx)}
+              onClick={() => goTo(idx)}
             />
           ))}
         </div>

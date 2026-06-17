@@ -106,3 +106,54 @@
 .site-page-shell[data-brand-page="food-zone"] .page-banner-slider--food-zone {
   margin-bottom: 0;
 }
+
+/* Multi-slide — override per-page PPT single-banner rules (contain / overflow: visible) */
+.site-page-shell .page-banner-slider.page-banner-slider--multi {
+  overflow: hidden !important;
+  min-height: clamp(200px, 42vw, 520px) !important;
+  max-height: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  touch-action: pan-y pinch-zoom;
+}
+
+.site-page-shell .page-banner-slider.page-banner-slider--multi .page-banner-slider__stage {
+  min-height: inherit !important;
+}
+
+.site-page-shell .page-banner-slider.page-banner-slider--multi .page-banner-slider__slide {
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.site-page-shell .page-banner-slider.page-banner-slider--multi .page-banner-slider__slide.is-active {
+  position: relative !important;
+  opacity: 1 !important;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.site-page-shell .page-banner-slider.page-banner-slider--multi .page-banner-slider__slide img {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: clamp(200px, 42vw, 520px) !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block !important;
+}
+
+@media (max-width: 767px) {
+  .site-page-shell .page-banner-slider.page-banner-slider--multi {
+    min-height: clamp(180px, 48vw, 360px) !important;
+  }
+
+  .site-page-shell .page-banner-slider.page-banner-slider--multi .page-banner-slider__slide img {
+    min-height: clamp(180px, 48vw, 360px) !important;
+  }
+}

@@ -6,13 +6,13 @@ import { submitContactInquiry } from "../services/contact.service";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
-import PageImageBanner from "@/shared/components/PageImageBanner";
-import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import PageBanner from "@/shared/components/PageBanner";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import "@/styles/academia-public-pages.css";
 
 export default function ContactPage() {
   const siteContact = useSiteSettings();
-  const { isLoading, hero, marquee, stats, reachInfo, bottomCta } = useContactData();
+  const { isLoading, hero, bannerSlides, marquee, stats, reachInfo, bottomCta } = useContactData();
   const showPageLoader = useBrandPageLoading(isLoading);
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -63,44 +63,48 @@ export default function ContactPage() {
     }
   }
 
-  const imageOnly = hero && !showBannerContent(hero, true);
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: true });
 
   return (
-    <main className={`contact-page${imageOnly ? " contact-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageImageBanner
-          pageId="contact"
-          hero={hero}
-          className="contact-page-banner page-image-banner"
-          srHeading={hero.title?.replace(/<[^>]+>/g, " ") || "Contact Magneto The Mall"}
-          alt="Contact Magneto The Mall, Raipur"
-        />
-      ) : hero ? (
-        <section className="contact-hero" aria-label="Contact Magneto Mall">
-          <div className="contact-hero-bg" style={heroBgStyle(hero)} />
-          <div className="contact-hero-scrim" aria-hidden="true" />
-          <div className="contact-hero-bokeh" aria-hidden="true" />
-          <div className="contact-hero-grain" aria-hidden="true" />
-          <div className="contact-hero-inner">
-            <div className="contact-hero-pills">
-              <span className="contact-hero-season">{hero.season_text}</span>
-              <span className="contact-hero-dot" aria-hidden="true" />
-              <span className="contact-hero-live">{hero.languages_text}</span>
-            </div>
-            <p className="contact-hero-eyebrow">{hero.eyebrow}</p>
-            <h1 className="contact-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-            <p className="contact-hero-lead">{hero.lead}</p>
-            <div className="contact-hero-actions">
-              <a className="contact-hero-btn contact-hero-btn--primary" href={hero.btn1_link}>
-                {hero.btn1_text}
-              </a>
-              <a className="contact-hero-btn contact-hero-btn--ghost" href={hero.btn2_link}>
-                {hero.btn2_text}
-              </a>
-            </div>
-          </div>
-        </section>
-      ) : null}
+    <main className={`contact-page${bannerOnly ? " contact-page--banner-only" : ""}`}>
+      <PageBanner
+        pageId="contact"
+        hero={hero}
+        bannerSlides={bannerSlides}
+        contentDefault={true}
+        className="contact-page-banner page-image-banner"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Contact Magneto The Mall"}
+        alt="Contact Magneto The Mall, Raipur"
+        contentOverBanner={{
+          className: "contact-hero",
+          ariaLabel: "Contact Magneto Mall",
+          bgClassName: "contact-hero-bg",
+          scrimClassName: "contact-hero-scrim",
+          innerClassName: "contact-hero-inner",
+          children: (
+            <>
+              <div className="contact-hero-bokeh" aria-hidden="true" />
+              <div className="contact-hero-grain" aria-hidden="true" />
+              <div className="contact-hero-pills">
+                <span className="contact-hero-season">{hero?.season_text}</span>
+                <span className="contact-hero-dot" aria-hidden="true" />
+                <span className="contact-hero-live">{hero?.languages_text}</span>
+              </div>
+              <p className="contact-hero-eyebrow">{hero?.eyebrow}</p>
+              <h1 className="contact-hero-title" dangerouslySetInnerHTML={{ __html: hero?.title || "" }} />
+              <p className="contact-hero-lead">{hero?.lead}</p>
+              <div className="contact-hero-actions">
+                <a className="contact-hero-btn contact-hero-btn--primary" href={hero?.btn1_link}>
+                  {hero?.btn1_text}
+                </a>
+                <a className="contact-hero-btn contact-hero-btn--ghost" href={hero?.btn2_link}>
+                  {hero?.btn2_text}
+                </a>
+              </div>
+            </>
+          ),
+        }}
+      />
 
       {marquee && marquee.length > 0 && (
         <div className="contact-marquee" aria-hidden="true">

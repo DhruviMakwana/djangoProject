@@ -20,6 +20,7 @@ export function useContactData() {
   }, []);
 
   const hero = contactData?.hero || null;
+  const bannerSlides = contactData?.banner_slides || [];
   const marquee = contactData?.marquee && contactData.marquee.length > 0 
     ? contactData.marquee.map(item => item.text) 
     : [];
@@ -32,6 +33,7 @@ export function useContactData() {
   return {
     isLoading,
     hero,
+    bannerSlides,
     marquee,
     stats,
     reachInfo,

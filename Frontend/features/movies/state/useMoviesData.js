@@ -20,6 +20,8 @@ export function useMoviesData() {
       });
   }, []);
 
+  const bannerSlides = useMemo(() => data?.banner_slides || [], [data]);
+
   const hero = useMemo(() => {
     if (!data?.hero) return null;
     return {
@@ -70,6 +72,7 @@ export function useMoviesData() {
 
   return {
     hero,
+    bannerSlides,
     experiences,
     movies,
     categorySections,

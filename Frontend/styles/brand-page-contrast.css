@@ -191,6 +191,10 @@
 .site-page-shell .club-highlight-card .club-highlight-body,
 .site-page-shell .club-highlight-card .club-highlight-body h3,
 .site-page-shell .club-highlight-card .club-highlight-body p,
+.site-page-shell .brand-collab-card__inner,
+.site-page-shell .brand-collab-card__body,
+.site-page-shell .brand-collab-card__title,
+.site-page-shell .brand-collab-card__desc,
 .site-page-shell .events-feature-card,
 .site-page-shell .events-feature-card .events-feature-content,
 .site-page-shell .events-feature-card .events-feature-content h3,
@@ -309,6 +313,12 @@
 .site-page-shell .offices-page--embedded .offices-stat span {
   color: #5a6294 !important;
   -webkit-text-fill-color: #5a6294;
+}
+
+.site-page-shell .brand-collab-card__title,
+.site-page-shell .brand-collab-card__desc {
+  color: #4a5278 !important;
+  -webkit-text-fill-color: #4a5278;
 }
 
 .site-page-shell .pr-media-item-category {

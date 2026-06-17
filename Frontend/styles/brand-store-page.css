@@ -2,7 +2,7 @@
  * Store page — luxury showcase cards (ivory stage + navy plaque)
  */
 
-.site-page-shell[data-brand-page="store"] .store-hero-banner {
+.site-page-shell[data-brand-page="store"] .store-hero-banner:not(.page-banner-slider--multi) {
   position: relative;
   display: block;
   width: 100%;
@@ -95,7 +95,7 @@
 /* Banner full-bleed; gutters only on content band below */
 .site-page-shell[data-brand-page="store"] .store-page--banner-only .store-body {
   gap: clamp(1.5rem, 3vw, 2.5rem);
-  width: var(--store-stage-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max, 1400px) !important;
   margin-left: auto !important;
   margin-right: auto !important;
@@ -114,9 +114,9 @@
 }
 
 .site-page-shell[data-brand-page="store"] {
-  --store-stage-inset: clamp(2.5rem, 6vw, 5rem);
-  --store-stage-width: min(var(--site-content-max, 1400px), calc(100% - 2 * var(--store-stage-inset)));
-  --store-inner-pad: clamp(1.25rem, 2.5vw, 1.75rem);
+  --store-stage-inset: var(--site-gutter-x);
+  --store-stage-width: min(var(--site-content-max, 1400px), 100%);
+  --store-inner-pad: 0;
   --store-banner-gap: clamp(1.25rem, 3vw, 2.25rem);
 }
 
@@ -126,9 +126,7 @@
   margin-top: var(--store-banner-gap) !important;
   padding-top: clamp(1.75rem, 2.75vw, 2.25rem) !important;
   padding-bottom: clamp(2.5rem, 4vw, 3.25rem) !important;
-  padding-left: var(--store-inner-pad) !important;
-  padding-right: var(--store-inner-pad) !important;
-  width: var(--store-stage-width) !important;
+  width: 100% !important;
   max-width: var(--site-content-max, 1400px) !important;
   margin-left: auto !important;
   margin-right: auto !important;

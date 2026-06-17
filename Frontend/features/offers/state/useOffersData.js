@@ -24,6 +24,7 @@ export function useOffersData() {
 
   return {
     hero: data?.hero || null,
+    bannerSlides: data?.banner_slides || [],
     cards: data?.cards || [],
     isLoading,
     loadError,

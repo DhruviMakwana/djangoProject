@@ -183,6 +183,7 @@ def get_pr_media_page_data(request):
     context = {"request": request}
     return {
         "hero": PrMediaHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("pr_media", request),
         "items": PrMediaItemSerializer(items, many=True, context=context).data,
     }
 
@@ -212,6 +213,7 @@ def get_services_page_data(request):
 
     return {
         "hero": ServiceHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("services", request),
         "services": ServiceItemSerializer(services, many=True, context=context).data,
     }
 
@@ -227,6 +229,7 @@ def get_about_page_data(request):
 
     return {
         "hero": AboutHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("about", request),
         "overview_footnote": AboutOverviewFootnoteSerializer(footnote, context=context).data if footnote else None,
         "overview_metrics": AboutMetricSerializer(
             metrics.filter(section="mall_overview"), many=True, context=context
@@ -247,6 +250,7 @@ def get_offers_page_data(request):
     context = {"request": request}
     return {
         "hero": OffersHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("offers", request),
         "cards": OfferCardSerializer(cards, many=True, context=context).data,
     }
 
@@ -288,6 +292,7 @@ def get_offices_page_data(request):
 
     return {
         "hero": OfficesHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("offices", request),
         "stats": OfficesStatSerializer(stats, many=True, context=context).data,
         "splits": OfficesSplitSectionSerializer(splits, many=True, context=context).data,
         "operations_header": OfficesOperationsHeaderSerializer(operations_header, context=context).data if operations_header else None,
@@ -359,6 +364,7 @@ def get_movies_page_data(request):
 
     return {
         "hero": MovieHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("movies", request),
         "experiences": MovieExperienceSerializer(experiences, many=True, context=context).data,
         "movies": MovieSerializer(movies, many=True, context=context).data,
         "category_sections": MovieCategorySectionSerializer(category_sections, many=True, context=context).data,
@@ -384,6 +390,7 @@ def get_contact_page_data(request):
 
     return {
         "hero": ContactHeroSerializer(hero, context=context).data if hero else None,
+        "banner_slides": _banner_slides_for("contact", request),
         "marquee": ContactMarqueeItemSerializer(marquee, many=True, context=context).data,
         "stats": ContactStatSerializer(stats, many=True, context=context).data,
         "reach_info": build_reach_info_payload(reach_info),

@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
-import PageBannerSlider from "@/shared/components/PageBannerSlider";
-import { showBannerContent, heroBgStyle } from "@/shared/utils/bannerDisplay";
+import PageBanner from "@/shared/components/PageBanner";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import EventsFeaturedSpotlight from "./EventsFeaturedSpotlight";
 
 function normalizeHighlight(h) {
@@ -81,37 +81,40 @@ export default function EventsPage() {
     return <BrandPageLoading label="Loading events" />;
   }
 
-  const imageOnly = hero && !showBannerContent(hero, false);
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false });
   const promoHighlights = highlights.map(normalizeHighlight);
 
   return (
-    <main className={`events-page${imageOnly ? " events-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageBannerSlider
-          pageId="events"
-          hero={hero}
-          bannerSlides={bannerSlides}
-          className="events-page-banner"
-          srHeading="Events & Celebrations at Magneto The Mall, Raipur"
-          alt="Events and celebrations at Magneto The Mall, Raipur"
-        />
-      ) : hero ? (
-        <section className="events-hero" aria-label="Events at Magneto The Mall">
-          <div className="events-hero-bg" aria-hidden="true" style={heroBgStyle(hero)} />
-          <div className="events-hero-scrim" aria-hidden="true" />
-          <div className="events-hero-bokeh" aria-hidden="true" />
-          <div className="events-container events-hero-inner">
-            <div className="events-hero-pills">
-              {hero.season && <span className="events-hero-season">{hero.season}</span>}
-              {hero.season && hero.live_text && <span className="events-hero-dot" aria-hidden="true" />}
-              {hero.live_text && <span className="events-hero-live">{hero.live_text}</span>}
-            </div>
-            {hero.eyebrow && <span className="events-hero-eyebrow">{hero.eyebrow}</span>}
-            <h1 className="events-hero-title">{hero.title}</h1>
-            {hero.lead && <p className="events-hero-lead">{hero.lead}</p>}
-          </div>
-        </section>
-      ) : null}
+    <main className={`events-page${bannerOnly ? " events-page--banner-only" : ""}`}>
+      <PageBanner
+        pageId="events"
+        hero={hero}
+        bannerSlides={bannerSlides}
+        contentDefault={false}
+        className="events-page-banner"
+        srHeading="Events & Celebrations at Magneto The Mall, Raipur"
+        alt="Events and celebrations at Magneto The Mall, Raipur"
+        contentOverBanner={{
+          className: "events-hero",
+          ariaLabel: "Events at Magneto The Mall",
+          bgClassName: "events-hero-bg",
+          scrimClassName: "events-hero-scrim",
+          innerClassName: "events-container events-hero-inner",
+          children: (
+            <>
+              <div className="events-hero-bokeh" aria-hidden="true" />
+              <div className="events-hero-pills">
+                {hero?.season && <span className="events-hero-season">{hero.season}</span>}
+                {hero?.season && hero?.live_text && <span className="events-hero-dot" aria-hidden="true" />}
+                {hero?.live_text && <span className="events-hero-live">{hero.live_text}</span>}
+              </div>
+              {hero?.eyebrow && <span className="events-hero-eyebrow">{hero.eyebrow}</span>}
+              <h1 className="events-hero-title">{hero?.title}</h1>
+              {hero?.lead && <p className="events-hero-lead">{hero.lead}</p>}
+            </>
+          ),
+        }}
+      />
 
       {upcoming.length > 0 && (
         <section className="events-body events-body--lead" aria-labelledby="events-upcoming-heading">
@@ -130,7 +133,7 @@ export default function EventsPage() {
         <div className="events-container">
           <header className="events-section-head events-io" id="events-featured">
             <span className="events-kicker">Featured</span>
-            <h2 id="events-featured-heading">Signature mall events</h2>
+            <h2 id="events-featured-heading">Signature mall past events</h2>
             <p>Flagship appearances and anchor celebrations that draw crowds to Magneto throughout the year.</p>
           </header>
 

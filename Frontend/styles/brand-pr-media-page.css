@@ -15,9 +15,11 @@
 }
 
 .pr-media-container {
-  width: min(100%, 1280px);
+  width: 100%;
+  max-width: var(--site-content-max, 1400px);
   margin: 0 auto;
-  padding: 0 var(--site-gutter-x, clamp(1.25rem, 4vw, 3rem));
+  padding: 0 var(--site-gutter-x);
+  box-sizing: border-box;
 }
 
 .pr-media-hero {

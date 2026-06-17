@@ -4,13 +4,13 @@ import { useOfficesData } from "../state/useOfficesData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageImageBanner from "@/shared/components/PageImageBanner";
-import ContentOverBanner from "@/shared/components/ContentOverBanner";
-import { showBannerContent } from "@/shared/utils/bannerDisplay";
+import PageBanner from "@/shared/components/PageBanner";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 
 export default function OfficesPage() {
   const {
     hero,
+    bannerSlides,
     stats,
     splits,
     operationsHeader,
@@ -50,44 +50,45 @@ export default function OfficesPage() {
   })) : [];
   const displayCta = cta;
 
-  const imageOnly = displayHero && !showBannerContent(displayHero, false);
+  const bannerOnly = shouldUseBannerSlider(displayHero, bannerSlides, { contentDefault: false });
 
   return (
-    <main className={`offices-page${imageOnly ? " offices-page--banner-only" : ""}`}>
-      {imageOnly ? (
-        <PageImageBanner
-          pageId="offices"
-          hero={displayHero}
-          className="offices-page-banner"
-          srHeading={displayHero.title || "Magneto Offices & Workspaces, Raipur"}
-          alt="Magneto Offices and workspaces at Magneto The Mall, Raipur"
-        />
-      ) : displayHero ? (
-        <ContentOverBanner
-          hero={displayHero}
-          className="offices-hero"
-          bgClassName="offices-hero-bg"
-          scrimClassName="offices-hero-scrim"
-          innerClassName="offices-hero-inner offices-container"
-          ariaLabel="Magneto Offices"
-        >
-          <span className="offices-kicker">{displayHero.kicker}</span>
-          <h1 className="offices-hero-title">{displayHero.title}</h1>
-          <p className="offices-hero-lead">{displayHero.lead}</p>
-          <div className="offices-hero-actions">
-            {displayHero.btn1_text && (
-              <a href={displayHero.btn1_link} className="offices-btn offices-btn--primary">
-                {displayHero.btn1_text}
-              </a>
-            )}
-            {displayHero.btn2_text && (
-              <a href={displayHero.btn2_link} className="offices-btn offices-btn--ghost">
-                {displayHero.btn2_text}
-              </a>
-            )}
-          </div>
-        </ContentOverBanner>
-      ) : null}
+    <main className={`offices-page${bannerOnly ? " offices-page--banner-only" : ""}`}>
+      <PageBanner
+        pageId="offices"
+        hero={displayHero}
+        bannerSlides={bannerSlides}
+        contentDefault={false}
+        className="offices-page-banner"
+        srHeading={displayHero?.title || "Magneto Offices & Workspaces, Raipur"}
+        alt="Magneto Offices and workspaces at Magneto The Mall, Raipur"
+        contentOverBanner={{
+          className: "offices-hero",
+          bgClassName: "offices-hero-bg",
+          scrimClassName: "offices-hero-scrim",
+          innerClassName: "offices-hero-inner offices-container",
+          ariaLabel: "Magneto Offices",
+          children: (
+            <>
+              <span className="offices-kicker">{displayHero?.kicker}</span>
+              <h1 className="offices-hero-title">{displayHero?.title}</h1>
+              <p className="offices-hero-lead">{displayHero?.lead}</p>
+              <div className="offices-hero-actions">
+                {displayHero?.btn1_text && (
+                  <a href={displayHero.btn1_link} className="offices-btn offices-btn--primary">
+                    {displayHero.btn1_text}
+                  </a>
+                )}
+                {displayHero?.btn2_text && (
+                  <a href={displayHero.btn2_link} className="offices-btn offices-btn--ghost">
+                    {displayHero.btn2_text}
+                  </a>
+                )}
+              </div>
+            </>
+          ),
+        }}
+      />
 
       {displayStats.length > 0 && (
         <section className="offices-stats" aria-label="Office highlights">
