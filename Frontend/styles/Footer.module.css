@@ -261,6 +261,16 @@
   margin: 0;
 }
 
+.footer-bottom-content a {
+  color: var(--brand-text-on-light-muted, #5a6294);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom-content a:hover {
+  color: var(--color-title-text);
+}
+
 .bottom-links {
   display: flex;
   align-items: center;

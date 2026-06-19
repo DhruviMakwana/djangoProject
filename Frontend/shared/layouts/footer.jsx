@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
 import {
   FacebookIcon,
@@ -10,8 +12,42 @@ import {
 } from "@/shared/components/SocialMediaIcons";
 import styles from "@/styles/Footer.module.css";
 
+let footerNavPendingScroll = false;
+
+function scrollPageToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+function FooterLink({ href, children, ...rest }) {
+  const isExternal =
+    typeof href === "string" &&
+    (href.startsWith("http://") || href.startsWith("https://"));
+
+  const handleClick = () => {
+    if (isExternal) return;
+    footerNavPendingScroll = true;
+    scrollPageToTop();
+  };
+
+  return (
+    <Link href={href} scroll onClick={handleClick} {...rest}>
+      {children}
+    </Link>
+  );
+}
+
 export default function Footer() {
   const contact = useSiteSettings();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!footerNavPendingScroll) return;
+    footerNavPendingScroll = false;
+    scrollPageToTop();
+    requestAnimationFrame(scrollPageToTop);
+  }, [pathname]);
 
   return (
     <footer className={`site-footer ${styles["footer-modern"]}`}>
@@ -98,24 +134,24 @@ export default function Footer() {
         <div className={styles["footer-nav-grid"]}>
           <div className={styles["nav-col"]}>
             <h4>Explore</h4>
-            <Link href="/">Home</Link>
-            <Link href="/about">The Mall</Link>
-            <Link href="/store">Stores</Link>
-            <Link href="/mall-map">Floor Map</Link>
+            <FooterLink href="/">Home</FooterLink>
+            <FooterLink href="/about">The Mall</FooterLink>
+            <FooterLink href="/store">Stores</FooterLink>
+            <FooterLink href="/mall-map">Floor Map</FooterLink>
           </div>
 
           <div className={styles["nav-col"]}>
             <h4>Entertainment</h4>
-            <Link href="/fun-games">Fun &amp; Games</Link>
-            <Link href="/movies">Movies</Link>
-            <Link href="/events">Events</Link>
-            <Link href="/clubroom">Office &amp; Space</Link>
+            <FooterLink href="/fun-games">Fun &amp; Games</FooterLink>
+            <FooterLink href="/movies">Movies</FooterLink>
+            <FooterLink href="/events">Events</FooterLink>
+            <FooterLink href="/clubroom">Office &amp; Space</FooterLink>
           </div>
 
           <div className={styles["nav-col"]}>
             <h4>Information</h4>
-            <Link href="/contact">Contact Us</Link>
-            <Link href="/food-zone">Food Zone</Link>
+            <FooterLink href="/contact">Contact Us</FooterLink>
+            <FooterLink href="/food-zone">Food Zone</FooterLink>
             {contact.googleMapsUrl ? (
               <Link href={contact.googleMapsUrl} target="_blank" rel="noopener noreferrer">
                 How to Reach
@@ -125,8 +161,8 @@ export default function Footer() {
 
           <div className={styles["nav-col"]}>
             <h4>Legal</h4>
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/clubroom#offices">Workspaces</Link>
+            <FooterLink href="/privacy">Privacy Policy</FooterLink>
+            <FooterLink href="/clubroom#offices">Workspaces</FooterLink>
           </div>
         </div>
       </div>
@@ -134,11 +170,23 @@ export default function Footer() {
       {/* COPYRIGHT OVERLAY */}
       <div className={styles["footer-modern-bottom"]}>
         <div className={styles["footer-bottom-content"]}>
-          <p>© {new Date().getFullYear()} {contact.copyrightName || contact.name}. All Rights Reserved.</p>
+          <div>
+            <p>{"©"} {new Date().getFullYear()} {contact.copyrightName || contact.name}. All Rights Reserved.</p>
+            <p>
+              Powered by{" "}
+              <a
+                href="https://adyant.co.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Adyant Viha
+              </a>
+            </p>
+          </div>
           <div className={styles["bottom-links"]}>
-            <Link href="/privacy">Privacy</Link>
-            <span className={styles["dot"]}>•</span>
-            <Link href="/contact">Contact</Link>
+            <FooterLink href="/privacy">Privacy</FooterLink>
+            <span className={styles["dot"]}>{"•"}</span>
+            <FooterLink href="/contact">Contact</FooterLink>
           </div>
         </div>
       </div>
