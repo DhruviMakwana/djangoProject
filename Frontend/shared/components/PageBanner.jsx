@@ -1,15 +1,14 @@
 "use client";
 
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
-import ContentOverBanner from "@/shared/components/ContentOverBanner";
 import {
+  hasBannerImages,
   shouldUseBannerSlider,
   shouldUseContentOverBanner,
 } from "@/shared/utils/bannerDisplay";
 
 /**
- * Page hero — auto slider when multiple CMS images exist (like Store).
- * Single image + show_banner_content → text over banner.
+ * Page hero — banner slider for images; optional text overlay when show_banner_content is on.
  */
 export default function PageBanner({
   pageId,
@@ -23,37 +22,42 @@ export default function PageBanner({
   alwaysSlider = false,
   contentOverBanner = null,
 }) {
+  const useOverlay = shouldUseContentOverBanner(hero, bannerSlides, {
+    contentDefault,
+    alwaysSlider,
+  });
   const useSlider = shouldUseBannerSlider(hero, bannerSlides, {
     contentDefault,
     alwaysSlider,
   });
-  const useContent = shouldUseContentOverBanner(hero, bannerSlides, {
-    contentDefault,
-    alwaysSlider,
-  });
 
-  if (useSlider) {
-    return (
-      <PageBannerSlider
-        pageId={pageId}
-        hero={hero}
-        bannerSlides={bannerSlides}
-        className={className}
-        srHeading={srHeading}
-        alt={alt}
-        ariaLabel={ariaLabel}
-      />
-    );
+  if (!hasBannerImages(hero, bannerSlides)) {
+    return null;
   }
 
-  if (useContent && contentOverBanner) {
-    const { children, ...rest } = contentOverBanner;
-    return (
-      <ContentOverBanner hero={hero} {...rest}>
-        {children}
-      </ContentOverBanner>
-    );
+  if (!useSlider && !useOverlay) {
+    return null;
   }
 
-  return null;
+  const overlay =
+    useOverlay && contentOverBanner
+      ? {
+          scrimClassName: contentOverBanner.scrimClassName,
+          innerClassName: contentOverBanner.innerClassName,
+          children: contentOverBanner.children,
+        }
+      : null;
+
+  return (
+    <PageBannerSlider
+      pageId={pageId}
+      hero={hero}
+      bannerSlides={bannerSlides}
+      className={className}
+      srHeading={srHeading}
+      alt={alt}
+      ariaLabel={ariaLabel}
+      contentOverlay={overlay}
+    />
+  );
 }

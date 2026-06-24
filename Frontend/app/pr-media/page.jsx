@@ -1,13 +1,9 @@
 import PrMediaPage from "@/features/pr-media/ui/PrMediaPage";
-import { pageMetadata } from "@/shared/seo/siteMetadata";
+import { buildPageMetadata } from "@/shared/seo/buildPageMetadata";
 
-export const metadata = pageMetadata({
-  title: "PR & Media",
-  description:
-    "Press coverage, campaigns, social highlights, and media gallery for Magneto The Mall, Raipur.",
-  keywords: ["Magneto Mall press", "Magneto media", "mall campaigns Raipur"],
-  path: "/pr-media",
-});
+export async function generateMetadata() {
+  return buildPageMetadata("pr_media");
+}
 
 export default function Page() {
   return <PrMediaPage />;

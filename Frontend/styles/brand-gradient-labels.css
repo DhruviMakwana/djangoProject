@@ -5,9 +5,6 @@
 
 /* —— On page gradient (transparent sections) —— */
 .site-page-shell :is(
-  .about-kicker,
-  .about-kicker--light,
-  .about-kicker--dark,
   .movies-kicker,
   .movies-kicker-light,
   .movies-kicker-dark,
@@ -66,6 +63,7 @@
 }
 
 /* —— Opaque white / cream panels — keep orange accent tags —— */
+.site-page-shell .about-split-copy :is(.about-kicker, .about-kicker--dark, .about-kicker--light),
 .site-page-shell .fun-card .fun-card-tag,
 .site-page-shell .fun-pass-card .fun-card-tag,
 .site-page-shell .fz-card .fz-card-badge,

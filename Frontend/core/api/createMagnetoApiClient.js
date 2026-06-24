@@ -7,6 +7,31 @@
 export function createMagnetoApiClient(opts) {
   const { baseUrl } = opts;
   const apiBaseUrl = baseUrl.replace(/\/$/, "");
+  const isServer = typeof window === "undefined";
+
+  function buildFetchInit({ method, body } = {}) {
+    const init = {
+      headers: {
+        Accept: "application/json",
+      },
+    };
+
+    // Next.js + cache-bust headers — server only (break browser CORS + client fetch)
+    if (isServer) {
+      init.cache = "no-store";
+      init.next = { revalidate: 0 };
+      init.headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
+      init.headers["Pragma"] = "no-cache";
+    }
+
+    if (method) init.method = method;
+    if (body !== undefined) {
+      init.headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(body);
+    }
+
+    return init;
+  }
 
   async function readResponseBodyAsJson(response) {
     const text = await response.text();
@@ -51,22 +76,22 @@ export function createMagnetoApiClient(opts) {
   }
 
   async function getJson(relativePath) {
-    const response = await fetch(`${apiBaseUrl}${relativePath}`, {
-      cache: "no-store",
-    });
+    const url = `${apiBaseUrl}${relativePath}`;
+    let response;
+    try {
+      response = await fetch(url, buildFetchInit());
+    } catch (error) {
+      const hint = " Start Django: python manage.py runserver 127.0.0.1:8000";
+      throw new Error(`API request failed for ${url}.${hint} (${error?.message || error})`);
+    }
     return parseJsonResponseOrThrow(response);
   }
 
   async function sendJson(relativePath, httpMethod, requestBody) {
-    const response = await fetch(`${apiBaseUrl}${relativePath}`, {
-      method: httpMethod,
-      cache: "no-store",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: requestBody !== undefined ? JSON.stringify(requestBody) : undefined,
-    });
+    const response = await fetch(
+      `${apiBaseUrl}${relativePath}`,
+      buildFetchInit({ method: httpMethod, body: requestBody })
+    );
     return parseJsonResponseOrThrow(response);
   }
 
@@ -89,5 +114,6 @@ export function createMagnetoApiClient(opts) {
     getSiteSettings: () => getJson("/site-settings/"),
     getPrMedia: () => getJson("/pr-media-page-data/"),
     getOffers: () => getJson("/offers-page-data/"),
+    getPageSeo: (pageKey) => getJson(`/page-seo-data/${encodeURIComponent(pageKey)}/`),
   };
 }

@@ -67,6 +67,9 @@
   background: #ffffff !important;
   border: 1px solid rgba(43, 57, 144, 0.1) !important;
   box-shadow: 0 12px 36px rgba(43, 57, 144, 0.1) !important;
+  max-height: calc(100dvh - var(--site-header-offset, 88px) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .site-page-shell[data-brand-page="food-zone"] .food-zone-sidebar .fz-filter-group-title {

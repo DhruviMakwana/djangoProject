@@ -16,6 +16,7 @@ from .api import (
     PrivacyPolicyAPIView,
     MallMapDataAPIView,
     SiteSettingsAPIView,
+    PageSeoAPIView,
     PrMediaPageDataAPIView,
     OffersPageDataAPIView,
 )
@@ -37,6 +38,7 @@ urlpatterns = [
     path('contact-inquiries/', ContactInquirySubmitAPIView.as_view(), name='contact-inquiries'),
     path('contact-page-data/', ContactPageDataAPIView.as_view(), name='contact-page-data'),
     path('site-settings/', SiteSettingsAPIView.as_view(), name='site-settings'),
+    path('page-seo-data/<str:page_key>/', PageSeoAPIView.as_view(), name='page-seo-data'),
     path('pr-media-page-data/', PrMediaPageDataAPIView.as_view(), name='pr-media-page-data'),
     path('offers-page-data/', OffersPageDataAPIView.as_view(), name='offers-page-data'),
     path('privacy-policy/', PrivacyPolicyAPIView.as_view(), name='privacy-policy'),

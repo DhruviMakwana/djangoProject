@@ -71,6 +71,7 @@ from magneto_app.models import (
     OffersHero,
     OfferCard,
     PageBannerSlide,
+    PageSeo,
 )
 
 
@@ -570,9 +571,19 @@ class FoodZoneRestaurantSerializer(serializers.ModelSerializer):
 
 # Fun & Games Page Serializers
 class FunGamesHeroSerializer(serializers.ModelSerializer):
+    banner_img_url = serializers.SerializerMethodField()
+
     class Meta:
         model = FunGamesHero
-        fields = '__all__'
+        fields = "__all__"
+
+    def get_banner_img_url(self, obj):
+        if not obj.banner_image_url:
+            return None
+        request = self.context.get("request")
+        if request:
+            return request.build_absolute_uri(obj.banner_image_url.url)
+        return obj.banner_image_url.url
 
 
 class FunGamesStatSerializer(serializers.ModelSerializer):
@@ -829,3 +840,17 @@ class MallMapStoreSerializer(serializers.ModelSerializer):
     class Meta:
         model = MallMapStore
         fields = '__all__'
+
+
+class PageSeoSerializer(serializers.ModelSerializer):
+    keywords = serializers.SerializerMethodField()
+
+    class Meta:
+        model = PageSeo
+        fields = ["page", "meta_title", "meta_description", "keywords"]
+
+    def get_keywords(self, obj):
+        raw = (obj.meta_keywords or "").strip()
+        if not raw:
+            return []
+        return [part.strip() for part in raw.split(",") if part.strip()]

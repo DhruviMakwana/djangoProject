@@ -8,7 +8,9 @@ BANNER_CONTENT_HELP = (
     "When checked, title and text appear on the banner. "
     "When unchecked, only the banner image is shown."
 )
-BANNER_IMAGE_HELP = "Background or full-width banner image (used for image-only mode or as hero backdrop)."
+BANNER_IMAGE_HELP = "Banner slide 1 — full-width top banner."
+BANNER_IMAGE_2_HELP = "Banner slide 2 — optional; auto-rotates with slide 1."
+BANNER_IMAGE_3_HELP = "Banner slide 3 — optional; auto-rotates with other slides."
 
 
 class User(AbstractUser):
@@ -35,7 +37,8 @@ class HeroSectionHome(models.Model):
     stat2_label = models.CharField(max_length=50, blank=True, default="")
     stat3_number = models.CharField(max_length=50, blank=True, default="")
     stat3_label = models.CharField(max_length=50, blank=True, default="")
-
+    stat4_number = models.CharField(max_length=50, blank=True, default="")
+    stat4_label = models.CharField(max_length=50, blank=True, default="")
     image1_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     image2_url = models.FileField(upload_to='uploads/', blank=True, null=True)
     image3_url = models.FileField(upload_to='uploads/', blank=True, null=True)
@@ -212,6 +215,8 @@ class EventHero(models.Model):
     title = models.CharField(max_length=200, blank=True, default="")
     lead = models.TextField(blank=True, default="")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -305,6 +310,8 @@ class ServiceHero(models.Model):
     title = models.CharField(max_length=200, blank=True, default="")
     description = models.TextField(blank=True, default="")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -343,6 +350,8 @@ class AboutHero(models.Model):
     btn2_text = models.CharField(max_length=50, blank=True, default="")
     btn2_link = models.CharField(max_length=200, blank=True, default="/contact")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -471,6 +480,8 @@ class ClubroomHero(models.Model):
     btn2_text = models.CharField(max_length=100, blank=True, default="")
     btn2_link = models.CharField(max_length=200, blank=True, default="#club-featured")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -585,6 +596,8 @@ class OfficesHero(models.Model):
     btn2_text = models.CharField(max_length=100, blank=True, default="")
     btn2_link = models.CharField(max_length=200, blank=True, default="#offices-spec")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -713,6 +726,8 @@ class StoreHero(models.Model):
     stat3_num = models.CharField(max_length=50, default="3")
     stat3_label = models.CharField(max_length=50, default="Floors")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -750,7 +765,9 @@ class FoodZoneHero(models.Model):
     title = models.CharField(max_length=200, blank=True, default="")
     description = models.TextField(blank=True, default="")
     image_url = models.FileField(upload_to='uploads/', blank=True, null=True)
-    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     stat1_num = models.CharField(max_length=50, default="9+")
     stat1_label = models.CharField(max_length=50, default="Restaurants")
     stat2_num = models.CharField(max_length=50, default="5")
@@ -824,6 +841,8 @@ class FunGamesHero(models.Model):
     btn2_text = models.CharField(max_length=50, blank=True, default="")
     btn2_link = models.CharField(max_length=200, blank=True, default="#fun-experiences")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -935,6 +954,8 @@ class MovieHero(models.Model):
     stat3_num = models.CharField(max_length=50, default="24/7")
     stat3_label = models.CharField(max_length=50, default="Online booking")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -1067,6 +1088,8 @@ class ContactHero(models.Model):
     btn2_text = models.CharField(max_length=100, blank=True, default="")
     btn2_link = models.CharField(max_length=200, blank=True, default="#contact-map")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=True, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -1182,7 +1205,9 @@ class PrMediaHero(models.Model):
     eyebrow = models.CharField(max_length=100, blank=True, default="")
     title = models.CharField(max_length=200, blank=True, default="")
     lead = models.TextField(blank=True, default="")
-    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True)
+    banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=True)
     gallery_kicker = models.CharField(max_length=100, blank=True, default="")
     gallery_title = models.CharField(max_length=200, blank=True, default="")
@@ -1234,6 +1259,8 @@ class OffersHero(models.Model):
     title = models.CharField(max_length=200, blank=True, default="", verbose_name="Banner heading")
     lead = models.TextField(blank=True, default="", verbose_name="Banner description")
     banner_image_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_HELP)
+    banner_image_2_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_2_HELP)
+    banner_image_3_url = models.FileField(upload_to="uploads/", blank=True, null=True, help_text=BANNER_IMAGE_3_HELP)
     show_banner_content = models.BooleanField(default=False, help_text=BANNER_CONTENT_HELP)
 
     class Meta:
@@ -1353,4 +1380,42 @@ class PageBannerSlide(models.Model):
 
     def __str__(self):
         return f"{self.get_page_display()} — slide {self.order}"
+
+
+# Per-page SEO (proxy models registered in page_seo_admin.py)
+from magneto_app.page_seo import (  # noqa: E402,F401
+    PageSeo,
+    HomeSeo,
+    EventsSeo,
+    EventsEnquireSeo,
+    ServicesSeo,
+    AboutSeo,
+    ClubroomSeo,
+    ClubroomEnquireSeo,
+    ClubroomOfficesEnquireSeo,
+    StoreSeo,
+    FoodZoneSeo,
+    FunGamesSeo,
+    MoviesSeo,
+    ContactSeo,
+    PrivacySeo,
+    MallMapSeo,
+    PrMediaSeo,
+    OffersSeo,
+)
+
+from magneto_app.page_banner_proxies import (  # noqa: E402,F401
+    EventsPageBannerSlide,
+    StorePageBannerSlide,
+    FoodZonePageBannerSlide,
+    FunGamesPageBannerSlide,
+    ClubroomPageBannerSlide,
+    OfficesPageBannerSlide,
+    MoviesPageBannerSlide,
+    ServicesPageBannerSlide,
+    ContactPageBannerSlide,
+    AboutPageBannerSlide,
+    OffersPageBannerSlide,
+    PrMediaPageBannerSlide,
+)
 

@@ -15,14 +15,6 @@ export const SITE_DESCRIPTION =
 
 export const DEFAULT_OG_IMAGE = "/brand/avinash-magneto-logo.png";
 
-export const DEFAULT_KEYWORDS = [
-  "Magneto The Mall",
-  "Magneto Mall Raipur",
-  "Avinash Magneto Mall",
-  "shopping mall G.E. Road Raipur",
-  "PVR Magneto Mall",
-];
-
 /** All public routes for sitemap.xml */
 export const PUBLIC_ROUTES = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -59,7 +51,6 @@ export const rootMetadata = {
     template: "%s | Magneto The Mall Raipur",
   },
   description: SITE_DESCRIPTION,
-  keywords: DEFAULT_KEYWORDS,
   alternates: {
     canonical: SITE_URL,
   },
@@ -105,19 +96,16 @@ export function pageMetadata({
   ogImage = DEFAULT_OG_IMAGE,
 }) {
   const url = absoluteUrl(path || "/");
-  const fullTitle = `${title} | ${SITE_NAME}`;
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+  const uniqueKeywords = keywords.length ? [...new Set(keywords.filter(Boolean))] : [];
 
-  return {
-    title,
-    description,
-    keywords: [...new Set([...DEFAULT_KEYWORDS, ...keywords])],
+  const meta = {
     alternates: { canonical: url },
     robots: noIndex
       ? { index: false, follow: true }
       : { index: true, follow: true },
     openGraph: {
       title: fullTitle,
-      description,
       url,
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
@@ -127,8 +115,17 @@ export function pageMetadata({
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description,
       images: [ogImage.startsWith("http") ? ogImage : absoluteUrl(ogImage)],
     },
   };
+
+  if (title) meta.title = title;
+  if (description) {
+    meta.description = description;
+    meta.openGraph.description = description;
+    meta.twitter.description = description;
+  }
+  if (uniqueKeywords.length) meta.keywords = uniqueKeywords;
+
+  return meta;
 }

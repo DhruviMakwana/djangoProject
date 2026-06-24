@@ -313,6 +313,11 @@
 }
 
 /* About — section copy on light panels */
+.site-page-shell[data-brand-page="about"] .about-split-copy :is(.about-kicker, .about-kicker--dark, .about-kicker--light) {
+  color: var(--color-primary, #f26522) !important;
+  -webkit-text-fill-color: var(--color-primary, #f26522) !important;
+}
+
 .site-page-shell[data-brand-page="about"] .about-split-copy h2,
 .site-page-shell[data-brand-page="about"] .about-section .about-block-head h2,
 .site-page-shell[data-brand-page="about"] .about-section--gallery .about-block-head h2 {

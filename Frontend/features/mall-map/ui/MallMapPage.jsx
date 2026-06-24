@@ -15,17 +15,55 @@ import "@/styles/academia-public-pages.css";
 
 const EXIT_MS = 260;
 
-function MallMapZoomToolbar() {
-  const { zoomIn, zoomOut, resetTransform } = useControls();
+function MallMapZoomToolbar({ viewportRef, transformRef }) {
+  const { zoomIn, zoomOut } = useControls();
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const recenterMap = useCallback(() => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        transformRef.current?.resetTransform(320);
+      });
+    });
+  }, [transformRef]);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return undefined;
+
+    const onFullscreenChange = () => {
+      const active = document.fullscreenElement === el;
+      setIsFullscreen(active);
+      window.setTimeout(recenterMap, active ? 120 : 80);
+    };
+
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("webkitfullscreenchange", onFullscreenChange);
+    };
+  }, [recenterMap, viewportRef]);
+
+  const toggleFullscreen = useCallback(async () => {
+    const el = viewportRef.current;
+    if (!el) return;
+
+    try {
+      if (document.fullscreenElement === el) {
+        await document.exitFullscreen();
+      } else if (el.requestFullscreen) {
+        await el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch {
+      /* ignore unsupported fullscreen */
+    }
+  }, [viewportRef]);
+
   return (
     <div className="mall-map-zoom-tools">
-      <div className="mall-map-zoom-tools__hud-gauge" aria-hidden="true">
-        <span className="mall-map-zoom-tools__tick"></span>
-        <span className="mall-map-zoom-tools__tick"></span>
-        <span className="mall-map-zoom-tools__tick"></span>
-        <span className="mall-map-zoom-tools__tick"></span>
-        <span className="mall-map-zoom-tools__tick"></span>
-      </div>
       <div className="mall-map-zoom-tools__actions">
         <button
           type="button"
@@ -54,16 +92,27 @@ function MallMapZoomToolbar() {
         </button>
         <button
           type="button"
-          className="mall-map-zoom-tools__btn mall-map-zoom-tools__btn--text"
-          onClick={() => resetTransform(380)}
-          aria-label="Reset zoom layout"
+          className={`mall-map-zoom-tools__btn mall-map-zoom-tools__btn--text${isFullscreen ? " is-active" : ""}`}
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
+          aria-pressed={isFullscreen}
         >
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 3h6v6" />
-            <path d="M9 21H3v-6" />
-            <path d="M21 15v6h-6" />
-            <path d="M3 9V3h6" />
-            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            {isFullscreen ? (
+              <>
+                <path d="M9 3H3v6" />
+                <path d="M15 21h6v-6" />
+                <path d="M21 3l-7 7" />
+                <path d="M3 21l7-7" />
+              </>
+            ) : (
+              <>
+                <path d="M15 3h6v6" />
+                <path d="M9 21H3v-6" />
+                <path d="M21 3l-7 7" />
+                <path d="M3 21l7-7" />
+              </>
+            )}
           </svg>
         </button>
       </div>
@@ -75,6 +124,7 @@ export default function MallMapPage() {
   const { storesByFloor, searchIndex, floorImages, isLoading: isMapLoading } = useMallMapData();
   const searchWrapRef = useRef(null);
   const transformRef = useRef(null);
+  const viewportRef = useRef(null);
   const [floorId, setFloorId] = useState(MALL_MAP_FLOORS[0].id);
   const [canvasVisible, setCanvasVisible] = useState(true);
   const [selectedId, setSelectedId] = useState(null);
@@ -178,6 +228,25 @@ export default function MallMapPage() {
       transformRef.current.resetTransform(420);
     }
   }, [floorId]);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+
+    let timer;
+    const ro = new ResizeObserver(() => {
+      if (document.fullscreenElement !== el) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        transformRef.current?.resetTransform(280);
+      }, 120);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      clearTimeout(timer);
+    };
+  }, []);
 
   const activeFloorImage = floorImages && floorImages[floorId];
 
@@ -324,6 +393,7 @@ export default function MallMapPage() {
             </div>
 
             <div
+              ref={viewportRef}
               className={`mall-map-viewport${floorId === "ground" ? " is-ground-focus" : ""}`}
               role="application"
               aria-label={`Map ${floorMeta.label}`}
@@ -346,7 +416,7 @@ export default function MallMapPage() {
                   smooth
                 >
                   <div className="mall-map-tc-outer">
-                    <MallMapZoomToolbar />
+                    <MallMapZoomToolbar viewportRef={viewportRef} transformRef={transformRef} />
                     <TransformComponent wrapperClass="mall-map-tc-wrap" contentClass="mall-map-tc-content" wrapperStyle={{ width: "100%", height: "100%" }}>
                       <AnimatePresence mode="wait">
                         <motion.div

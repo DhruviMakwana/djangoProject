@@ -338,3 +338,20 @@
   color: rgba(255, 255, 255, 0.9) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
 }
+
+/* Tighter gap: featured spotlight → “What happens here” promo strip */
+.site-page-shell[data-brand-page="events"] .events-body:has(.events-signature-spotlight) {
+  padding-bottom: 0;
+}
+
+.site-page-shell[data-brand-page="events"] .events-body:has(.events-signature-spotlight) > .events-container {
+  padding-bottom: clamp(0.25rem, 0.5vw, 0.5rem);
+}
+
+.site-page-shell[data-brand-page="events"] .events-body:has(.events-signature-spotlight) .events-signature-spotlight {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.site-page-shell[data-brand-page="events"] .events-body + .events-promo-strip {
+  padding-top: clamp(0.75rem, 1.5vw, 1.25rem) !important;
+}

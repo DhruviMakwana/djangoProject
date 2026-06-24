@@ -82,8 +82,13 @@ from .models import (
 BANNER_FIELDSET = (
     "Banner display",
     {
-        "fields": ("show_banner_content", "banner_image_url"),
-        "description": BANNER_CONTENT_HELP,
+        "fields": (
+            "show_banner_content",
+            "banner_image_url",
+            "banner_image_2_url",
+            "banner_image_3_url",
+        ),
+        "description": BANNER_CONTENT_HELP + " Up to 3 images rotate automatically on the live site.",
     },
 )
 HOME_BANNER_FIELDSET = (
@@ -352,28 +357,40 @@ class OfficesCtaAdmin(admin.ModelAdmin):
 
 @admin.register(PageBannerSlide)
 class PageBannerSlideAdmin(admin.ModelAdmin):
+    """Global list — prefer per-page Extra Banner Slides under each page module."""
+
     list_display = ["page", "order", "alt_text", "image_url"]
     list_filter = ["page"]
     list_editable = ["order"]
     ordering = ["page", "order"]
 
 
-# Store Page — /store uses banner_image_url only (slider). Hero copy/stats are not rendered.
+# Store Page — banner slider by default; hero copy/stats when show_banner_content is checked.
 @admin.register(StoreHero)
 class StoreHeroAdmin(admin.ModelAdmin):
-    list_display = ['banner_image_url']
+    list_display = ["title", "tagline", "show_banner_content", "stat1_num", "stat2_num", "stat3_num"]
     fieldsets = (
         (
-            "Banner (shown on site)",
+            BANNER_FIELDSET[0],
             {
-                "fields": ("banner_image_url",),
-                "description": "First slide on the page banner. Add more images under Page Banner Slides (same page).",
+                **BANNER_FIELDSET[1],
+                "description": BANNER_CONTENT_HELP + " Store defaults to image-only banner on the site.",
             },
         ),
-        # NOT on frontend — store page is banner-only; no text overlay:
-        # BANNER_FIELDSET,
-        # ("Hero copy", {"fields": ("tagline", "title", "description")}),
-        # ("Stats", {"fields": ("stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),
+        ("Hero copy", {"fields": ("tagline", "title", "description")}),
+        (
+            "Stats",
+            {
+                "fields": (
+                    "stat1_num",
+                    "stat1_label",
+                    "stat2_num",
+                    "stat2_label",
+                    "stat3_num",
+                    "stat3_label",
+                )
+            },
+        ),
     )
 
 
@@ -388,7 +405,7 @@ class StoreBrandAdmin(admin.ModelAdmin):
     # image_url, is_featured_slide, slide_description, slide_category
 
 
-# Food Zone — frontend shows banner image only unless show_banner_content is checked.
+# Food Zone — one hero row for text/stats; extra rows only add more banner images to the slider.
 @admin.register(FoodZoneHero)
 class FoodZoneHeroAdmin(admin.ModelAdmin):
     list_display = ['title', 'tagline', 'show_banner_content', 'stat1_num', 'stat2_num', 'stat3_num']
@@ -397,7 +414,12 @@ class FoodZoneHeroAdmin(admin.ModelAdmin):
             BANNER_FIELDSET[0],
             {
                 **BANNER_FIELDSET[1],
-                "description": BANNER_CONTENT_HELP + " Food Zone defaults to image-only banner on the site.",
+                "description": (
+                    BANNER_CONTENT_HELP
+                    + " Use a single hero row for copy and stats. "
+                    "Banner image 1–3 on one row, or add Food Zone Page Banner Slides for more. "
+                    "If multiple hero rows exist, all their banner images appear in the slider."
+                ),
             },
         ),
         ("Hero copy", {"fields": ("tagline", "title", "description", "image_url", "stat1_num", "stat1_label", "stat2_num", "stat2_label", "stat3_num", "stat3_label")}),

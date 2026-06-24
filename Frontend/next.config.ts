@@ -31,6 +31,10 @@ const djangoOrigin =
   "http://127.0.0.1:8000";
 
 const nextConfig: NextConfig = {
+  // Put title/description/OG tags inside <head> in View Source (not streamed after body).
+  // Required because generateMetadata() fetches CMS SEO from Django before rendering head.
+  htmlLimitedBots: /.*/,
+
   async rewrites() {
     return [
       {

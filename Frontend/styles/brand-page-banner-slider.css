@@ -93,6 +93,95 @@
   transform: scale(1.2);
 }
 
+/* Banner image + CMS text overlay (show_banner_content checked) */
+.page-banner-slider--with-content {
+  line-height: normal;
+  min-height: clamp(420px, 58vh, 560px);
+  display: flex;
+  align-items: flex-end;
+}
+
+.page-banner-slider--with-content .page-banner-slider__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 100%;
+}
+
+.page-banner-slider--with-content .page-banner-slider__slide,
+.page-banner-slider--with-content .page-banner-slider__slide.is-active {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
+.page-banner-slider--with-content .page-banner-slider__slide img {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.page-banner-slider--with-content .page-banner-slider__dots {
+  z-index: 3;
+}
+
+.page-banner-slider__content-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(43, 57, 144, 0.45) 0%, rgba(127, 63, 152, 0.35) 45%, rgba(242, 101, 34, 0.28) 100%),
+    linear-gradient(180deg, rgba(43, 57, 144, 0.05) 0%, rgba(43, 57, 144, 0.42) 100%);
+}
+
+.page-banner-slider__content-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--site-content-max, 1400px);
+  margin: 0 auto;
+  padding: calc(var(--site-header-offset, 88px) + clamp(1.25rem, 2.5vw, 2rem))
+    var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
+    clamp(2.5rem, 5vw, 4rem);
+  box-sizing: border-box;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.page-banner-slider__content-inner > * {
+  pointer-events: auto;
+}
+
+.site-page-shell[data-brand-page="store"] .page-banner-slider--with-content.page-banner-slider--store {
+  min-height: clamp(420px, 58vh, 560px);
+  align-items: flex-end;
+}
+
+.site-page-shell[data-brand-page="store"] .page-banner-slider--with-content .store-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.site-page-shell[data-brand-page="store"] .page-banner-slider--with-content .store-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--site-content-max, 1400px);
+  margin: 0 auto;
+  padding: calc(var(--site-header-offset, 88px) + clamp(2rem, 5vw, 3rem))
+    var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
+    clamp(2.5rem, 5vw, 4rem);
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
 /* Store — alias existing layout hooks */
 .site-page-shell[data-brand-page="store"] .page-banner-slider--store {
   background: transparent;
@@ -104,6 +193,11 @@
 
 /* Food zone */
 .site-page-shell[data-brand-page="food-zone"] .page-banner-slider--food-zone {
+  margin-bottom: 0;
+}
+
+/* Fun & Games */
+.site-page-shell[data-brand-page="fun-games"] .page-banner-slider--fun-games {
   margin-bottom: 0;
 }
 

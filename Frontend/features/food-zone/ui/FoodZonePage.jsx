@@ -5,7 +5,7 @@ import { useFoodZoneData } from "../state/useFoodZoneData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import PageBanner from "@/shared/components/PageBanner";
-import { hasBannerImages, shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
+import { hasBannerImages } from "@/shared/utils/bannerDisplay";
 import {
   isAllFilterActive,
   isFilterActive,
@@ -56,7 +56,7 @@ export default function FoodZonePage() {
     return <BrandPageLoading label="Loading food zone" />;
   }
 
-  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false });
+  const bannerOnly = hasBannerImages(hero, bannerSlides);
 
   return (
     <main

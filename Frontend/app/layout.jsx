@@ -17,12 +17,16 @@ const avenir = Nunito_Sans({
 });
 
 export const metadata = rootMetadata;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const fetchCache = "force-no-store";
 
 export default function RootLayout({ children }) {
   const jsonLd = getSiteJsonLd();
 
   return (
     <html lang="en-IN">
+      <head />
       <body className={`${avenir.className} ${avenir.variable} light-mode`}>
         <script
           type="application/ld+json"

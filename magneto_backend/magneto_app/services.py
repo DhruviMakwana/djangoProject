@@ -145,6 +145,65 @@ def _banner_slides_for(page_key, request):
     return PageBannerSlideSerializer(slides, many=True, context=context).data
 
 
+def _absolute_upload_url(request, file_field):
+    if not file_field:
+        return None
+    if request:
+        return request.build_absolute_uri(file_field.url)
+    return file_field.url
+
+
+FOOD_ZONE_HERO_BANNER_FIELDS = (
+    "banner_image_url",
+    "banner_image_2_url",
+    "banner_image_3_url",
+)
+
+
+def _pick_food_zone_hero(heroes):
+    """One hero row drives copy/stats; prefer the row with banner content enabled."""
+    if not heroes:
+        return None
+    for hero in reversed(heroes):
+        if hero.show_banner_content:
+            return hero
+    for hero in reversed(heroes):
+        if (hero.title or "").strip() or (hero.tagline or "").strip():
+            return hero
+    return heroes[-1]
+
+
+def _food_zone_extra_banner_slides(heroes, request, existing_slides):
+    """Merge banner images from every Food Zone hero row (admin sometimes has duplicates)."""
+    seen = set()
+    for slide in existing_slides:
+        url = slide.get("img_url") or slide.get("image_url")
+        if url:
+            seen.add(url.split("?")[0])
+
+    extra = []
+    for hero in heroes:
+        for field_name in FOOD_ZONE_HERO_BANNER_FIELDS:
+            file_field = getattr(hero, field_name, None)
+            url = _absolute_upload_url(request, file_field)
+            if not url:
+                continue
+            key = url.split("?")[0]
+            if key in seen:
+                continue
+            seen.add(key)
+            extra.append(
+                {
+                    "id": f"food-zone-hero-{hero.pk}-{field_name}",
+                    "img_url": url,
+                    "image_url": url,
+                    "alt_text": hero.tagline or hero.title or "Food Zone at Magneto The Mall",
+                    "order": len(existing_slides) + len(extra),
+                }
+            )
+    return existing_slides + extra
+
+
 def get_home_page_data(request):
     hero_section = HeroSectionHome.objects.first()
     iconic_section = IconicBoutiqueSection.objects.first()
@@ -317,14 +376,20 @@ def get_store_page_data(request):
 
 
 def get_food_zone_page_data(request):
-    hero = FoodZoneHero.objects.first()
+    heroes = list(FoodZoneHero.objects.order_by("id"))
+    hero = _pick_food_zone_hero(heroes)
     restaurants = FoodZoneRestaurant.objects.all()
 
-    context = {'request': request}
+    context = {"request": request}
+    banner_slides = _food_zone_extra_banner_slides(
+        heroes,
+        request,
+        _banner_slides_for("food_zone", request),
+    )
 
     return {
         "hero": FoodZoneHeroSerializer(hero, context=context).data if hero else None,
-        "banner_slides": _banner_slides_for("food_zone", request),
+        "banner_slides": banner_slides,
         "restaurants": FoodZoneRestaurantSerializer(restaurants, many=True, context=context).data,
     }
 
@@ -377,6 +442,15 @@ def get_site_settings(request):
     """Global footer/contact settings (CMS with official Raipur defaults)."""
     reach = ensure_contact_reach_info()
     return build_site_settings(reach)
+
+def get_page_seo(page_key):
+    from magneto_app.page_seo import PageSeo
+    from magneto_app.api.serializers import PageSeoSerializer
+
+    row = PageSeo.objects.filter(page=page_key).first()
+    if not row:
+        return None
+    return PageSeoSerializer(row).data
 
 
 def get_contact_page_data(request):

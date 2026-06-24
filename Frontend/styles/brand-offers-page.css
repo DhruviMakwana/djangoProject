@@ -169,9 +169,16 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.offers-grid > li {
+  display: flex;
+  min-width: 0;
 }
 
 .offers-card {
+  width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -183,24 +190,38 @@
 }
 
 .offers-card__media {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
   aspect-ratio: 16 / 10;
+  overflow: hidden;
   background: #fde8d8;
 }
 
 .offers-card__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
+  max-height: none;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
 .offers-card__placeholder {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(135deg, #fde8d8, #ffd9be);
 }
 
 .offers-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   padding: 1.15rem 1.2rem 1.35rem;
   background: linear-gradient(180deg, #fff9f4 0%, #fff3e8 100%);
   border-top: 3px solid #f26522;
@@ -212,6 +233,10 @@
   font-weight: 800;
   color: #2b3990 !important;
   -webkit-text-fill-color: #2b3990 !important;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .offers-card__desc {
@@ -220,6 +245,10 @@
   -webkit-text-fill-color: #5a3d8a !important;
   line-height: 1.6;
   font-size: 0.98rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
 }
 
 .offers-section-kicker {

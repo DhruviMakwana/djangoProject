@@ -17,6 +17,7 @@ from magneto_app.services import (
     get_site_settings,
     get_pr_media_page_data,
     get_offers_page_data,
+    get_page_seo,
 )
 from magneto_app.api.serializers import (
     NewsletterSubscriberSerializer,
@@ -182,6 +183,16 @@ class SiteSettingsAPIView(APIView):
 
     def get(self, request, *args, **kwargs):
         data = get_site_settings(request)
+        return Response(data, status=status.HTTP_200_OK)
+
+
+class PageSeoAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, page_key, *args, **kwargs):
+        data = get_page_seo(page_key)
+        if data is None:
+            return Response(None, status=status.HTTP_200_OK)
         return Response(data, status=status.HTTP_200_OK)
 
 

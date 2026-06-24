@@ -139,12 +139,15 @@
   flex-shrink: 0;
   position: sticky;
   top: calc(var(--site-header-offset, 88px) + 1rem);
+  align-self: flex-start;
+  max-height: calc(100dvh - var(--site-header-offset, 88px) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #ffffff !important;
   border-radius: 20px;
   padding: 1.5rem 0 1.5rem 0;
   box-shadow: 0 18px 48px rgba(43, 57, 144, 0.14);
   border: 1px solid rgba(43, 57, 144, 0.08);
-  align-self: flex-start;
 }
 
 .site-page-shell[data-brand-page="store"] .store-grid-section {
@@ -1064,6 +1067,8 @@
   .site-page-shell[data-brand-page="store"] .store-sidebar {
     width: 100%;
     position: static;
+    max-height: min(48vh, 380px);
+    overflow-y: auto;
   }
 
   .site-page-shell[data-brand-page="store"] .st-filter-list {

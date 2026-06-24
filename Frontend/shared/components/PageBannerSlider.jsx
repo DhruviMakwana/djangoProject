@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { collectBannerSlides } from "@/shared/utils/bannerDisplay";
+import { collectBannerSlides, bannerSourceKey } from "@/shared/utils/bannerDisplay";
 
 const ROTATE_MS = 5000;
 
 /**
- * Full-width page banner — auto-slider when multiple CMS images exist.
- * Hero banner_image_url + image_url (when distinct), then PageBannerSlide rows.
+ * Full-width page banner — auto-slider when multiple CMS banner images exist.
+ * Optional contentOverlay renders hero copy on top of the image (show_banner_content).
  */
 export default function PageBannerSlider({
   pageId,
@@ -17,6 +17,7 @@ export default function PageBannerSlider({
   srHeading,
   className,
   ariaLabel,
+  contentOverlay = null,
 }) {
   const slides = useMemo(
     () => collectBannerSlides(hero, bannerSlides, alt),
@@ -28,12 +29,12 @@ export default function PageBannerSlider({
   const pausedRef = useRef(false);
 
   const visible = useMemo(
-    () => slides.filter((s) => !broken.has(s.src)),
+    () => slides.filter((s) => !broken.has(bannerSourceKey(s.src) || s.src)),
     [slides, broken]
   );
 
   const markBroken = useCallback((src) => {
-    setBroken((prev) => new Set(prev).add(src));
+    setBroken((prev) => new Set(prev).add(bannerSourceKey(src) || src));
   }, []);
 
   useEffect(() => {
@@ -86,12 +87,14 @@ export default function PageBannerSlider({
 
   if (!visible.length) return null;
 
+  const hasOverlay = Boolean(contentOverlay);
   const isSlider = visible.length > 1;
   const rootClass = [
     "page-banner-slider",
     `page-banner-slider--${pageId}`,
     className,
     isSlider ? "page-banner-slider--multi" : "",
+    hasOverlay ? "page-banner-slider--with-content" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -131,6 +134,19 @@ export default function PageBannerSlider({
           </div>
         ))}
       </div>
+
+      {hasOverlay ? (
+        <>
+          <div
+            className={contentOverlay.scrimClassName || "page-banner-slider__content-scrim"}
+            aria-hidden="true"
+          />
+          <div className={contentOverlay.innerClassName || "page-banner-slider__content-inner"}>
+            {contentOverlay.children}
+          </div>
+        </>
+      ) : null}
+
       {isSlider ? (
         <div className="page-banner-slider__dots" role="tablist" aria-label="Banner slides">
           {visible.map((slide, idx) => (

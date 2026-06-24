@@ -23,7 +23,7 @@ export default function FunGamesPage() {
   return (
     <main className={`fun-page ${!hero ? "no-hero" : ""}${bannerOnly ? " fun-page--banner-only" : ""}`}>
       <PageBanner
-        pageId="fun"
+        pageId="fun-games"
         hero={hero}
         bannerSlides={bannerSlides}
         contentDefault={false}
