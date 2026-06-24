@@ -54,7 +54,7 @@ export default function EventsFeaturedSpotlight({ featured = [] }) {
             <div className="events-signature-spotlight__visual">
               <img
                 src={active.img_url || active.image_url}
-                alt={active.title || "Signature event at Magneto The Mall"}
+                alt={active.title || "Signature event at Avinash Magneto The Mall"}
                 loading="lazy"
               />
               <div className="events-signature-spotlight__visual-scrim" aria-hidden="true" />

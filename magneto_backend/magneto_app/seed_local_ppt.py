@@ -1,5 +1,5 @@
 """
-Local CMS content from Magneto Mall presentation (PPT).
+Local CMS content from Avinash Magneto Mall presentation (PPT).
 
 Images: Frontend/public/images/ppt/ (run scripts/extract_ppt_assets.py first)
 
@@ -87,7 +87,7 @@ LOCAL_ABOUT_SPLITS = [
             "An architectural expression of elegance and intent, symbolising the next chapter "
             "of premium retail and lifestyle."
         ),
-        "para2": "Magneto The Mall — where Raipur shops, dines, and celebrates.",
+        "para2": "Avinash Magneto The Mall — where Raipur shops, dines, and celebrates.",
         "image": (4, 3),
         "is_reverse": True,
     },
@@ -184,7 +184,7 @@ def seed_local_about():
         AboutHero,
         {
             "eyebrow": "Pride of Raipur",
-            "pill": "Magneto The Mall",
+            "pill": "Avinash Magneto The Mall",
             "title": "A landmark, thoughtfully <span>redefined</span>",
             "lead": (
                 "An architectural expression of elegance and intent, symbolising the next "
@@ -219,7 +219,7 @@ def seed_local_about():
         AboutOverviewFootnote,
         {
             "text": (
-                "Magneto The Mall on G.E. Road — Raipur's premier retail and lifestyle "
+                "Avinash Magneto The Mall on G.E. Road — Raipur's premier retail and lifestyle "
                 "destination."
             ),
         },
@@ -336,7 +336,7 @@ def seed_local_pr_media():
             "gallery_kicker": "Media gallery",
             "gallery_title": "Press, campaigns & collaborations",
             "gallery_lead": (
-                "Coverage, social campaigns, and on-ground moments from Magneto The Mall."
+                "Coverage, social campaigns, and on-ground moments from Avinash Magneto The Mall."
             ),
             "spotlight_kicker": "Featured",
             "spotlight_title": "Celebrity & digital highlights",
@@ -383,7 +383,7 @@ def seed_local_offers():
     _save_singleton(
         OffersHero,
         {
-            "eyebrow": "Magneto The Mall",
+            "eyebrow": "Avinash Magneto The Mall",
             "title": "Offers & <span>promotions</span>",
             "lead": (
                 "Shopping deals, dining specials, and seasonal celebrations at Raipur's "

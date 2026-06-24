@@ -37,7 +37,7 @@ export default function ClubroomEnquiryForm({ featuredNights = [] }) {
       name: formData.get("name"),
       email: formData.get("email"),
       phone: formData.get("phone") || null,
-      subject: formData.get("subject") || "Club Room enquiry at Magneto The Mall",
+      subject: formData.get("subject") || "Club Room enquiry at Avinash Magneto The Mall",
       inquiry_type: "club",
       message: messageParts.join("\n"),
     };

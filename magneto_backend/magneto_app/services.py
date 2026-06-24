@@ -197,7 +197,7 @@ def _food_zone_extra_banner_slides(heroes, request, existing_slides):
                     "id": f"food-zone-hero-{hero.pk}-{field_name}",
                     "img_url": url,
                     "image_url": url,
-                    "alt_text": hero.tagline or hero.title or "Food Zone at Magneto The Mall",
+                    "alt_text": hero.tagline or hero.title or "Food Zone at Avinash Magneto The Mall",
                     "order": len(existing_slides) + len(extra),
                 }
             )
@@ -364,7 +364,7 @@ def get_offices_page_data(request):
 
 def get_store_page_data(request):
     hero = StoreHero.objects.first()
-    brands = StoreBrand.objects.all()
+    brands = StoreBrand.objects.all().order_by("name", "id")
 
     context = {'request': request}
 
@@ -378,7 +378,7 @@ def get_store_page_data(request):
 def get_food_zone_page_data(request):
     heroes = list(FoodZoneHero.objects.order_by("id"))
     hero = _pick_food_zone_hero(heroes)
-    restaurants = FoodZoneRestaurant.objects.all()
+    restaurants = FoodZoneRestaurant.objects.all().order_by("name", "id")
 
     context = {"request": request}
     banner_slides = _food_zone_extra_banner_slides(

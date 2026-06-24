@@ -1,4 +1,6 @@
-"""Official Magneto The Mall contact defaults (Raipur). Used when CMS rows are missing."""
+"""Official Avinash Magneto The Mall contact defaults (Raipur). Used when CMS rows are missing."""
+
+MALL_BRAND_NAME = "Avinash Magneto The Mall"
 
 OFFICIAL_ADDRESS = (
     "NH 53, Great Eastern Rd, beside Signature Homes 2, Jivan Vihar, "
@@ -6,7 +8,7 @@ OFFICIAL_ADDRESS = (
 )
 
 OFFICIAL_SITE_SETTINGS = {
-    "name": "Magneto The Mall",
+    "name": MALL_BRAND_NAME,
     "tagline": (
         "Raipur's landmark destination for shopping, dining, cinema, and events on G.E. Road."
     ),
@@ -33,7 +35,7 @@ OFFICIAL_SITE_SETTINGS = {
         "facebook": "http://facebook.com/magnetothemall/",
         "youtube": "https://www.youtube.com/@MagnetoMall",
     },
-    "copyright_name": "Magneto The Mall",
+    "copyright_name": MALL_BRAND_NAME,
 }
 
 OFFICIAL_REACH_INFO_DEFAULTS = {
@@ -56,7 +58,7 @@ OFFICIAL_REACH_INFO_DEFAULTS = {
     "map_kicker": "Arrival",
     "map_title": "Getting here",
     "map_lead": (
-        "Open in Google Maps for turn-by-turn directions to Magneto The Mall on G.E. Road."
+        "Open in Google Maps for turn-by-turn directions to Avinash Magneto The Mall on G.E. Road."
     ),
     "map_iframe_src": OFFICIAL_SITE_SETTINGS["google_maps_embed"],
 }

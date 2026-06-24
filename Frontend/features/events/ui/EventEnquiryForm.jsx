@@ -35,7 +35,7 @@ export default function EventEnquiryForm({ upcoming = [], showContactLink = true
       name: formData.get("name"),
       email: formData.get("email"),
       phone: formData.get("phone") || null,
-      subject: formData.get("subject") || "Event enquiry at Magneto The Mall",
+      subject: formData.get("subject") || "Event enquiry at Avinash Magneto The Mall",
       inquiry_type: "events",
       message: messageParts.join("\n"),
     };

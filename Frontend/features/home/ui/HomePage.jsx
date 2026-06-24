@@ -181,7 +181,7 @@ export default function HomePage() {
           <div className="video-frame-shell">
             <iframe
               src={videoSection.youtube_embed_url}
-              title="Magneto Mall video preview"
+              title="Avinash Magneto Mall video preview"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

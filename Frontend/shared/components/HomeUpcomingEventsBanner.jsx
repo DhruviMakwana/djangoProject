@@ -48,7 +48,7 @@ export default function HomeUpcomingEventsBanner({ events = [], lead = false }) 
     <section
       className={`home-upcoming-events-banner${lead ? " home-upcoming-events-banner--lead" : ""}`}
       aria-roledescription="carousel"
-      aria-label="Upcoming events at Magneto The Mall"
+      aria-label="Upcoming events at Avinash Magneto The Mall"
       onMouseEnter={() => {
         pausedRef.current = true;
       }}

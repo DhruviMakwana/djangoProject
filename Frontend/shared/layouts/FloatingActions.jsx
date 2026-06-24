@@ -112,7 +112,7 @@ export default function FloatingActions() {
 
             <div className="float-wa-chat__bubble">
 
-              <p>Hello! Welcome to Magneto The Mall.</p>
+              <p>Hello! Welcome to Avinash Magneto The Mall.</p>
 
               <p>How can we help you today?</p>
 

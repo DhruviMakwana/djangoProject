@@ -3,6 +3,7 @@ import { loadStorePage } from "../services/store.service";
 import { devConsoleError } from "@/core/utils/devLog";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { buildFloorFilterOptions, normalizeFloorLabel } from "@/shared/utils/mallFloors";
+import { sortByName } from "@/shared/utils/sortByName";
 
 export function useStoreData() {
   const [data, setData] = useState(null);
@@ -26,16 +27,18 @@ export function useStoreData() {
 
   const brands = useMemo(() => {
     if (data?.brands && data.brands.length > 0) {
-      return data.brands.map((b) => ({
-        id: b.id,
-        name: b.name,
-        tagline: b.tagline,
-        category: b.category === "Hypermarket" ? "Supermarket" : b.category,
-        floor: normalizeFloorLabel(b.floor) || b.floor,
-        image: resolveImageUrl(b.img_url || b.image_url),
-        size: b.size || "normal",
-        order: b.order,
-      }));
+      return sortByName(
+        data.brands.map((b) => ({
+          id: b.id,
+          name: b.name,
+          tagline: b.tagline,
+          category: b.category === "Hypermarket" ? "Supermarket" : b.category,
+          floor: normalizeFloorLabel(b.floor) || b.floor,
+          image: resolveImageUrl(b.img_url || b.image_url),
+          size: b.size || "normal",
+          order: b.order,
+        }))
+      );
     }
     return [];
   }, [data]);

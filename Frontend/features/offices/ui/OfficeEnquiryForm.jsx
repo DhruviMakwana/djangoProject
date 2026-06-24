@@ -25,7 +25,7 @@ export default function OfficeEnquiryForm() {
       name: formData.get("name"),
       email: formData.get("email"),
       phone: formData.get("phone") || null,
-      subject: formData.get("subject") || "Office & workspace enquiry at Magneto The Mall",
+      subject: formData.get("subject") || "Office & workspace enquiry at Avinash Magneto The Mall",
       inquiry_type: "offices",
       message: formData.get("message"),
     };

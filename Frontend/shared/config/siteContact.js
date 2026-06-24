@@ -1,9 +1,11 @@
+import { MALL_BRAND_NAME } from "@/shared/config/mallBrand";
+
 /** Offline fallback when /api/site-settings/ is unreachable (matches backend site_defaults). */
 export const SITE_CONTACT = {
-  name: "Magneto The Mall",
+  name: MALL_BRAND_NAME,
   tagline:
     "Raipur's landmark destination for shopping, dining, cinema, and events on G.E. Road.",
-  copyrightName: "Magneto The Mall",
+  copyrightName: MALL_BRAND_NAME,
   address:
     "NH 53, Great Eastern Rd, beside Signature Homes 2, Jivan Vihar, Labhandih, Raipur, Chhattisgarh 492001",
   phone: "07712259301",

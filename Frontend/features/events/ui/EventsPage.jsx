@@ -44,7 +44,7 @@ function EventsCardGrid({ events, gridClassName = "events-upcoming-grid" }) {
             <article className="events-upcoming-poster">
               <img
                 src={e.img_url || e.image_url}
-                alt={e.title || "Event at Magneto The Mall"}
+                alt={e.title || "Event at Avinash Magneto The Mall"}
                 width={640}
                 height={400}
                 loading="lazy"
@@ -92,11 +92,11 @@ export default function EventsPage() {
         bannerSlides={bannerSlides}
         contentDefault={false}
         className="events-page-banner"
-        srHeading="Events & Celebrations at Magneto The Mall, Raipur"
-        alt="Events and celebrations at Magneto The Mall, Raipur"
+        srHeading="Events & Celebrations at Avinash Magneto The Mall, Raipur"
+        alt="Events and celebrations at Avinash Magneto The Mall, Raipur"
         contentOverBanner={{
           className: "events-hero",
-          ariaLabel: "Events at Magneto The Mall",
+          ariaLabel: "Events at Avinash Magneto The Mall",
           bgClassName: "events-hero-bg",
           scrimClassName: "events-hero-scrim",
           innerClassName: "events-container events-hero-inner",
@@ -146,7 +146,7 @@ export default function EventsPage() {
           <div className="events-container">
             <header className="events-promo-head">
               <span className="events-kicker">What happens here</span>
-              <h2>Events at Magneto The Mall</h2>
+              <h2>Events at Avinash Magneto The Mall</h2>
               <p>
                 Live celebrations, brand launches, and family activities inside the mall — not just shopping,
                 but experiences Raipur comes for.

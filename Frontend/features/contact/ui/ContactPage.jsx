@@ -73,11 +73,11 @@ export default function ContactPage() {
         bannerSlides={bannerSlides}
         contentDefault={true}
         className="contact-page-banner page-image-banner"
-        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Contact Magneto The Mall"}
-        alt="Contact Magneto The Mall, Raipur"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Contact Avinash Magneto The Mall"}
+        alt="Contact Avinash Magneto The Mall, Raipur"
         contentOverBanner={{
           className: "contact-hero",
-          ariaLabel: "Contact Magneto Mall",
+          ariaLabel: "Contact Avinash Magneto Mall",
           bgClassName: "contact-hero-bg",
           scrimClassName: "contact-hero-scrim",
           innerClassName: "contact-hero-inner",
@@ -278,7 +278,7 @@ export default function ContactPage() {
                     </div>
                     <div className="contact-map-frame">
                       <iframe
-                        title="Magneto The Mall on Google Maps"
+                        title="Avinash Magneto The Mall on Google Maps"
                         src={reachInfo.map_iframe_src || siteContact.googleMapsEmbed}
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"

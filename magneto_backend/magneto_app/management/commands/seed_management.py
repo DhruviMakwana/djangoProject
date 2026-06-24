@@ -1,5 +1,5 @@
 """
-Single seed command for Magneto Mall CMS.
+Single seed command for Avinash Magneto Mall CMS.
 
 Imports live site content from production public APIs by default.
 About, PR & Media, and Offers use local PPT presentation content + images.
@@ -17,7 +17,7 @@ from magneto_app.seed_production import DEFAULT_ORIGIN, run_production_seed
 
 
 class Command(BaseCommand):
-    help = "Populate Magneto Mall CMS from the live site (single seed command)"
+    help = "Populate Avinash Magneto Mall CMS from the live site (single seed command)"
 
     def add_arguments(self, parser):
         parser.add_argument(

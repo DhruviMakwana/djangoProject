@@ -40,8 +40,8 @@ export default function PrMediaPage() {
         bannerSlides={bannerSlides}
         contentDefault={false}
         className="pr-media-page-banner"
-        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "PR and Media at Magneto The Mall"}
-        alt="PR and Media at Magneto The Mall, Raipur"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "PR and Media at Avinash Magneto The Mall"}
+        alt="PR and Media at Avinash Magneto The Mall, Raipur"
         contentOverBanner={{
           className: "pr-media-hero",
           bgClassName: "pr-media-hero-bg",

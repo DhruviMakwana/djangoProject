@@ -70,8 +70,8 @@ export default function FoodZonePage() {
         bannerSlides={bannerSlides}
         className="food-zone-hero-banner"
         contentDefault={false}
-        srHeading="Food Zone at Magneto The Mall, Raipur — Dining on G.E. Road"
-        alt="Dining and food zone at Magneto The Mall, Raipur"
+        srHeading="Food Zone at Avinash Magneto The Mall, Raipur — Dining on G.E. Road"
+        alt="Dining and food zone at Avinash Magneto The Mall, Raipur"
       />
 
       {/* BODY */}
@@ -189,7 +189,7 @@ export default function FoodZonePage() {
                       </div>
                       <div className="fz-meta-item">
                         <MapPinIcon />
-                        <span>Magneto Mall, Raipur</span>
+                        <span>Avinash Magneto Mall, Raipur</span>
                       </div>
                     </div>
                   </div>

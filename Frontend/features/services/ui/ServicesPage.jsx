@@ -64,7 +64,7 @@ export default function ServicesPage() {
           bgClassName="services-hero-bg"
           scrimClassName="services-hero-scrim"
           innerClassName="services-hero-inner"
-          ariaLabel="Guest services at Magneto The Mall"
+          ariaLabel="Guest services at Avinash Magneto The Mall"
         >
           <span className="services-tag">{decodePlainText(hero?.tag) || "Customer Services"}</span>
           <h1
@@ -86,8 +86,8 @@ export default function ServicesPage() {
           bannerSlides={bannerSlides}
           contentDefault={false}
           className="services-page-banner page-image-banner"
-          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Guest Services at Magneto The Mall"}
-          alt="Guest services at Magneto The Mall, Raipur"
+          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Guest Services at Avinash Magneto The Mall"}
+          alt="Guest services at Avinash Magneto The Mall, Raipur"
         />
       ) : null}
 

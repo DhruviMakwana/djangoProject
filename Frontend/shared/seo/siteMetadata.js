@@ -1,6 +1,8 @@
-/** Shared SEO constants — Magneto The Mall, Raipur */
+/** Shared SEO constants — Avinash Magneto The Mall, Raipur */
 
-export const SITE_NAME = "Magneto The Mall Raipur";
+import { MALL_BRAND_NAME } from "@/shared/config/mallBrand";
+
+export const SITE_NAME = `${MALL_BRAND_NAME} Raipur`;
 
 // =============================================================================
 // SITE_URL — only ONE line below should be active
@@ -47,8 +49,8 @@ function socialImages(imagePath = DEFAULT_OG_IMAGE) {
 export const rootMetadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Magneto The Mall Raipur | Shopping, Dining & Entertainment",
-    template: "%s | Magneto The Mall Raipur",
+    default: `${MALL_BRAND_NAME} Raipur | Shopping, Dining & Entertainment`,
+    template: `%s | ${MALL_BRAND_NAME} Raipur`,
   },
   description: SITE_DESCRIPTION,
   alternates: {
@@ -69,13 +71,13 @@ export const rootMetadata = {
     locale: SITE_LOCALE,
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Magneto The Mall Raipur | Shopping, Dining & Entertainment",
+    title: `${MALL_BRAND_NAME} Raipur | Shopping, Dining & Entertainment`,
     description: SITE_DESCRIPTION,
     images: socialImages(),
   },
   twitter: {
     card: "summary_large_image",
-    title: "Magneto The Mall Raipur | Shopping, Dining & Entertainment",
+    title: `${MALL_BRAND_NAME} Raipur | Shopping, Dining & Entertainment`,
     description: SITE_DESCRIPTION,
     images: [absoluteUrl(DEFAULT_OG_IMAGE)],
   },

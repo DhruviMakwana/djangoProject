@@ -5,8 +5,8 @@ import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 
 function altForSlide(index) {
   return index === 0
-    ? "Jewellery and luxury retail at Magneto The Mall"
-    : `Store highlights at Magneto The Mall — banner ${index + 1}`;
+    ? "Jewellery and luxury retail at Avinash Magneto The Mall"
+    : `Store highlights at Avinash Magneto The Mall — banner ${index + 1}`;
 }
 
 export default function StoreBrandBanner({ hero, srHeading }) {

@@ -124,7 +124,7 @@ class ExtraordinaryExperience(models.Model):
 class VideoShowcaseSection(models.Model):
     tag = models.CharField(max_length=100, default="Visual Journal")
     title = models.CharField(max_length=200, default="Watch Magneto <span>In Motion</span>")
-    description = models.TextField(default="A cinematic preview of the atmosphere, arrival experience, and curated energy that defines the Magneto Mall story.")
+    description = models.TextField(default="A cinematic preview of the atmosphere, arrival experience, and curated energy that defines the Avinash Magneto Mall story.")
     youtube_embed_url = models.CharField(max_length=500, default="https://www.youtube.com/embed/eEiHKZC78wU")
     pills = models.CharField(max_length=500, default="Architecture tours, Lifestyle moments, Retail energy", help_text="Comma separated tags")
 
@@ -170,7 +170,7 @@ class DiningSpot(models.Model):
 class NewsletterSection(models.Model):
     tag = models.CharField(max_length=100, default="Stay Connected")
     title = models.CharField(max_length=200, default="Don’t miss a moment.")
-    description = models.TextField(default="Get updates on live events, seasonal celebrations, and exclusive experiences at Magneto Mall.")
+    description = models.TextField(default="Get updates on live events, seasonal celebrations, and exclusive experiences at Avinash Magneto Mall.")
 
     class Meta:
         verbose_name = "6. Newsletter Header"
@@ -751,7 +751,7 @@ class StoreBrand(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ['order', 'id']
+        ordering = ['name', 'id']
         verbose_name = "32. Store Brand"
         verbose_name_plural = "32. Store Brands"
 
@@ -823,7 +823,7 @@ class FoodZoneRestaurant(models.Model):
     order = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ['order', 'id']
+        ordering = ['name', 'id']
         verbose_name = "33. Food Zone Restaurant"
         verbose_name_plural = "33. Food Zone Restaurants"
 

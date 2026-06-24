@@ -3,6 +3,7 @@ import { loadFoodZonePage } from "../services/food-zone.service";
 import { devConsoleError } from "@/core/utils/devLog";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import { buildFloorFilterOptions, normalizeFloorLabel } from "@/shared/utils/mallFloors";
+import { sortByName } from "@/shared/utils/sortByName";
 
 export function useFoodZoneData() {
   const [data, setData] = useState(null);
@@ -29,18 +30,20 @@ export function useFoodZoneData() {
 
   const restaurants = useMemo(() => {
     if (data?.restaurants && data.restaurants.length > 0) {
-      return data.restaurants.map((r) => ({
-        id: r.id,
-        name: r.name,
-        cuisine: r.cuisine || "",
-        category: r.category || "",
-        place: r.place || "",
-        floor: normalizeFloorLabel(r.floor) || "",
-        openTime: r.open_time || "",
-        isOpen: r.is_open || false,
-        desc: r.description || "",
-        image: resolveImageUrl(r.img_url || r.image_url),
-      }));
+      return sortByName(
+        data.restaurants.map((r) => ({
+          id: r.id,
+          name: r.name,
+          cuisine: r.cuisine || "",
+          category: r.category || "",
+          place: r.place || "",
+          floor: normalizeFloorLabel(r.floor) || "",
+          openTime: r.open_time || "",
+          isOpen: r.is_open || false,
+          desc: r.description || "",
+          image: resolveImageUrl(r.img_url || r.image_url),
+        }))
+      );
     }
     return [];
   }, [data]);

@@ -28,8 +28,8 @@ export default function FunGamesPage() {
         bannerSlides={bannerSlides}
         contentDefault={false}
         className="fun-page-banner"
-        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Magneto The Mall"}
-        alt="Fun and Games at Magneto The Mall, Raipur"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Avinash Magneto The Mall"}
+        alt="Fun and Games at Avinash Magneto The Mall, Raipur"
         contentOverBanner={{
           className: "fun-hero",
           bgClassName: "fun-hero-bg",

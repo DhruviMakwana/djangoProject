@@ -95,8 +95,8 @@ export default function MoviesPage() {
           hero={hero}
           bannerSlides={bannerSlides}
           className="movies-page-banner page-image-banner"
-          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Magneto Cinemas at Magneto The Mall"}
-          alt="Magneto Cinemas at Magneto The Mall, Raipur"
+          srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Magneto Cinemas at Avinash Magneto The Mall"}
+          alt="Magneto Cinemas at Avinash Magneto The Mall, Raipur"
         />
       ) : hero ? (
         <section className="movies-hero" aria-label="Magneto Cinemas">
@@ -153,10 +153,10 @@ export default function MoviesPage() {
             <strong>Cinema Info*</strong> Showtimes change frequently. For the latest schedules and seat
             availability, book directly on{" "}
             <a href={bookUrl} target="_blank" rel="noopener noreferrer">
-              BookMyShow — PVR Magneto Mall
+              BookMyShow — PVR Avinash Magneto Mall
             </a>
             . You can also contact{" "}
-            <a href="/contact">PVR at Magneto The Mall</a> for assistance.
+            <a href="/contact">PVR at Avinash Magneto The Mall</a> for assistance.
           </p>
         </div>
       </section>
@@ -164,7 +164,7 @@ export default function MoviesPage() {
       <div className="movies-body" id="now-showing">
         <div className="movies-container brand-surface-panel">
           <header className="movies-section-head movies-io">
-            <span className="movies-kicker">PVR Magneto Mall</span>
+            <span className="movies-kicker">PVR Avinash Magneto Mall</span>
             <h2>Now showing</h2>
             <p>Latest releases currently screening at PVR on the 2nd floor — book tickets on BookMyShow.</p>
           </header>
@@ -182,7 +182,7 @@ export default function MoviesPage() {
                 <p className="movies-spotlight-meta">
                   <span>{spotlight.duration}</span>
                   <span className="movies-spotlight-dot" aria-hidden="true" />
-                  <span>PVR Magneto Mall · 2nd Floor</span>
+                  <span>PVR Avinash Magneto Mall · 2nd Floor</span>
                 </p>
                 <p className="movies-spotlight-synopsis">{spotlight.synopsis}</p>
                 <div className="movies-cta-row">
@@ -209,7 +209,7 @@ export default function MoviesPage() {
             <div className="movies-container">
               <header className="movies-category-head">
                 <span className="movies-category-eyebrow">
-                  {nowShowingSection?.eyebrow || "PVR Magneto Mall"}
+                  {nowShowingSection?.eyebrow || "PVR Avinash Magneto Mall"}
                 </span>
                 <h2 id="movies-now-showing-heading">
                   {nowShowingSection?.title || "Latest movies now running"}

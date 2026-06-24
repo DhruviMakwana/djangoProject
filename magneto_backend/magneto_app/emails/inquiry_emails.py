@@ -23,22 +23,22 @@ INQUIRY_TEAM_LABELS = {
 }
 
 INQUIRY_SUBJECTS = {
-    "events": "Thank you for your event enquiry — Magneto The Mall",
-    "club": "Thank you for your Club Room enquiry — Magneto The Mall",
-    "guest": "Thank you for contacting Guest Services — Magneto The Mall",
-    "visit": "Thank you for reaching out — Magneto The Mall",
-    "leasing": "Thank you for your leasing enquiry — Magneto The Mall",
-    "cinema": "Thank you for your cinema enquiry — Magneto The Mall",
-    "offices": "Thank you for your offices enquiry — Magneto The Mall",
-    "feedback": "Thank you for your feedback — Magneto The Mall",
-    "other": "Thank you for contacting Magneto The Mall",
+    "events": "Thank you for your event enquiry — Avinash Magneto The Mall",
+    "club": "Thank you for your Club Room enquiry — Avinash Magneto The Mall",
+    "guest": "Thank you for contacting Guest Services — Avinash Magneto The Mall",
+    "visit": "Thank you for reaching out — Avinash Magneto The Mall",
+    "leasing": "Thank you for your leasing enquiry — Avinash Magneto The Mall",
+    "cinema": "Thank you for your cinema enquiry — Avinash Magneto The Mall",
+    "offices": "Thank you for your offices enquiry — Avinash Magneto The Mall",
+    "feedback": "Thank you for your feedback — Avinash Magneto The Mall",
+    "other": "Thank you for contacting Avinash Magneto The Mall",
 }
 
 
 def _thank_you_subject(inquiry):
     return INQUIRY_SUBJECTS.get(
         inquiry.inquiry_type,
-        "Thank you for contacting Magneto The Mall",
+        "Thank you for contacting Avinash Magneto The Mall",
     )
 
 
@@ -72,7 +72,7 @@ def _thank_you_plain_body(inquiry):
     lines = [
         f"Dear {ctx['name']},",
         "",
-        "Thank you for getting in touch with Magneto The Mall, Raipur.",
+        "Thank you for getting in touch with Avinash Magneto The Mall, Raipur.",
         f"We have received your {ctx['inquiry_type_display']} enquiry: {ctx['subject']}",
         f"Our {ctx['team_label']} team will review your message and respond as soon as possible.",
         "",
@@ -89,7 +89,7 @@ def _thank_you_plain_body(inquiry):
             f"If you need immediate assistance, call us at {ctx['phone_display']} or visit {ctx['contact_url']}.",
             "",
             "Warm regards,",
-            "Magneto The Mall",
+            "Avinash Magneto The Mall",
             ctx["address"],
             ctx["mall_email"],
         ]

@@ -9,7 +9,7 @@ export function getSiteJsonLd() {
         "@type": "ShoppingCenter",
         "@id": `${SITE_URL}/#shoppingcenter`,
         name: SITE_NAME,
-        alternateName: ["Magneto The Mall", "Avinash Magneto The Mall"],
+        alternateName: ["Avinash Magneto The Mall", "Magneto The Mall"],
         description: SITE_DESCRIPTION,
         url: SITE_URL,
         image: absoluteUrl(DEFAULT_OG_IMAGE),

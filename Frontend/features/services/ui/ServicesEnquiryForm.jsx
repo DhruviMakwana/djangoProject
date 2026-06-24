@@ -33,7 +33,7 @@ export default function ServicesEnquiryForm({ services = [] }) {
       name: formData.get("name"),
       email: formData.get("email"),
       phone: formData.get("phone") || null,
-      subject: formData.get("subject") || "Guest services enquiry at Magneto The Mall",
+      subject: formData.get("subject") || "Guest services enquiry at Avinash Magneto The Mall",
       inquiry_type: "guest",
       message: messageParts.join("\n"),
     };

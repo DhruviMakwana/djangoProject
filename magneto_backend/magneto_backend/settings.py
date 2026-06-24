@@ -247,7 +247,7 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 
 DEFAULT_FROM_EMAIL = os.environ.get(
     "DEFAULT_FROM_EMAIL",
-    "Magneto The Mall <info@magnetothemall.com>",
+    "Avinash Magneto The Mall <info@magnetothemall.com>",
 )
 
 
@@ -311,7 +311,7 @@ LOGGING = {
 # -----------------------------
 JAZZMIN_SETTINGS = {
     "site_title": "Magneto Admin",
-    "site_header": "Magneto Mall",
+    "site_header": "Avinash Magneto Mall",
     "site_brand": "Magneto",
     "welcome_sign": "Welcome to Magneto Admin",
     "custom_js": ["admin/sidebar-scroll.js"],

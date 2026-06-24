@@ -1,4 +1,4 @@
-/** PVR Magneto Mall — BookMyShow cinema page (Raipur) */
+/** PVR Avinash Magneto Mall — BookMyShow cinema page (Raipur) */
 /** Cinema code PMRM — base /cinemas/.../ path alone returns 404 on BookMyShow */
 export const PVR_BOOKMYSHOW_URL =
   "https://in.bookmyshow.com/cinemas/raipur/pvr-magneto-mall-raipur/buytickets/PMRM";

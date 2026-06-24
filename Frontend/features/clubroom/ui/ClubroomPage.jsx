@@ -81,7 +81,7 @@ export default function ClubroomPage() {
           bannerSlides={bannerSlides}
           className="clubroom-page-banner page-image-banner"
           srHeading={`${displayHero?.title_prefix || "Magneto"} ${displayHero?.title_glow || "Office & Space"}`}
-          alt="Office and Space at Magneto The Mall, Raipur"
+          alt="Office and Space at Avinash Magneto The Mall, Raipur"
         />
       ) : displayHero ? (
         <section className="club-hero" aria-label="Magneto Office and Space">

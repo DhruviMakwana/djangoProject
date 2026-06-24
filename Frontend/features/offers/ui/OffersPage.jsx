@@ -26,8 +26,8 @@ export default function OffersPage() {
         bannerSlides={bannerSlides}
         contentDefault={false}
         className="offers-page-banner"
-        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Offers at Magneto The Mall"}
-        alt="Offers at Magneto The Mall, Raipur"
+        srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Offers at Avinash Magneto The Mall"}
+        alt="Offers at Avinash Magneto The Mall, Raipur"
         ariaLabel="Offers at Magneto"
         contentOverBanner={{
           className: "offers-hero",
@@ -38,7 +38,7 @@ export default function OffersPage() {
           children: (
             <>
               {hero?.eyebrow ? <span className="offers-kicker">{hero.eyebrow}</span> : (
-                <span className="offers-kicker">Magneto The Mall</span>
+                <span className="offers-kicker">Avinash Magneto The Mall</span>
               )}
               {hero?.title ? (
                 <h1 className="offers-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
@@ -73,7 +73,7 @@ export default function OffersPage() {
                       <article className="offers-card">
                         <div className="offers-card__media">
                           {img ? (
-                            <img src={img} alt={card.title || "Offer at Magneto The Mall"} loading="lazy" />
+                            <img src={img} alt={card.title || "Offer at Avinash Magneto The Mall"} loading="lazy" />
                           ) : (
                             <div className="offers-card__placeholder" aria-hidden="true" />
                           )}

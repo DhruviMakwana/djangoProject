@@ -1,5 +1,5 @@
 """
-Import CMS content from the live Magneto Mall site (public APIs).
+Import CMS content from the live Avinash Magneto Mall site (public APIs).
 
 Default source: https://mall.adyantsofttech.com/api/
 

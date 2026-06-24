@@ -1,5 +1,5 @@
 """
-Curated real Magneto Mall photos (client folder magneto_photos).
+Curated real Avinash Magneto Mall photos (client folder magneto_photos).
 Each source file used once — duplicates in the client folder are skipped.
 """
 
@@ -59,7 +59,7 @@ STORES_USPOLO = mall_path("stores-uspolo-madame.jpg")
 CORRIDOR_ASICS = mall_path("corridor-asics-w.jpg")
 
 ABOUT_GALLERY = [
-    (EXTERIOR, "Magneto The Mall — G.E. Road, Raipur", True),
+    (EXTERIOR, "Avinash Magneto The Mall — G.E. Road, Raipur", True),
     (ATRIUM_MULTI, "Multi-level shopping atrium", False),
     (FOOD_COURT, "Food court and dining deck", False),
     (FUN_TIMEZONE, "Timezone arcade and gaming zone", False),

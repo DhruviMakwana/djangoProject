@@ -204,7 +204,7 @@ class PrivacyPolicyAPIView(APIView):
         if not policy:
             policy = PrivacyPolicy.objects.create(
                 title="Privacy Policy",
-                description="<p>Welcome to Magneto Mall's Privacy Policy. Your privacy is important to us. This page will hold the dynamic content.</p>"
+                description="<p>Welcome to Avinash Magneto Mall's Privacy Policy. Your privacy is important to us. This page will hold the dynamic content.</p>"
             )
         serializer = PrivacyPolicySerializer(policy, context={'request': request})
         return Response(serializer.data, status=status.HTTP_200_OK)

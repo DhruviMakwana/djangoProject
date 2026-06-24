@@ -56,10 +56,10 @@ export default function Footer() {
         {/* BRAND & SOCIAL */}
         <div className={styles["footer-brand"]}>
           <div className={styles["brand-logo-container"]}>
-            <a href="/" className={styles["brand-lockup"]} aria-label="avinash Magneto Mall home">
+            <a href="/" className={styles["brand-lockup"]} aria-label="Avinash Magneto Mall home">
               <img
                 src="/brand/logo-mark.png"
-                alt="avinash Magneto Mall"
+                alt="Avinash Magneto Mall"
                 className={styles["brand-lockup-logo"]}
                 width={56}
                 height={56}
@@ -82,7 +82,7 @@ export default function Footer() {
               </p>
             ) : null}
           </address>
-          <div className={styles["social-links"]} aria-label="Follow Magneto The Mall">
+          <div className={styles["social-links"]} aria-label="Follow Avinash Magneto The Mall">
             {contact.social?.instagram ? (
               <a
                 href={contact.social.instagram}

@@ -86,15 +86,15 @@ export default function StorePage() {
         bannerSlides={bannerSlides}
         className="store-hero-banner"
         contentDefault={false}
-        srHeading="Luxury Shopping at Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
-        alt="Luxury shopping at Magneto The Mall, Raipur"
+        srHeading="Luxury Shopping at Avinash Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
+        alt="Luxury shopping at Avinash Magneto The Mall, Raipur"
         ariaLabel="Store highlights at Magneto"
         contentOverBanner={{
           className: "store-hero store-hero--over-banner",
           bgClassName: "store-hero-bg",
           scrimClassName: "store-hero-scrim",
           innerClassName: "store-hero-inner",
-          ariaLabel: "Luxury shopping at Magneto The Mall",
+          ariaLabel: "Luxury shopping at Avinash Magneto The Mall",
           children: (
             <>
               <span className="st-tag">{hero?.tagline || "Iconic Brands"}</span>

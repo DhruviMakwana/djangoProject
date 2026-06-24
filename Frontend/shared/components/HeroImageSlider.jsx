@@ -22,7 +22,7 @@ export default function HeroImageSlider({ images, stats, showStats = true, stack
     <img
       key={`${src}-${index}`}
       src={src}
-      alt="Magneto The Mall, Raipur"
+      alt="Avinash Magneto The Mall, Raipur"
       loading={index === 0 ? "eager" : "lazy"}
       decoding="async"
       className={`hero-showcase__main-image ${index === activeIndex ? "is-active" : ""}`}

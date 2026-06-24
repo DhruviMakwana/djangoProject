@@ -4,7 +4,7 @@ import { createPublicApiClient } from "@/core/api/publicClient";
 export function normalizeSiteSettings(data) {
   if (!data || typeof data !== "object") return null;
   return {
-    name: data.name || "Magneto The Mall",
+    name: data.name || "Avinash Magneto The Mall",
     tagline: data.tagline || "",
     address: data.address || "",
     phone: data.phone || "",
@@ -20,7 +20,7 @@ export function normalizeSiteSettings(data) {
       facebook: data.social?.facebook || "",
       youtube: data.social?.youtube || "",
     },
-    copyrightName: data.copyright_name || "Magneto The Mall",
+    copyrightName: data.copyright_name || "Avinash Magneto The Mall",
   };
 }
 

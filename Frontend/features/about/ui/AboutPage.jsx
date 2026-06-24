@@ -41,7 +41,7 @@ export default function AboutPage() {
 
   return (
     <main className="about-page">
-      <section className="about-hero" aria-label="About Magneto Mall">
+      <section className="about-hero" aria-label="About Avinash Magneto Mall">
         <HeroBackdrop hero={heroData} className="about-hero-bg" />
         <div className="about-hero-scrim" aria-hidden="true" />
         <div className="about-hero-mesh" aria-hidden="true" />
@@ -53,7 +53,7 @@ export default function AboutPage() {
           {hero?.title ? (
             <h1 className="about-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
           ) : (
-            <h1 className="about-hero-title">About Magneto The Mall</h1>
+            <h1 className="about-hero-title">About Avinash Magneto The Mall</h1>
           )}
           {hero?.lead ? <p className="about-hero-lead">{hero.lead}</p> : null}
           {hero?.btn1_text ? (
@@ -108,7 +108,7 @@ export default function AboutPage() {
                   {splitImage ? (
                     <figure className="about-split-figure">
                       <div className="about-split-frame">
-                        <GalleryImage src={splitImage} alt={s.title || "Magneto The Mall"} />
+                        <GalleryImage src={splitImage} alt={s.title || "Avinash Magneto The Mall"} />
                       </div>
                     </figure>
                   ) : null}
@@ -118,7 +118,7 @@ export default function AboutPage() {
                   {splitImage ? (
                     <figure className="about-split-figure">
                       <div className="about-split-frame">
-                        <GalleryImage src={splitImage} alt={s.title || "Magneto The Mall"} />
+                        <GalleryImage src={splitImage} alt={s.title || "Avinash Magneto The Mall"} />
                       </div>
                     </figure>
                   ) : null}

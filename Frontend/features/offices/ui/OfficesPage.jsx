@@ -61,7 +61,7 @@ export default function OfficesPage() {
         contentDefault={false}
         className="offices-page-banner"
         srHeading={displayHero?.title || "Magneto Offices & Workspaces, Raipur"}
-        alt="Magneto Offices and workspaces at Magneto The Mall, Raipur"
+        alt="Magneto Offices and workspaces at Avinash Magneto The Mall, Raipur"
         contentOverBanner={{
           className: "offices-hero",
           bgClassName: "offices-hero-bg",
