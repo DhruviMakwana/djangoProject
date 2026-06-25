@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEventsData } from "../state/useEventsData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import EventEnquiryForm from "./EventEnquiryForm";
+import { EVENTS_PHONE_DISPLAY, EVENTS_PHONE_TEL } from "@/shared/config/eventsContact";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import "@/styles/academia-public-pages.css";
 
@@ -40,6 +41,12 @@ export default function EventEnquirePage() {
               <li>
                 <strong>Dedicated team</strong>
                 <span>Concierge support from brief to show day</span>
+              </li>
+              <li>
+                <strong>Call events team</strong>
+                <span>
+                  <a href={`tel:${EVENTS_PHONE_TEL}`}>{EVENTS_PHONE_DISPLAY}</a>
+                </span>
               </li>
               <li>
                 <strong>Central Raipur</strong>

@@ -112,7 +112,7 @@ class HeroSectionHomeAdmin(admin.ModelAdmin):
     fieldsets = (
         HOME_BANNER_FIELDSET,
         ("Hero copy", {"fields": ("tagline", "title", "subtitle", "btn1_text", "btn1_link", "btn2_text", "btn2_link")}),
-        ("Stats", {"fields": ("stat1_number", "stat1_label", "stat2_number", "stat2_label", "stat3_number", "stat3_label")}),
+        ("Stats", {"fields": ("stat1_number", "stat1_label", "stat2_number", "stat2_label", "stat3_number","stat3_label","stat4_number", "stat4_label", )}),
         ("Slider images", {"fields": ("image1_url", "image2_url", "image3_url")}),
     )
 

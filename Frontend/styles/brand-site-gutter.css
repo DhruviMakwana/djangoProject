@@ -343,12 +343,6 @@
   box-sizing: border-box;
 }
 
-.site-page-shell[data-brand-page="contact"] .contact-page-banner img {
-  max-height: min(42vh, 400px);
-  object-fit: cover !important;
-  object-position: center top;
-}
-
 .site-page-shell .fz-hero-inner {
   width: 100% !important;
   max-width: var(--site-content-max) !important;

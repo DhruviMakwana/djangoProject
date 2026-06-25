@@ -62,32 +62,6 @@ export default function OfficesPage() {
         className="offices-page-banner"
         srHeading={displayHero?.title || "Magneto Offices & Workspaces, Raipur"}
         alt="Magneto Offices and workspaces at Avinash Magneto The Mall, Raipur"
-        contentOverBanner={{
-          className: "offices-hero",
-          bgClassName: "offices-hero-bg",
-          scrimClassName: "offices-hero-scrim",
-          innerClassName: "offices-hero-inner offices-container",
-          ariaLabel: "Magneto Offices",
-          children: (
-            <>
-              <span className="offices-kicker">{displayHero?.kicker}</span>
-              <h1 className="offices-hero-title">{displayHero?.title}</h1>
-              <p className="offices-hero-lead">{displayHero?.lead}</p>
-              <div className="offices-hero-actions">
-                {displayHero?.btn1_text && (
-                  <a href={displayHero.btn1_link} className="offices-btn offices-btn--primary">
-                    {displayHero.btn1_text}
-                  </a>
-                )}
-                {displayHero?.btn2_text && (
-                  <a href={displayHero.btn2_link} className="offices-btn offices-btn--ghost">
-                    {displayHero.btn2_text}
-                  </a>
-                )}
-              </div>
-            </>
-          ),
-        }}
       />
 
       {displayStats.length > 0 && (

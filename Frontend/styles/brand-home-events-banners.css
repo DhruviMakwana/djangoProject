@@ -2,13 +2,14 @@
  * Home & Events — PPT banners
  */
 
-/* Home split hero — equal columns, text top-aligned, image fills card */
+/* Home split hero — fills viewport below header */
 .site-page-shell[data-brand-page="home"] .hero-split {
-  min-height: min(94vh, 920px);
+  min-height: var(--brand-banner-box-height);
   overflow: visible;
-  align-items: flex-start;
-  padding-top: calc(var(--site-header-offset) + clamp(1.25rem, 3vw, 2.5rem));
-  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: center;
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+  box-sizing: border-box;
 }
 
 .site-page-shell[data-brand-page="home"] .hero-split-content {
@@ -62,7 +63,7 @@
 
 @media (min-width: 1025px) {
   .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase {
-    transform: scale(1.06);
+    transform: none;
     transform-origin: top center;
   }
 }
@@ -92,11 +93,12 @@
   overflow: hidden;
 }
 
-/* Match PPT slide ratio (1672×941) — full image, no crop, no empty bars */
+/* Match PPT slide ratio — capped so hero + content below fit without scrolling */
 .site-page-shell[data-brand-page="home"] .hero-image-side--ppt-banner .hero-showcase__media {
   position: relative;
   width: 100%;
   aspect-ratio: 1672 / 941;
+  max-height: var(--brand-banner-home-image-max);
   flex-shrink: 0;
   line-height: 0;
 }
@@ -235,30 +237,31 @@
 .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner {
   width: 100%;
   margin: 0;
-  padding: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0;
   box-sizing: border-box;
 }
 
 .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner--lead {
-  padding: var(--site-header-offset, 88px) 0 0;
+  padding: 0;
   margin: 0;
 }
 
+.site-page-shell[data-brand-page="home"] .home-upcoming-events-banner--lead .home-upcoming-events-banner__stage {
+  height: var(--brand-banner-box-height);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+}
+
 .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner--lead + .hero-split {
-  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-top: clamp(0.65rem, 1.25vw, 1rem);
 }
 
 .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner__stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1358 / 768;
   overflow: hidden;
   background: #1a1f4a;
   line-height: 0;
-}
-
-.site-page-shell[data-brand-page="home"] .home-upcoming-events-banner--lead .home-upcoming-events-banner__stage {
-  aspect-ratio: 16 / 9;
 }
 
 .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner__slide {
@@ -519,8 +522,9 @@
 
 @media (max-width: 768px) {
   .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner--lead .home-upcoming-events-banner__stage {
-    aspect-ratio: 16 / 9;
-    min-height: unset;
+    min-height: var(--brand-banner-box-height);
+    max-height: var(--brand-banner-max-height);
+    height: var(--brand-banner-box-height);
   }
 
   .site-page-shell[data-brand-page="home"] .home-upcoming-events-banner__copy {
@@ -554,36 +558,7 @@
   }
 }
 
-/* Events — full PPT banner (single slide) */
-.site-page-shell[data-brand-page="events"] .events-page-banner:not(.page-banner-slider--multi) {
-  position: relative !important;
-  display: block !important;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
-  flex: none !important;
-  align-items: unset !important;
-}
-
-.site-page-shell[data-brand-page="events"] .events-page-banner:not(.page-banner-slider--multi) img {
-  position: relative !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: center top;
-  display: block !important;
-  vertical-align: top;
-}
-
+/* Events — sr-only heading */
 .site-page-shell[data-brand-page="events"] .events-sr-heading {
   position: absolute;
   width: 1px;
@@ -597,7 +572,8 @@
 }
 
 .site-page-shell:has(.movies-hero) .movies-hero {
-  padding-top: clamp(4.5rem, 10vw, 7.5rem) !important;
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom) !important;
 }
 
 .site-page-shell[data-brand-page="events"] .events-page--banner-only .events-promo-strip,

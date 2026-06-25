@@ -42,20 +42,6 @@ export default function PrMediaPage() {
         className="pr-media-page-banner"
         srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "PR and Media at Avinash Magneto The Mall"}
         alt="PR and Media at Avinash Magneto The Mall, Raipur"
-        contentOverBanner={{
-          className: "pr-media-hero",
-          bgClassName: "pr-media-hero-bg",
-          scrimClassName: "pr-media-hero-scrim",
-          innerClassName: "pr-media-hero-inner pr-media-container",
-          ariaLabel: "PR and Media at Magneto",
-          children: (
-            <>
-              <span className="pr-media-kicker">{hero?.eyebrow || "PR & Media"}</span>
-              <h1 className="pr-media-hero-title" dangerouslySetInnerHTML={{ __html: hero?.title || "" }} />
-              <p className="pr-media-hero-lead">{hero?.lead}</p>
-            </>
-          ),
-        }}
       />
 
       {spotlight.length > 0 && (

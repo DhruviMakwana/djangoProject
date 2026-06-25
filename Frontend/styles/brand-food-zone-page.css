@@ -36,30 +36,8 @@
 }
 
 .site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
-}
-
-.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) img {
-  position: relative;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: top center;
-  display: block !important;
-  vertical-align: top;
+  overflow: hidden !important;
+  background: #1e2a5e;
 }
 
 /* Filter sidebar — white panel, orange chips */
@@ -118,4 +96,11 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.site-page-shell[data-brand-page="food-zone"] .food-zone-main .fz-count,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-main .fz-count span,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-main .fz-sort-label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }

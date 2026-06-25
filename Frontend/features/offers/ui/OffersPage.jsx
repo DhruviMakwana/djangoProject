@@ -29,32 +29,6 @@ export default function OffersPage() {
         srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Offers at Avinash Magneto The Mall"}
         alt="Offers at Avinash Magneto The Mall, Raipur"
         ariaLabel="Offers at Magneto"
-        contentOverBanner={{
-          className: "offers-hero",
-          bgClassName: "offers-hero-bg",
-          scrimClassName: "offers-hero-scrim",
-          innerClassName: "offers-hero-inner offers-container",
-          ariaLabel: "Offers at Magneto",
-          children: (
-            <>
-              {hero?.eyebrow ? <span className="offers-kicker">{hero.eyebrow}</span> : (
-                <span className="offers-kicker">Avinash Magneto The Mall</span>
-              )}
-              {hero?.title ? (
-                <h1 className="offers-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-              ) : (
-                <h1 className="offers-hero-title">Offers &amp; promotions</h1>
-              )}
-              {hero?.lead ? (
-                <p className="offers-hero-lead">{hero.lead}</p>
-              ) : (
-                <p className="offers-hero-lead">
-                  Shopping deals, dining specials, and seasonal celebrations at Raipur&apos;s premier mall.
-                </p>
-              )}
-            </>
-          ),
-        }}
       />
 
       <section className="offers-list-section" aria-label="Current offers">

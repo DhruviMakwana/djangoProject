@@ -4,15 +4,31 @@
 
 .site-page-shell[data-brand-page="services"] .services-hero {
   position: relative;
-  min-height: min(72vh, 640px);
+  aspect-ratio: auto;
+  min-height: var(--brand-banner-viewport-height);
+  max-height: var(--brand-banner-viewport-height);
+  height: var(--brand-banner-viewport-height);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-start;
   overflow: hidden;
   margin-top: 0;
-  padding: calc(var(--site-header-offset, 88px) + clamp(1.5rem, 3vw, 2rem))
-    var(--site-gutter-x)
-    clamp(3.5rem, 7vw, 5rem);
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
+  box-sizing: border-box;
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero h1 {
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem) !important;
+  line-height: 1.08 !important;
+  margin-bottom: clamp(0.35rem, 1vw, 0.55rem) !important;
+}
+
+.site-page-shell[data-brand-page="services"] .services-hero p {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  line-height: 1.55 !important;
+  margin-bottom: clamp(0.65rem, 1.2vw, 0.9rem) !important;
+  max-width: 34rem;
 }
 
 .site-page-shell[data-brand-page="services"] .services-hero-bg {
@@ -106,12 +122,6 @@
 .site-page-shell[data-brand-page="services"] .services-hero p {
   color: rgba(255, 255, 255, 0.92) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;
-}
-
-.site-page-shell[data-brand-page="services"] .services-page-banner img {
-  max-height: min(48vh, 460px);
-  object-fit: cover !important;
-  object-position: center;
 }
 
 /* Image-only banner slider (no hero copy) */

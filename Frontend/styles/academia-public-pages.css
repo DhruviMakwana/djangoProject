@@ -1454,6 +1454,14 @@
   letter-spacing: 0.5px;
 }
 
+.fz-sort-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-title-text);
+}
+
 /* ---- RESTAURANT GRID ---- */
 .fz-grid {
   display: grid;
@@ -1911,7 +1919,7 @@ body.dark-mode .mall-map-page {
 /* ====== 2. Hero Section ====== */
 .mall-map-hero {
   position: relative;
-  padding: clamp(5rem, 7vw, 6rem) 0 clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(0.5rem, 1.25vw, 0.85rem) 0 clamp(0.75rem, 1.5vw, 1.25rem);
   text-align: center;
   overflow: hidden;
 }
@@ -2223,6 +2231,10 @@ body.dark-mode .mall-map-page .mall-map-cat-pill.is-active .mall-map-cat-pill__l
     gap: 28px;
     align-items: stretch;
   }
+
+  .mall-map-main-grid--plans {
+    grid-template-columns: minmax(210px, 248px) minmax(0, 1fr);
+  }
 }
 
 .mall-map-center {
@@ -2283,6 +2295,40 @@ body.dark-mode .mall-map-page .mall-map-cat-pill.is-active .mall-map-cat-pill__l
   object-position: center;
   display: block;
   background: #eef1f8;
+}
+
+.mall-map-floor-plan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 420px;
+  padding: 1rem;
+}
+
+.mall-map-floor-plan__img {
+  max-width: min(100%, 960px);
+  width: auto;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(43, 57, 144, 0.12);
+  background: #ffffff;
+}
+
+.mall-map-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f4f6fb 0%, #e8ecf5 100%);
+  border: 1px solid rgba(43, 57, 144, 0.12);
+  color: var(--map-color-text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .mall-map-floor-stack--svg {
@@ -2355,7 +2401,7 @@ body.dark-mode .mall-map-page .mall-map-cat-pill.is-active .mall-map-cat-pill__l
 .mall-map-floors-rail {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
 }
 
 @media (min-width: 1100px) {
@@ -2367,8 +2413,8 @@ body.dark-mode .mall-map-page .mall-map-cat-pill.is-active .mall-map-cat-pill__l
 }
 
 .mall-map-stack-header {
-  margin-bottom: 8px;
-  padding-left: 2px;
+  margin-bottom: 0;
+  padding-left: 0;
 }
 
 .mall-map-stack-tag {
@@ -2406,7 +2452,7 @@ body.dark-mode .mall-map-page .mall-map-cat-pill.is-active .mall-map-cat-pill__l
   .mall-map-floors {
     flex-direction: column;
     overflow: visible;
-    padding: 12px 4px 16px 0;
+    padding: 0 0 16px;
     gap: 10px;
   }
 }
@@ -2499,50 +2545,28 @@ body.dark-mode .mall-map-floor-btn__text small {
   color: #9c7c2a;
 }
 
-/* Floor stack — flat cards with offset depth (readable text, no 3D skew) */
+/* Floor stack — aligned cards (icons + labels line up across all levels) */
 @media (min-width: 1100px) {
   .mall-map-floors--stack {
-    gap: 11px;
-    padding-right: 10px;
-    padding-bottom: 8px;
+    gap: 10px;
+    padding: 0;
   }
 
   .mall-map-floor-btn--stack {
     width: 100%;
     min-width: 0;
-    min-height: 64px;
-    padding: 14px 16px;
+    min-height: 52px;
+    padding: 12px 16px;
     align-items: center;
     gap: 12px;
     position: relative;
-    z-index: 1;
+    margin-left: 0;
     transform: none;
     box-shadow: 0 4px 14px rgba(43, 57, 144, 0.07);
     transition:
       border-color 0.22s ease,
       box-shadow 0.22s ease,
       transform 0.22s ease;
-  }
-
-  /* Light deck stagger — top floors inset, active floor reads forward */
-  .mall-map-floors--stack .mall-map-floor-btn--stack:nth-child(1) {
-    margin-left: 16px;
-    z-index: 1;
-  }
-
-  .mall-map-floors--stack .mall-map-floor-btn--stack:nth-child(2) {
-    margin-left: 10px;
-    z-index: 2;
-  }
-
-  .mall-map-floors--stack .mall-map-floor-btn--stack:nth-child(3) {
-    margin-left: 5px;
-    z-index: 3;
-  }
-
-  .mall-map-floors--stack .mall-map-floor-btn--stack:nth-child(4) {
-    margin-left: 0;
-    z-index: 4;
   }
 
   body.dark-mode .mall-map-floor-btn--stack {
@@ -2565,19 +2589,18 @@ body.dark-mode .mall-map-floor-btn__text small {
   }
 
   .mall-map-floor-btn--stack.is-active {
-    z-index: 5;
-    transform: translate(-2px, -2px);
+    transform: translateY(-2px);
     border-color: var(--floor-btn-active-border);
     background: var(--floor-btn-active-bg);
     box-shadow:
       0 10px 24px rgba(43, 57, 144, 0.12),
-      -5px 5px 0 var(--floor-color, #9d7c2a);
+      inset 3px 0 0 var(--floor-color, #9d7c2a);
   }
 
   body.dark-mode .mall-map-floor-btn--stack.is-active {
     box-shadow:
       0 12px 26px rgba(0, 0, 0, 0.45),
-      -5px 5px 0 var(--floor-color, #9d7c2a);
+      inset 3px 0 0 var(--floor-color, #9d7c2a);
   }
 }
 

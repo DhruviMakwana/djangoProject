@@ -19,8 +19,8 @@ export default function HeroImageBanner({
   if (!src && !withCaption) return null;
 
   return (
-    <section className={`${pageId}-hero-block`}>
-      {srHeading ? <h1 className={`${pageId}-sr-heading`}>{srHeading}</h1> : null}
+    <section className={`${pageId}-hero-block page-hero-block`}>
+      {srHeading ? <h1 className="sr-only">{srHeading}</h1> : null}
       {withCaption ? (
         <div className={`${pageId}-hero-caption`}>
           {hero.tagline ? <span className={`${pageId}-hero-tag`}>{hero.tagline}</span> : null}

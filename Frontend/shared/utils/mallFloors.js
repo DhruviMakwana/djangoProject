@@ -6,6 +6,8 @@ export const MALL_FLOOR_ORDER = [
   "Second Floor",
   "Third Floor",
   "Fourth Floor",
+  "Fifth Floor",
+  "Sixth Floor",
 ];
 
 const FLOOR_ALIASES = {
@@ -24,6 +26,12 @@ const FLOOR_ALIASES = {
   fourth: "Fourth Floor",
   "4th floor": "Fourth Floor",
   "fourth floor": "Fourth Floor",
+  fifth: "Fifth Floor",
+  "5th floor": "Fifth Floor",
+  "fifth floor": "Fifth Floor",
+  sixth: "Sixth Floor",
+  "6th floor": "Sixth Floor",
+  "sixth floor": "Sixth Floor",
   "food court": "Second Floor",
   foodcourt: "Second Floor",
 };

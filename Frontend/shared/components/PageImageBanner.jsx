@@ -17,11 +17,9 @@ export default function PageImageBanner({
   if (!src) return null;
 
   return (
-    <>
-      {srHeading ? <h1 className={`${pageId}-sr-heading`}>{srHeading}</h1> : null}
-      <div className={bannerClass} aria-label={alt}>
-        <img src={src} alt={alt} />
-      </div>
-    </>
+    <div className={`${bannerClass} page-image-banner`} aria-label={alt}>
+      {srHeading ? <h1 className="sr-only">{srHeading}</h1> : null}
+      <img src={src} alt={alt} />
+    </div>
   );
 }

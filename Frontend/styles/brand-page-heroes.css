@@ -6,17 +6,25 @@
 .site-page-shell[data-brand-page="fun-games"] .fun-hero,
 .site-page-shell[data-brand-page="movies"] .movies-hero,
 .site-page-shell[data-brand-page="clubroom"] .club-hero,
+.site-page-shell[data-brand-page="offices"] .offices-hero,
+.site-page-shell[data-brand-page="events"] .events-hero,
 .site-page-shell[data-brand-page="about"] .about-hero {
   position: relative;
-  min-height: min(78vh, 720px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   margin-top: 0;
-  padding: calc(var(--site-header-offset, 88px) + clamp(1.25rem, 2.5vw, 2rem))
-    var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
-    clamp(48px, 6vw, 72px);
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
   box-sizing: border-box;
+}
+
+.site-page-shell[data-brand-page="about"] .about-hero {
+  padding-left: var(--brand-banner-content-pad-x);
+  padding-right: var(--brand-banner-content-pad-x);
 }
 
 .site-page-shell[data-brand-page="about"] .about-hero-bg {
@@ -53,12 +61,39 @@
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem) !important;
+  line-height: 1.08 !important;
+  margin-bottom: clamp(0.5rem, 1.2vw, 0.75rem) !important;
+  max-width: 18ch;
 }
 
 .site-page-shell[data-brand-page="about"] .about-hero-lead {
   color: rgba(255, 255, 255, 0.9) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
-  max-width: 42rem;
+  max-width: 38rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  line-height: 1.58 !important;
+  margin-bottom: clamp(0.85rem, 1.6vw, 1.15rem) !important;
+}
+
+.site-page-shell[data-brand-page="about"] .about-hero-row {
+  margin-bottom: clamp(0.35rem, 1vw, 0.55rem);
+}
+
+.site-page-shell[data-brand-page="about"] .about-hero-btn {
+  padding: 10px 20px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.site-page-shell[data-brand-page="about"] .about-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .site-page-shell[data-brand-page="about"] .about-sr-heading {
@@ -79,8 +114,9 @@
   position: relative;
   display: block;
   width: 100%;
-  min-height: min(52vh, 520px);
-  max-height: min(72vh, 680px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   overflow: hidden;
   background: #1e2a5e;
 }
@@ -176,6 +212,38 @@
   -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;
 }
 
+.site-page-shell[data-brand-page="fun-games"] .fun-hero-title,
+.site-page-shell[data-brand-page="movies"] .movies-hero-title,
+.site-page-shell[data-brand-page="clubroom"] .club-hero-title,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero h1,
+.site-page-shell[data-brand-page="offices"] .offices-hero-title,
+.site-page-shell[data-brand-page="events"] .events-hero-title,
+.site-page-shell[data-brand-page="store"] .store-hero-title {
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem) !important;
+  line-height: 1.08 !important;
+  margin-bottom: clamp(0.5rem, 1.2vw, 0.75rem) !important;
+  max-width: 20ch;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-hero-lead,
+.site-page-shell[data-brand-page="movies"] .movies-hero-lead,
+.site-page-shell[data-brand-page="clubroom"] .club-hero-lead,
+.site-page-shell[data-brand-page="food-zone"] .food-zone-hero p,
+.site-page-shell[data-brand-page="offices"] .offices-hero-lead,
+.site-page-shell[data-brand-page="events"] .events-hero-lead,
+.site-page-shell[data-brand-page="store"] .store-hero-lead {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  line-height: 1.58 !important;
+  margin-bottom: clamp(0.85rem, 1.6vw, 1.15rem) !important;
+  max-width: 38rem;
+}
+
+.site-page-shell[data-brand-page="fun-games"] .fun-kicker,
+.site-page-shell[data-brand-page="offices"] .offices-kicker {
+  margin-bottom: clamp(0.35rem, 0.8vw, 0.5rem) !important;
+  font-size: 0.68rem !important;
+}
+
 .site-page-shell[data-brand-page="food-zone"] .food-zone-hero h1,
 .site-page-shell[data-brand-page="food-zone"] .food-zone-hero h1 span,
 .site-page-shell[data-brand-page="fun-games"] .fun-hero-title,
@@ -238,34 +306,7 @@
   background-position: center !important;
 }
 
-/* Fun & Games — image-only PPT banner (single slide) */
-.site-page-shell[data-brand-page="fun-games"] .fun-page-banner:not(.page-banner-slider--multi) {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
-}
-
-.site-page-shell[data-brand-page="fun-games"] .fun-page-banner:not(.page-banner-slider--multi) img {
-  position: relative;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: top center;
-  display: block !important;
-  vertical-align: top;
-}
-
+/* Fun & Games — sr-only heading */
 .site-page-shell[data-brand-page="fun-games"] .fun-sr-heading {
   position: absolute;
   width: 1px;
@@ -362,34 +403,7 @@
   }
 }
 
-/* Offices — image-only banner (single slide) */
-.site-page-shell[data-brand-page="offices"] .offices-page-banner:not(.page-banner-slider--multi) {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
-}
-
-.site-page-shell[data-brand-page="offices"] .offices-page-banner:not(.page-banner-slider--multi) img {
-  position: relative;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: top center;
-  display: block !important;
-  vertical-align: top;
-}
-
+/* Offices — sr-only heading */
 .site-page-shell[data-brand-page="offices"] .offices-sr-heading {
   position: absolute;
   width: 1px;
@@ -437,51 +451,27 @@
 /* Food Zone — banner flush under header */
 .site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) {
   padding-top: 0 !important;
-  overflow: visible !important;
 }
 
-.site-page-shell[data-brand-page="food-zone"] .food-zone-hero-banner:not(.page-banner-slider--multi) img {
-  object-fit: contain !important;
-  object-position: top center !important;
-  width: 100% !important;
-  height: auto !important;
-  max-height: none !important;
-  margin: 0 auto;
-}
-
-/* Shared image-only banners (about, services, contact, movies, clubroom) — single slide */
-.site-page-shell .page-image-banner:not(.page-banner-slider--multi) {
+[class*="-hero-block"],
+.page-hero-block {
   position: relative;
-  display: block;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
+  overflow: hidden;
 }
 
-.site-page-shell .page-image-banner:not(.page-banner-slider--multi) img {
+/* Shared image-only banners (about, services, contact, movies, clubroom) */
+.site-page-shell .page-image-banner:not(.page-banner-slider--with-content) {
   position: relative;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: top center;
-  display: block !important;
-  vertical-align: top;
+  overflow: hidden !important;
+  background: #1e2a5e;
 }
 
 /* About — image banner must fill width/height (overrides generic page-image-banner) */
 .site-page-shell[data-brand-page="about"] .about-page-banner.page-image-banner {
   position: relative;
-  min-height: min(52vh, 520px) !important;
-  max-height: min(72vh, 680px);
+  min-height: var(--brand-banner-box-height) !important;
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   overflow: hidden !important;
   background: #1e2a5e;
 }
@@ -495,4 +485,28 @@
   max-height: none !important;
   object-fit: cover !important;
   object-position: center center;
+}
+
+/* Banner CTAs — compact for ~600px hero height */
+.site-page-shell[data-brand-page="about"] .about-hero-btn,
+.site-page-shell[data-brand-page="events"] .events-hero-btn,
+.site-page-shell[data-brand-page="fun-games"] .fun-btn,
+.site-page-shell[data-brand-page="movies"] .movies-hero-actions .btn,
+.site-page-shell[data-brand-page="clubroom"] .club-hero-actions .btn,
+.site-page-shell[data-brand-page="offices"] .offices-hero-actions .btn,
+.site-page-shell[data-brand-page="offers"] .offers-hero-actions .btn,
+.site-page-shell[data-brand-page="pr-media"] .pr-media-hero-actions .btn {
+  padding: 10px 20px !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+}
+
+.site-page-shell[data-brand-page="events"] .events-hero-pills {
+  margin-bottom: clamp(0.35rem, 0.8vw, 0.5rem) !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-kicker,
+.site-page-shell[data-brand-page="clubroom"] .club-hero-pill {
+  margin-bottom: clamp(0.35rem, 0.8vw, 0.5rem) !important;
+  font-size: 0.68rem !important;
 }

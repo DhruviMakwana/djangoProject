@@ -2,32 +2,24 @@
  * Store page — luxury showcase cards (ivory stage + navy plaque)
  */
 
-.site-page-shell[data-brand-page="store"] .store-hero-banner:not(.page-banner-slider--multi) {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
+.site-page-shell[data-brand-page="store"] .store-hero-banner:not(.page-banner-slider--with-content) {
+  overflow: hidden !important;
+  background: #1e2a5e;
 }
 
 /* Content on banner (checkbox checked) — photo + text, not teal split */
 .site-page-shell[data-brand-page="store"] .store-hero--over-banner {
   position: relative;
-  min-height: clamp(420px, 58vh, 560px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--site-header-offset, 88px) + clamp(2rem, 5vw, 3rem))
-    var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
-    clamp(2.5rem, 5vw, 4rem);
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
   overflow: hidden;
   margin-top: 0;
+  box-sizing: border-box;
 }
 
 .site-page-shell[data-brand-page="store"] .store-hero--over-banner .store-hero-scrim {
@@ -163,22 +155,12 @@
   -webkit-text-fill-color: #2b3990 !important;
 }
 
-.site-page-shell[data-brand-page="store"] .store-hero-banner img {
-  position: relative;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: cover !important;
-  object-position: center top;
-  display: block !important;
-  vertical-align: top;
-}
-
 .site-page-shell[data-brand-page="store"] .store-hero-banner--slider {
   position: relative;
   line-height: 0;
-  min-height: clamp(220px, 38vw, 480px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   background: #f4f6fb;
   overflow: hidden;
 }

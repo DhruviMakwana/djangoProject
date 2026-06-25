@@ -1,0 +1,89 @@
+/**
+ * Full-width page banners — one screen below fixed header (no scroll on load).
+ *
+ * Client upload spec: 1920 × 1000 px (48∶25). Any size is cropped with object-fit: cover
+ * inside the viewport banner box — display height is NOT driven by aspect-ratio.
+ *
+ * Exception: Services page (see bottom).
+ */
+
+.page-banner-slider,
+.page-image-banner:not(.services-page-banner),
+.site-page-shell[data-brand-page="home"] .home-upcoming-events-banner__stage {
+  aspect-ratio: auto !important;
+  width: 100%;
+  height: var(--brand-banner-box-height) !important;
+  min-height: var(--brand-banner-box-height) !important;
+  max-height: var(--brand-banner-max-height) !important;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.page-banner-slider,
+.page-image-banner:not(.services-page-banner) {
+  position: relative;
+}
+
+.page-banner-slider .page-banner-slider__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+.page-banner-slider .page-banner-slider__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+.page-banner-slider .page-banner-slider__slide.is-active {
+  position: absolute;
+  z-index: 1;
+}
+
+.page-banner-slider .page-banner-slider__slide img,
+.page-image-banner:not(.services-page-banner) > img,
+.site-page-shell[data-brand-page="home"] .home-upcoming-events-banner__slide img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.page-image-banner:not(.services-page-banner) > img {
+  position: absolute;
+  inset: 0;
+}
+
+/* Services — distinct hero (unchanged) */
+.site-page-shell[data-brand-page="services"] .services-hero,
+.site-page-shell[data-brand-page="services"] .services-page-banner {
+  aspect-ratio: auto !important;
+  width: 100%;
+  height: var(--brand-banner-viewport-height) !important;
+  min-height: var(--brand-banner-viewport-height) !important;
+  max-height: var(--brand-banner-viewport-height) !important;
+  overflow: hidden;
+}
+
+.site-page-shell[data-brand-page="services"] .services-page-banner {
+  position: relative;
+}
+
+.site-page-shell[data-brand-page="services"] .services-page-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}

@@ -21,7 +21,7 @@ body[data-brand-page] {
   background-attachment: scroll;
 }
 
-/* Home + clubroom + about text hero — flush under header */
+/* Home + banner heroes — header offset on shell; banner fills remaining viewport */
 .site-page-shell:has(.hero-split),
 .site-page-shell[data-brand-page="home"],
 .site-page-shell:has(.club-hero),
@@ -30,11 +30,11 @@ body[data-brand-page] {
 .site-page-shell:has(.offers-hero),
 .site-page-shell:has(.pr-media-hero),
 .site-page-shell[data-brand-page="about"] {
-  padding-top: 0;
+  padding-top: var(--site-header-offset);
   --site-shell-white-band: 0;
 }
 
-/* Banner / hero pages — sit flush below fixed header, full image visible */
+/* Banner / hero pages — flush under fixed header (banner image meets nav, no text band) */
 .site-page-shell:has(.movies-hero),
 .site-page-shell:has(.events-hero),
 .site-page-shell:has(.events-page-banner),
@@ -49,6 +49,11 @@ body[data-brand-page] {
 .site-page-shell:has(.fun-page-banner),
 .site-page-shell:has(.contact-hero),
 .site-page-shell:has(.services-hero),
+.site-page-shell:has(.services-page-banner),
+.site-page-shell:has(.contact-page-banner),
+.site-page-shell:has(.offers-page-banner),
+.site-page-shell:has(.pr-media-page-banner),
+.site-page-shell:has(.about-page-banner),
 .site-page-shell:has(.movies-page.no-hero),
 .site-page-shell:has(.events-page.no-hero),
 .site-page-shell:has(.events-enquire-page) {
@@ -255,10 +260,10 @@ body.dark-mode .site-page-shell[data-brand-page="movies"] .movies-category-secti
 .site-page-shell[data-brand-page="clubroom"] .offices-hero .offices-hero-lead {
   color: rgba(255, 255, 255, 0.95) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, 0.95) !important;
-  font-size: clamp(1.12rem, 2vw, 1.22rem);
-  line-height: 1.78;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  line-height: 1.55 !important;
   text-shadow: 0 4px 18px rgba(43, 57, 144, 0.45);
-  max-width: 38rem;
+  max-width: 34rem;
 }
 
 .site-page-shell[data-brand-page="offices"] .offices-hero .offices-kicker,

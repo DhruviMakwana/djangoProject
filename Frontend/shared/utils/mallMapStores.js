@@ -47,6 +47,30 @@ export const MALL_MAP_FLOORS = [
     accent: "#6d1528",
     isPrimary: false,
   },
+  {
+    id: "fourth",
+    label: "Fourth Floor",
+    shortLabel: "4F",
+    subtitle: "Dining · entertainment · lifestyle",
+    accent: "#5a4a6e",
+    isPrimary: false,
+  },
+  {
+    id: "fifth",
+    label: "Fifth Floor",
+    shortLabel: "5F",
+    subtitle: "Offices · hospitality · services",
+    accent: "#3d5a6e",
+    isPrimary: false,
+  },
+  {
+    id: "sixth",
+    label: "Sixth Floor",
+    shortLabel: "6F",
+    subtitle: "Premium offices · club spaces",
+    accent: "#2d4a5e",
+    isPrimary: false,
+  },
 ];
 
 function buildFloorStores(floorId, rows, blocks) {

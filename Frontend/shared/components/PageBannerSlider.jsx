@@ -118,7 +118,7 @@ export default function PageBannerSlider({
       onTouchStart={isSlider ? onTouchStart : undefined}
       onTouchEnd={isSlider ? onTouchEnd : undefined}
     >
-      {srHeading ? <h1 className={`${pageId}-sr-heading`}>{srHeading}</h1> : null}
+      {srHeading ? <h1 className="sr-only">{srHeading}</h1> : null}
       <div className="page-banner-slider__stage">
         {visible.map((slide, idx) => (
           <div

@@ -8,7 +8,6 @@ import PageBanner from "@/shared/components/PageBanner";
 import {
   hasBannerImages,
   shouldUseBannerSlider,
-  shouldUseContentOverBanner,
 } from "@/shared/utils/bannerDisplay";
 import {
   isAllFilterActive,
@@ -70,9 +69,7 @@ export default function StorePage() {
     return <BrandPageLoading label="Loading store" />;
   }
 
-  const bannerOnly =
-    shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false }) &&
-    !shouldUseContentOverBanner(hero, bannerSlides, { contentDefault: false });
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false });
 
   return (
     <main
@@ -89,48 +86,6 @@ export default function StorePage() {
         srHeading="Luxury Shopping at Avinash Magneto The Mall, Raipur — 120+ Brands on G.E. Road"
         alt="Luxury shopping at Avinash Magneto The Mall, Raipur"
         ariaLabel="Store highlights at Magneto"
-        contentOverBanner={{
-          className: "store-hero store-hero--over-banner",
-          bgClassName: "store-hero-bg",
-          scrimClassName: "store-hero-scrim",
-          innerClassName: "store-hero-inner",
-          ariaLabel: "Luxury shopping at Avinash Magneto The Mall",
-          children: (
-            <>
-              <span className="st-tag">{hero?.tagline || "Iconic Brands"}</span>
-              <h1
-                className="store-hero-title"
-                dangerouslySetInnerHTML={{
-                  __html: hero?.title || 'The Magneto<br /><em>Store</em>',
-                }}
-              />
-              <p className="store-hero-lead">
-                {hero?.description ||
-                  "World's most prestigious brands under one roof — from haute couture to statement footwear and timeless jewellery."}
-              </p>
-              <div className="store-hero-stats">
-                {hero?.stat1_num ? (
-                  <div className="st-hero-stat">
-                    <span className="st-hero-stat-num">{hero.stat1_num}</span>
-                    <span className="st-hero-stat-label">{hero.stat1_label}</span>
-                  </div>
-                ) : null}
-                {hero?.stat2_num ? (
-                  <div className="st-hero-stat">
-                    <span className="st-hero-stat-num">{hero.stat2_num}</span>
-                    <span className="st-hero-stat-label">{hero.stat2_label}</span>
-                  </div>
-                ) : null}
-                {hero?.stat3_num ? (
-                  <div className="st-hero-stat">
-                    <span className="st-hero-stat-num">{hero.stat3_num}</span>
-                    <span className="st-hero-stat-label">{hero.stat3_label}</span>
-                  </div>
-                ) : null}
-              </div>
-            </>
-          ),
-        }}
       />
 
       <div className="store-body store-content-band">

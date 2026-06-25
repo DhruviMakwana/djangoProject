@@ -20,6 +20,7 @@ export function useAboutData() {
   }, []);
 
   const hero = aboutData?.hero || null;
+  const bannerSlides = aboutData?.banner_slides || [];
   const overviewFootnote = aboutData?.overview_footnote || null;
   const overviewMetrics = aboutData?.overview_metrics || [];
   const excellenceMetrics = aboutData?.excellence_metrics || [];
@@ -30,6 +31,7 @@ export function useAboutData() {
 
   return {
     hero,
+    bannerSlides,
     overviewFootnote,
     overviewMetrics,
     excellenceMetrics,

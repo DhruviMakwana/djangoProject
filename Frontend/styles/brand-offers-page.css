@@ -18,31 +18,10 @@
   box-sizing: border-box;
 }
 
-/* Image-only banner */
+/* Image-only banner — shared crop via brand-page-banner-slider.css */
 .site-page-shell[data-brand-page="offers"] .offers-page-banner {
-  position: relative !important;
-  display: block !important;
-  width: 100%;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible !important;
-  border-radius: 0;
-  background: transparent;
-  line-height: 0;
-}
-
-.site-page-shell[data-brand-page="offers"] .offers-page-banner img {
-  position: relative !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  object-fit: contain !important;
-  object-position: center top;
-  display: block;
+  overflow: hidden !important;
+  background: #1e2a5e;
 }
 
 .site-page-shell[data-brand-page="offers"] .offers-sr-heading {
@@ -60,11 +39,12 @@
 /* Text-over-banner hero */
 .offers-hero {
   position: relative;
-  min-height: min(52vh, 520px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   margin-top: 0;
-  padding: calc(var(--site-header-offset, 88px) + clamp(1.25rem, 2.5vw, 2rem))
-    0
-    clamp(2.5rem, 5vw, 3.5rem);
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -105,11 +85,11 @@
 }
 
 .offers-hero-title {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  margin: 0 0 clamp(0.35rem, 1vw, 0.55rem);
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
   font-weight: 900;
   line-height: 1.08;
-  max-width: 16ch;
+  max-width: 18ch;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
@@ -117,9 +97,9 @@
 
 .offers-hero-lead {
   margin: 0;
-  max-width: 42rem;
-  font-size: 1.05rem;
-  line-height: 1.65;
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: 1.55;
   color: rgba(255, 255, 255, 0.92);
 }
 

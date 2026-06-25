@@ -8,6 +8,7 @@ import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import PageBanner from "@/shared/components/PageBanner";
 import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import EventsFeaturedSpotlight from "./EventsFeaturedSpotlight";
+import { EVENTS_PHONE_DISPLAY, EVENTS_PHONE_TEL } from "@/shared/config/eventsContact";
 
 function normalizeHighlight(h) {
   const blob = `${h.title || ""} ${h.cta || ""} ${h.eyebrow || ""}`.toLowerCase();
@@ -94,26 +95,6 @@ export default function EventsPage() {
         className="events-page-banner"
         srHeading="Events & Celebrations at Avinash Magneto The Mall, Raipur"
         alt="Events and celebrations at Avinash Magneto The Mall, Raipur"
-        contentOverBanner={{
-          className: "events-hero",
-          ariaLabel: "Events at Avinash Magneto The Mall",
-          bgClassName: "events-hero-bg",
-          scrimClassName: "events-hero-scrim",
-          innerClassName: "events-container events-hero-inner",
-          children: (
-            <>
-              <div className="events-hero-bokeh" aria-hidden="true" />
-              <div className="events-hero-pills">
-                {hero?.season && <span className="events-hero-season">{hero.season}</span>}
-                {hero?.season && hero?.live_text && <span className="events-hero-dot" aria-hidden="true" />}
-                {hero?.live_text && <span className="events-hero-live">{hero.live_text}</span>}
-              </div>
-              {hero?.eyebrow && <span className="events-hero-eyebrow">{hero.eyebrow}</span>}
-              <h1 className="events-hero-title">{hero?.title}</h1>
-              {hero?.lead && <p className="events-hero-lead">{hero.lead}</p>}
-            </>
-          ),
-        }}
       />
 
       {upcoming.length > 0 && (
@@ -198,7 +179,10 @@ export default function EventsPage() {
                   Start your enquiry
                   <span aria-hidden="true">→</span>
                 </Link>
-                <p className="events-enquiry-promo__note">We typically respond within 2 business days</p>
+                <p className="events-enquiry-promo__note">
+                  Or call{" "}
+                  <a href={`tel:${EVENTS_PHONE_TEL}`}>{EVENTS_PHONE_DISPLAY}</a>
+                </p>
               </div>
             </div>
           </section>

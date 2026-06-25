@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { submitContactInquiry } from "@/features/contact/services/contact.service";
-import { useSiteSettings } from "@/shared/state/SiteSettingsProvider";
+import {
+  EVENTS_PHONE_DISPLAY,
+  EVENTS_PHONE_TEL,
+} from "@/shared/config/eventsContact";
 
 export default function EventEnquiryForm({ upcoming = [], showContactLink = true }) {
-  const contact = useSiteSettings();
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -146,7 +148,7 @@ export default function EventEnquiryForm({ upcoming = [], showContactLink = true
           {showContactLink ? (
             <p className="event-enquiry-form__note">
               Prefer to call?{" "}
-              <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
+              <a href={`tel:${EVENTS_PHONE_TEL}`}>{EVENTS_PHONE_DISPLAY}</a>
               {" · "}
               <Link href="/contact">General contact</Link>
             </p>

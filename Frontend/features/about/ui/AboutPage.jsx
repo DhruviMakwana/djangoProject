@@ -3,7 +3,8 @@
 import { useAboutData } from "../state/useAboutData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
-import HeroBackdrop from "@/shared/components/HeroBackdrop";
+import PageBanner from "@/shared/components/PageBanner";
+import { hasBannerImages } from "@/shared/utils/bannerDisplay";
 import GalleryImage from "@/shared/components/GalleryImage";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import AboutHighlightBlock from "./AboutHighlightBlock";
@@ -11,6 +12,7 @@ import AboutHighlightBlock from "./AboutHighlightBlock";
 export default function AboutPage() {
   const {
     hero,
+    bannerSlides,
     overviewFootnote,
     overviewMetrics,
     excellenceMetrics,
@@ -38,36 +40,21 @@ export default function AboutPage() {
   }
 
   const heroData = hero || {};
+  const bannerOnly = hasBannerImages(heroData, bannerSlides);
 
   return (
-    <main className="about-page">
-      <section className="about-hero" aria-label="About Avinash Magneto Mall">
-        <HeroBackdrop hero={heroData} className="about-hero-bg" />
-        <div className="about-hero-scrim" aria-hidden="true" />
-        <div className="about-hero-mesh" aria-hidden="true" />
-        <div className="about-hero-inner">
-          <div className="about-hero-row">
-            {hero?.eyebrow ? <span className="about-hero-eyebrow">{hero.eyebrow}</span> : null}
-            {hero?.pill ? <span className="about-hero-pill">{hero.pill}</span> : null}
-          </div>
-          {hero?.title ? (
-            <h1 className="about-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
-          ) : (
-            <h1 className="about-hero-title">About Avinash Magneto The Mall</h1>
-          )}
-          {hero?.lead ? <p className="about-hero-lead">{hero.lead}</p> : null}
-          {hero?.btn1_text ? (
-            <div className="about-hero-actions">
-              <a
-                href={hero?.btn1_link || "/contact"}
-                className="about-hero-btn about-hero-btn--primary"
-              >
-                {hero.btn1_text}
-              </a>
-            </div>
-          ) : null}
-        </div>
-      </section>
+    <main className={`about-page${bannerOnly ? " about-page--banner-only" : ""}`}>
+      <PageBanner
+        pageId="about"
+        hero={heroData}
+        bannerSlides={bannerSlides}
+        contentDefault={false}
+        className="about-page-banner"
+        srHeading={
+          hero?.title?.replace(/<[^>]+>/g, " ") || "About Avinash Magneto The Mall"
+        }
+        alt="About Avinash Magneto The Mall, Raipur"
+      />
 
       {overviewMetrics.length > 0 && (
         <section className="about-metrics about-metrics--overview about-io" aria-label="Magneto mall overview">

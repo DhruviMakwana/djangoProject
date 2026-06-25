@@ -145,11 +145,6 @@ export default function FoodZonePage() {
             <p className="fz-count">
               Showing <span>{filtered.length}</span> restaurant{filtered.length !== 1 ? "s" : ""}
             </p>
-            <select className="fz-sort-select">
-              <option>Sort: A – Z</option>
-              <option>Sort: Floor</option>
-              <option>Sort: Open Now</option>
-            </select>
           </div>
 
           <div className="fz-grid">
@@ -189,7 +184,7 @@ export default function FoodZonePage() {
                       </div>
                       <div className="fz-meta-item">
                         <MapPinIcon />
-                        <span>Avinash Magneto Mall, Raipur</span>
+                        <span>Avinash Magneto The Mall, Raipur</span>
                       </div>
                     </div>
                   </div>

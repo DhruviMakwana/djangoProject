@@ -30,28 +30,6 @@ export default function FunGamesPage() {
         className="fun-page-banner"
         srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Fun and Games at Avinash Magneto The Mall"}
         alt="Fun and Games at Avinash Magneto The Mall, Raipur"
-        contentOverBanner={{
-          className: "fun-hero",
-          bgClassName: "fun-hero-bg",
-          scrimClassName: "fun-hero-scrim",
-          innerClassName: "fun-hero-inner fun-container",
-          ariaLabel: "Fun and Games at Magneto",
-          children: (
-            <>
-              <span className="fun-kicker">{hero?.kicker}</span>
-              <h1 className="fun-hero-title" dangerouslySetInnerHTML={{ __html: hero?.title || "" }} />
-              <p className="fun-hero-lead">{hero?.lead}</p>
-              <div className="fun-hero-actions">
-                {hero?.btn1_text && (
-                  <a href={hero.btn1_link} className="fun-btn fun-btn--gold">{hero.btn1_text}</a>
-                )}
-                {hero?.btn2_text && (
-                  <a href={hero.btn2_link} className="fun-btn fun-btn--outline">{hero.btn2_text}</a>
-                )}
-              </div>
-            </>
-          ),
-        }}
       />
 
       {stats && stats.length > 0 && (

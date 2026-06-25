@@ -43,7 +43,7 @@ export default function StoreBrandBanner({ hero, srHeading }) {
 
   return (
     <section className="store-hero-banner" aria-label="Store highlights at Magneto">
-      {srHeading ? <h1 className="store-sr-heading">{srHeading}</h1> : null}
+      {srHeading ? <h1 className="sr-only">{srHeading}</h1> : null}
       <div className="store-hero-banner__stage">
         {slides.map((src, idx) => (
           <div

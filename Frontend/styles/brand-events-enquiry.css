@@ -158,6 +158,13 @@
   transform: translateX(3px);
 }
 
+.events-enquiry-promo__note a {
+  color: #2b3990 !important;
+  -webkit-text-fill-color: #2b3990 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .events-enquiry-promo__note {
   margin: 0;
   font-size: 0.72rem;
@@ -328,6 +335,13 @@
   text-transform: uppercase;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+
+.events-enquire-trust span a {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .events-enquire-trust span {

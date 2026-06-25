@@ -1,5 +1,8 @@
 /**
- * Shared full-width banner slider (Store, Food Zone, Events, Fun & Games, Office & Space)
+ * Shared full-width banner slider (Store, Food Zone, Events, Fun & Games, Office & Space, Home events)
+ *
+ * Display: one screen below fixed header (layout.css --brand-banner-viewport-height).
+ * Client upload: 1920 × 1000 px (48∶25), JPG or WebP — cropped with object-fit: cover.
  */
 
 .page-banner-slider {
@@ -10,7 +13,35 @@
   padding: 0;
   overflow: hidden;
   line-height: 0;
-  background: #f4f6fb;
+  background: #1e2a5e;
+}
+
+/* SEO h1 — must not peek between fixed header and banner image */
+.page-banner-slider > .sr-only,
+.page-banner-slider > [class$="-sr-heading"],
+.page-image-banner > .sr-only,
+.page-image-banner > [class$="-sr-heading"],
+[class*="-hero-block"] > .sr-only,
+[class*="-hero-block"] > [class$="-sr-heading"] {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
 }
 
 .page-banner-slider__stage {
@@ -23,10 +54,42 @@
   width: 100%;
 }
 
+/* Image-only banners — same full-bleed height on every page (single or multi slide) */
+.page-banner-slider:not(.page-banner-slider--with-content) {
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
+  background: #1e2a5e;
+}
+
+.page-banner-slider:not(.page-banner-slider--with-content) .page-banner-slider__stage {
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: 100%;
+}
+
+.page-banner-slider:not(.page-banner-slider--with-content) .page-banner-slider__slide {
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: 100%;
+}
+
+.page-banner-slider:not(.page-banner-slider--with-content) .page-banner-slider__slide img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: var(--brand-banner-box-height) !important;
+  max-height: var(--brand-banner-max-height) !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  vertical-align: top;
+}
+
 .page-banner-slider__slide img {
   display: block;
   width: 100%;
   height: auto;
+  max-height: var(--brand-banner-max-height);
   object-fit: cover;
   object-position: center top;
   vertical-align: top;
@@ -34,7 +97,9 @@
 
 /* Multi-slide crossfade */
 .page-banner-slider--multi {
-  min-height: clamp(220px, 38vw, 520px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
 }
 
 .page-banner-slider--multi .page-banner-slider__stage {
@@ -59,7 +124,8 @@
 .page-banner-slider--multi .page-banner-slider__slide img {
   width: 100%;
   height: 100%;
-  min-height: clamp(220px, 38vw, 520px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
   object-fit: cover;
 }
 
@@ -96,9 +162,12 @@
 /* Banner image + CMS text overlay (show_banner_content checked) */
 .page-banner-slider--with-content {
   line-height: normal;
-  min-height: clamp(420px, 58vh, 560px);
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
+  position: relative;
 }
 
 .page-banner-slider--with-content .page-banner-slider__stage {
@@ -140,26 +209,59 @@
 }
 
 .page-banner-slider__content-inner {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
   width: 100%;
-  max-width: var(--site-content-max, 1400px);
-  margin: 0 auto;
-  padding: calc(var(--site-header-offset, 88px) + clamp(1.25rem, 2.5vw, 2rem))
-    var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
-    clamp(2.5rem, 5vw, 4rem);
+  max-width: none;
+  margin: 0;
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
   box-sizing: border-box;
   color: #ffffff;
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.page-banner-slider--with-content [class*="-hero-title"],
+.page-banner-slider--with-content [class*="hero-title"],
+.page-banner-slider--with-content h1 {
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem) !important;
+  line-height: 1.08 !important;
+  margin-bottom: clamp(0.5rem, 1.2vw, 0.75rem) !important;
+  max-width: 20ch;
+}
+
+.page-banner-slider--with-content [class*="-hero-lead"],
+.page-banner-slider--with-content [class*="hero-lead"],
+.page-banner-slider--with-content .page-banner-slider__content-inner > p {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem) !important;
+  line-height: 1.58 !important;
+  margin-bottom: clamp(0.85rem, 1.6vw, 1.15rem) !important;
+  max-width: 38rem;
+}
+
+.page-banner-slider--with-content [class*="-kicker"],
+.page-banner-slider--with-content [class*="hero-eyebrow"],
+.page-banner-slider--with-content [class*="-tag"] {
+  margin-bottom: clamp(0.35rem, 0.8vw, 0.5rem) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.18em !important;
 }
 
 .page-banner-slider__content-inner > * {
   pointer-events: auto;
+  max-width: var(--site-content-max, 1400px);
+  width: 100%;
 }
 
 .site-page-shell[data-brand-page="store"] .page-banner-slider--with-content.page-banner-slider--store {
-  min-height: clamp(420px, 58vh, 560px);
-  align-items: flex-end;
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
+  align-items: stretch;
 }
 
 .site-page-shell[data-brand-page="store"] .page-banner-slider--with-content .store-hero-scrim {
@@ -170,16 +272,19 @@
 }
 
 .site-page-shell[data-brand-page="store"] .page-banner-slider--with-content .store-hero-inner {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 2;
   width: 100%;
-  max-width: var(--site-content-max, 1400px);
-  margin: 0 auto;
-  padding: calc(var(--site-header-offset, 88px) + clamp(2rem, 5vw, 3rem))
-    var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem))
-    clamp(2.5rem, 5vw, 4rem);
+  max-width: none;
+  margin: 0;
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
   box-sizing: border-box;
   color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 /* Store — alias existing layout hooks */
@@ -187,8 +292,14 @@
   background: transparent;
 }
 
-.site-page-shell:has(.page-banner-slider--store) {
-  padding-top: 0;
+/* All banner pages — first banner sits directly below header clearance */
+.site-page-shell:has(.page-banner-slider) > main > .page-banner-slider:first-child,
+.site-page-shell:has(.food-zone-hero-banner) > main > .food-zone-hero-banner:first-child,
+.site-page-shell:has(.fun-page-banner) > main > .fun-page-banner:first-child,
+.site-page-shell:has(.events-page-banner) > main > .events-page-banner:first-child,
+.site-page-shell:has(.offices-page-banner) > main > .offices-page-banner:first-child,
+.site-page-shell:has(.store-hero-banner) > main > .store-hero-banner:first-child {
+  margin-top: 0;
 }
 
 /* Food zone */
@@ -204,8 +315,9 @@
 /* Multi-slide — override per-page PPT single-banner rules (contain / overflow: visible) */
 .site-page-shell .page-banner-slider.page-banner-slider--multi {
   overflow: hidden !important;
-  min-height: clamp(200px, 42vw, 520px) !important;
-  max-height: none !important;
+  min-height: var(--brand-banner-box-height) !important;
+  max-height: var(--brand-banner-max-height) !important;
+  height: var(--brand-banner-box-height) !important;
   width: 100% !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
@@ -235,19 +347,32 @@
   position: relative !important;
   width: 100% !important;
   height: 100% !important;
-  min-height: clamp(200px, 42vw, 520px) !important;
-  max-height: none !important;
+  min-height: var(--brand-banner-box-height) !important;
+  max-height: var(--brand-banner-max-height) !important;
   object-fit: cover !important;
   object-position: center top !important;
   display: block !important;
 }
 
 @media (max-width: 767px) {
+  .page-banner-slider:not(.page-banner-slider--with-content),
+  .page-banner-slider:not(.page-banner-slider--with-content) .page-banner-slider__stage,
+  .page-banner-slider:not(.page-banner-slider--with-content) .page-banner-slider__slide,
+  .page-banner-slider:not(.page-banner-slider--with-content) .page-banner-slider__slide img,
+  .page-banner-slider--with-content {
+    min-height: var(--brand-banner-box-height) !important;
+    max-height: var(--brand-banner-max-height) !important;
+    height: var(--brand-banner-box-height) !important;
+  }
+
   .site-page-shell .page-banner-slider.page-banner-slider--multi {
-    min-height: clamp(180px, 48vw, 360px) !important;
+    min-height: var(--brand-banner-box-height) !important;
+    max-height: var(--brand-banner-max-height) !important;
+    height: var(--brand-banner-box-height) !important;
   }
 
   .site-page-shell .page-banner-slider.page-banner-slider--multi .page-banner-slider__slide img {
-    min-height: clamp(180px, 48vw, 360px) !important;
+    min-height: var(--brand-banner-box-height) !important;
+    max-height: var(--brand-banner-max-height) !important;
   }
 }

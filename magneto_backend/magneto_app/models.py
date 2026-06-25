@@ -1304,13 +1304,19 @@ class PrivacyPolicy(models.Model):
 
 
 # 39. Mall Map Store Model (Independent)
+MALL_MAP_FLOOR_CHOICES = [
+    ('ground', 'Ground Floor'),
+    ('first', 'First Floor'),
+    ('second', 'Second Floor'),
+    ('third', 'Third Floor'),
+    ('fourth', 'Fourth Floor'),
+    ('fifth', 'Fifth Floor'),
+    ('sixth', 'Sixth Floor'),
+]
+
+
 class MallMapStore(models.Model):
-    FLOOR_CHOICES = [
-        ('ground', 'Ground Floor'),
-        ('first', 'First Floor'),
-        ('second', 'Second Floor'),
-        ('third', 'Third Floor'),
-    ]
+    FLOOR_CHOICES = MALL_MAP_FLOOR_CHOICES
 
     id_code = models.CharField(max_length=50, unique=True, help_text="e.g. ground-01, first-02")
     name = models.CharField(max_length=100)
@@ -1333,12 +1339,7 @@ class MallMapStore(models.Model):
 
 
 class FloorPlan(models.Model):
-    FLOOR_CHOICES = [
-        ('ground', 'Ground Floor'),
-        ('first', 'First Floor'),
-        ('second', 'Second Floor'),
-        ('third', 'Third Floor'),
-    ]
+    FLOOR_CHOICES = MALL_MAP_FLOOR_CHOICES
     floor_id = models.CharField(max_length=50, choices=FLOOR_CHOICES, unique=True)
     image = models.FileField(upload_to='uploads/', blank=True, null=True)
 

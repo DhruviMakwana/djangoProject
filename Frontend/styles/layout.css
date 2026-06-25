@@ -3,6 +3,31 @@
 :root {
   /* Match fixed nav: top padding + logo + bottom padding + border */
   --site-header-offset: calc(14px + 48px + 14px + 1px);
+
+  /*
+   * Full-width banner display: exactly one screen below fixed header (header + banner = 100vh).
+   * Client upload spec: 1920 × 1000 px (48∶25) — images crop with object-fit: cover inside this box.
+   */
+  --brand-banner-design-width: 1920;
+  --brand-banner-design-height: 1000;
+  --brand-banner-aspect-ratio: 48 / 25;
+  --brand-banner-viewport-height: calc(100vh - var(--site-header-offset));
+  --brand-banner-box-height: var(--brand-banner-viewport-height);
+  --brand-banner-max-height: var(--brand-banner-viewport-height);
+  --brand-banner-box-height-sm: var(--brand-banner-viewport-height);
+  --brand-banner-max-height-sm: var(--brand-banner-viewport-height);
+  --brand-banner-hero-text-max: var(--brand-banner-viewport-height);
+  --brand-banner-home-image-max: var(--brand-banner-viewport-height);
+  /* Content inset — header clearance is on .site-page-shell, not inside the banner */
+  --brand-banner-content-pad-top: clamp(1rem, 2.5vh, 2rem);
+  --brand-banner-content-pad-bottom: clamp(1.25rem, 3.5vh, 2.75rem);
+  --brand-banner-content-pad-x: var(--site-gutter-x, clamp(1.5rem, 4vw, 3rem));
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --brand-banner-viewport-height: calc(100dvh - var(--site-header-offset));
+  }
 }
 
 @media (max-width: 968px) {

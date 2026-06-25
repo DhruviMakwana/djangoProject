@@ -6,8 +6,8 @@ import OfficesSections from "@/features/offices/ui/OfficesSections";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageBannerSlider from "@/shared/components/PageBannerSlider";
-import { heroBgStyle, shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
+import PageBanner from "@/shared/components/PageBanner";
+import { hasBannerImages } from "@/shared/utils/bannerDisplay";
 import ClubShowcaseCard from "./ClubShowcaseCard";
 import BrandCollabCard from "./BrandCollabCard";
 
@@ -70,39 +70,20 @@ export default function ClubroomPage() {
     offices.services.length > 0 ||
     offices.cta;
 
-  const bannerOnly = shouldUseBannerSlider(displayHero, bannerSlides, { contentDefault: true });
+  const bannerOnly = hasBannerImages(displayHero, bannerSlides);
 
   return (
     <main className={`club-page${bannerOnly ? " club-page--banner-only" : ""}`}>
       {bannerOnly ? (
-        <PageBannerSlider
+        <PageBanner
           pageId="clubroom"
           hero={displayHero}
           bannerSlides={bannerSlides}
-          className="clubroom-page-banner page-image-banner"
+          contentDefault={false}
+          className="clubroom-page-banner"
           srHeading={`${displayHero?.title_prefix || "Magneto"} ${displayHero?.title_glow || "Office & Space"}`}
           alt="Office and Space at Avinash Magneto The Mall, Raipur"
         />
-      ) : displayHero ? (
-        <section className="club-hero" aria-label="Magneto Office and Space">
-          <div className="club-hero-bg" aria-hidden="true" style={heroBgStyle(displayHero)} />
-          <div className="club-hero-scrim" aria-hidden="true" />
-          <div className="club-hero-neon club-hero-neon--a" aria-hidden="true" />
-          <div className="club-hero-neon club-hero-neon--b" aria-hidden="true" />
-          <div className="club-hero-gridlines" aria-hidden="true" />
-          <div className="club-hero-inner">
-            <div className="club-hero-pills">
-              <span className="club-hero-pill">{displayHero.pill1}</span>
-              <span className="club-hero-dot" aria-hidden="true" />
-              <span className="club-hero-pill club-hero-pill--dim">{displayHero.pill2}</span>
-            </div>
-            <h1 className="club-hero-title">
-              {displayHero.title_prefix}{" "}
-              <span className="club-hero-glow">{displayHero.title_glow}</span>
-            </h1>
-            <p className="club-hero-lead">{displayHero.lead}</p>
-          </div>
-        </section>
       ) : null}
 
       {displayMarquee.length > 0 && (
