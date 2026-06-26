@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 
-/** Legacy route — office enquiry lives under Office & Space. */
-export default function OfficesEnquireRedirectPage() {
-  redirect("/clubroom/offices/enquire");
+export default function Page() {
+  redirect("/office/offices/enquire");
 }

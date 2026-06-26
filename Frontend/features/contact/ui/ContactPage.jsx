@@ -63,7 +63,7 @@ export default function ContactPage() {
     }
   }
 
-  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: false });
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: true });
 
   return (
     <main className={`contact-page${bannerOnly ? " contact-page--banner-only" : ""}`}>
@@ -71,10 +71,39 @@ export default function ContactPage() {
         pageId="contact"
         hero={hero}
         bannerSlides={bannerSlides}
-        contentDefault={false}
-        className="contact-page-banner"
+        contentDefault={true}
+        className="contact-page-banner page-image-banner"
         srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Contact Avinash Magneto The Mall"}
         alt="Contact Avinash Magneto The Mall, Raipur"
+        contentOverBanner={{
+          className: "contact-hero",
+          ariaLabel: "Contact Avinash Magneto Mall",
+          bgClassName: "contact-hero-bg",
+          scrimClassName: "contact-hero-scrim",
+          innerClassName: "contact-hero-inner",
+          children: (
+            <>
+              <div className="contact-hero-bokeh" aria-hidden="true" />
+              <div className="contact-hero-grain" aria-hidden="true" />
+              <div className="contact-hero-pills">
+                <span className="contact-hero-season">{hero?.season_text}</span>
+                <span className="contact-hero-dot" aria-hidden="true" />
+                <span className="contact-hero-live">{hero?.languages_text}</span>
+              </div>
+              <p className="contact-hero-eyebrow">{hero?.eyebrow}</p>
+              <h1 className="contact-hero-title" dangerouslySetInnerHTML={{ __html: hero?.title || "" }} />
+              <p className="contact-hero-lead">{hero?.lead}</p>
+              <div className="contact-hero-actions">
+                <a className="contact-hero-btn contact-hero-btn--primary" href={hero?.btn1_link}>
+                  {hero?.btn1_text}
+                </a>
+                <a className="contact-hero-btn contact-hero-btn--ghost" href={hero?.btn2_link}>
+                  {hero?.btn2_text}
+                </a>
+              </div>
+            </>
+          ),
+        }}
       />
 
       {marquee && marquee.length > 0 && (

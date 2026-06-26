@@ -21,7 +21,7 @@ export default function ClubroomEnquirePage() {
       <section className="events-enquire-hero" aria-labelledby="clubroom-enquiry-title">
         <div className="events-container events-enquire-hero__grid">
           <div className="events-enquire-hero__copy">
-            <Link href="/clubroom" className="events-enquire-hero__back">
+            <Link href="/office" className="events-enquire-hero__back">
               ← Back to Office &amp; Space
             </Link>
             <span className="events-enquire-hero__kicker">Magneto · Club Room</span>

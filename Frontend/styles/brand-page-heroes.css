@@ -204,6 +204,24 @@
   color: #ffffff;
 }
 
+/* Movies hero shell already has banner side padding — inner must not add a second gutter */
+.site-page-shell[data-brand-page="movies"] .movies-hero-inner {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Offices hero — shell uses banner pad-x via inner container only */
+.site-page-shell[data-brand-page="offices"] .offices-hero-inner.offices-container,
+.site-page-shell[data-brand-page="clubroom"] .offices-hero-inner.offices-container {
+  padding-left: var(--site-gutter-x) !important;
+  padding-right: var(--site-gutter-x) !important;
+}
+
+.site-page-shell[data-brand-page="offices"] .offices-hero-scrim,
+.site-page-shell[data-brand-page="clubroom"] .offices-hero-scrim {
+  z-index: 1;
+}
+
 .site-page-shell[data-brand-page="food-zone"] .fz-tag,
 .site-page-shell[data-brand-page="fun-games"] .fun-kicker,
 .site-page-shell[data-brand-page="movies"] .movies-hero-eyebrow,

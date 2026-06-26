@@ -145,7 +145,7 @@ export default function Footer() {
             <FooterLink href="/fun-games">Fun &amp; Games</FooterLink>
             <FooterLink href="/movies">Movies</FooterLink>
             <FooterLink href="/events">Events</FooterLink>
-            <FooterLink href="/clubroom">Office &amp; Space</FooterLink>
+            <FooterLink href="/office">Office &amp; Space</FooterLink>
           </div>
 
           <div className={styles["nav-col"]}>
@@ -162,7 +162,7 @@ export default function Footer() {
           <div className={styles["nav-col"]}>
             <h4>Legal</h4>
             <FooterLink href="/privacy">Privacy Policy</FooterLink>
-            <FooterLink href="/clubroom#offices">Workspaces</FooterLink>
+            <FooterLink href="/office#offices">Workspaces</FooterLink>
           </div>
         </div>
       </div>

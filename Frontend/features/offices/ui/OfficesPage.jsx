@@ -4,8 +4,8 @@ import { useOfficesData } from "../state/useOfficesData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageBanner from "@/shared/components/PageBanner";
 import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
+import OfficesHeroBanner from "./OfficesHeroBanner";
 
 export default function OfficesPage() {
   const {
@@ -54,15 +54,7 @@ export default function OfficesPage() {
 
   return (
     <main className={`offices-page${bannerOnly ? " offices-page--banner-only" : ""}`}>
-      <PageBanner
-        pageId="offices"
-        hero={displayHero}
-        bannerSlides={bannerSlides}
-        contentDefault={false}
-        className="offices-page-banner"
-        srHeading={displayHero?.title || "Magneto Offices & Workspaces, Raipur"}
-        alt="Magneto Offices and workspaces at Avinash Magneto The Mall, Raipur"
-      />
+      <OfficesHeroBanner hero={displayHero} bannerSlides={bannerSlides} />
 
       {displayStats.length > 0 && (
         <section className="offices-stats" aria-label="Office highlights">

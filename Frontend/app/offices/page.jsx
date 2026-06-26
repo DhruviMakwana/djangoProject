@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-/** Legacy route — offices content lives on Office & Space (/clubroom). */
-export default function OfficesRedirectPage() {
-  redirect("/clubroom#offices");
+/** Legacy route — workspaces section lives on Office & Space (/office). */
+export default function Page() {
+  redirect("/office#offices");
 }

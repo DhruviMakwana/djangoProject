@@ -6,10 +6,10 @@ import OfficesSections from "@/features/offices/ui/OfficesSections";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
-import PageBanner from "@/shared/components/PageBanner";
 import { hasBannerImages } from "@/shared/utils/bannerDisplay";
 import ClubShowcaseCard from "./ClubShowcaseCard";
 import BrandCollabCard from "./BrandCollabCard";
+import ClubroomHeroBanner, { isClubroomBannerOnly } from "./ClubroomHeroBanner";
 
 /** Office & Space — clubroom guestrooms/venues + Offizo workspaces. */
 export default function ClubroomPage() {
@@ -65,26 +65,18 @@ export default function ClubroomPage() {
   const displayCta = cta;
 
   const hasOfficesContent =
+    offices.hero ||
+    hasBannerImages(offices.hero, offices.bannerSlides) ||
     offices.stats.length > 0 ||
     offices.splits.length > 0 ||
     offices.services.length > 0 ||
     offices.cta;
 
-  const bannerOnly = hasBannerImages(displayHero, bannerSlides);
+  const bannerOnly = isClubroomBannerOnly(displayHero, bannerSlides);
 
   return (
     <main className={`club-page${bannerOnly ? " club-page--banner-only" : ""}`}>
-      {bannerOnly ? (
-        <PageBanner
-          pageId="clubroom"
-          hero={displayHero}
-          bannerSlides={bannerSlides}
-          contentDefault={false}
-          className="clubroom-page-banner"
-          srHeading={`${displayHero?.title_prefix || "Magneto"} ${displayHero?.title_glow || "Office & Space"}`}
-          alt="Office and Space at Avinash Magneto The Mall, Raipur"
-        />
-      ) : null}
+      <ClubroomHeroBanner hero={displayHero} bannerSlides={bannerSlides} />
 
       {displayMarquee.length > 0 && (
         <section className="club-marquee club-io" aria-label="Office and space amenities">
@@ -189,6 +181,8 @@ export default function ClubroomPage() {
           </section>
 
           <OfficesSections
+            hero={offices.hero}
+            bannerSlides={offices.bannerSlides}
             stats={offices.stats}
             splits={offices.splits}
             operationsHeader={offices.operationsHeader}

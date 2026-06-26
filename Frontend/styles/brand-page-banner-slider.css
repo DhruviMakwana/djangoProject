@@ -287,6 +287,65 @@
   justify-content: flex-end;
 }
 
+/* Clubroom / Office & Space — text over banner slider */
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content.page-banner-slider--clubroom {
+  min-height: var(--brand-banner-box-height);
+  max-height: var(--brand-banner-max-height);
+  height: var(--brand-banner-box-height);
+  align-items: stretch;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-scrim,
+.site-page-shell[data-brand-page="clubroom"] .club-hero .club-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-inner,
+.site-page-shell[data-brand-page="clubroom"] .club-hero .club-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--brand-banner-content-pad-top) var(--brand-banner-content-pad-x)
+    var(--brand-banner-content-pad-bottom);
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-title,
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-glow {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-lead {
+  color: rgba(255, 255, 255, 0.92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--with-content .club-hero-pill {
+  pointer-events: auto;
+}
+
+.site-page-shell[data-brand-page="clubroom"] .page-banner-slider--clubroom {
+  background: transparent;
+}
+
 /* Store — alias existing layout hooks */
 .site-page-shell[data-brand-page="store"] .page-banner-slider--store {
   background: transparent;

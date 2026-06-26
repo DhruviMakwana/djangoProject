@@ -44,6 +44,20 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  async redirects() {
+    return [
+      { source: "/clubroom", destination: "/office", permanent: true },
+      { source: "/clubroom/enquire", destination: "/office/enquire", permanent: true },
+      {
+        source: "/clubroom/offices/enquire",
+        destination: "/office/offices/enquire",
+        permanent: true,
+      },
+      { source: "/offices", destination: "/office#offices", permanent: true },
+      { source: "/offices/enquire", destination: "/office/offices/enquire", permanent: true },
+    ];
+  },
+
   experimental: {
     optimizePackageImports: ["@/shared", "@/features"],
   },

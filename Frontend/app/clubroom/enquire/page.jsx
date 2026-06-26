@@ -1,10 +1,5 @@
-import ClubroomEnquirePage from "@/features/clubroom/ui/ClubroomEnquirePage";
-import { buildPageMetadata } from "@/shared/seo/buildPageMetadata";
-
-export async function generateMetadata() {
-  return buildPageMetadata("clubroom_enquire");
-}
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <ClubroomEnquirePage />;
+  redirect("/office/enquire");
 }

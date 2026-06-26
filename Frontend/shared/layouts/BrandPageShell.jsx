@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 
 function getBrandPageId(pathname) {
   if (!pathname || pathname === "/") return "home";
-  return pathname.replace(/^\//, "").split("/")[0] || "home";
+  const segment = pathname.replace(/^\//, "").split("/")[0] || "home";
+  if (segment === "office") return "clubroom";
+  return segment;
 }
 
 export default function BrandPageShell({ children }) {

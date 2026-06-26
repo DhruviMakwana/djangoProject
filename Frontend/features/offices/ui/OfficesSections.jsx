@@ -1,14 +1,18 @@
 "use client";
 
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
+import { hasBannerImages } from "@/shared/utils/bannerDisplay";
+import OfficesHeroBanner from "./OfficesHeroBanner";
 
 function isConclaveRow(row) {
   const blob = `${row.kicker || ""} ${row.title || ""} ${row.value || ""}`.toLowerCase();
   return blob.includes("conclave");
 }
 
-/** Offices body sections (no hero, no suites grid) — embedded on Office & Space page. */
+/** Offices body sections — optional hero + stats/splits/services (embedded on Office & Space). */
 export default function OfficesSections({
+  hero,
+  bannerSlides = [],
   stats = [],
   splits = [],
   operationsHeader,
@@ -29,12 +33,18 @@ export default function OfficesSections({
   const displayStats = stats.filter((s) => !isConclaveRow(s));
 
   const hasContent =
-    displayStats.length > 0 || displaySplits.length > 0 || services.length > 0 || cta;
+    hero ||
+    hasBannerImages(hero, bannerSlides) ||
+    displayStats.length > 0 ||
+    displaySplits.length > 0 ||
+    services.length > 0 ||
+    cta;
 
   if (!hasContent) return null;
 
   return (
     <div className="offices-page offices-page--embedded" id="offices">
+      <OfficesHeroBanner hero={hero} bannerSlides={bannerSlides} />
       {displayStats.length > 0 && (
         <section className="offices-stats" aria-label="Office highlights">
           <div className="offices-container">

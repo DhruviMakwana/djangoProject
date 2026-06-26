@@ -2,8 +2,9 @@
 
 import { useMemo } from "react";
 import { useMoviesData } from "../state/useMoviesData";
-import PageBanner from "@/shared/components/PageBanner";
-import { hasBannerImages } from "@/shared/utils/bannerDisplay";
+import PageBannerSlider from "@/shared/components/PageBannerSlider";
+import HeroBackdrop from "@/shared/components/HeroBackdrop";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import { PVR_BOOKMYSHOW_URL, PVR_BOOK_LABEL, resolveBookMyShowUrl } from "@/shared/config/pvrCinema";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
@@ -80,24 +81,70 @@ export default function MoviesPage() {
     ],
   });
 
-  const bannerOnly = hasBannerImages(hero, bannerSlides);
+  const bannerOnly = shouldUseBannerSlider(hero, bannerSlides, { contentDefault: true });
 
   if (showPageLoader) {
     return <BrandPageLoading label="Loading movies" />;
   }
 
   return (
-    <main className={`movies-page${!bannerOnly ? " no-hero" : ""}${bannerOnly ? " movies-page--banner-only" : ""}`}>
+    <main className={`movies-page${!hero ? " no-hero" : ""}${bannerOnly ? " movies-page--banner-only" : ""}`}>
       {bannerOnly ? (
-        <PageBanner
+        <PageBannerSlider
           pageId="movies"
           hero={hero}
           bannerSlides={bannerSlides}
-          contentDefault={false}
-          className="movies-page-banner"
+          className="movies-page-banner page-image-banner"
           srHeading={hero?.title?.replace(/<[^>]+>/g, " ") || "Magneto Cinemas at Avinash Magneto The Mall"}
           alt="Magneto Cinemas at Avinash Magneto The Mall, Raipur"
         />
+      ) : hero ? (
+        <section className="movies-hero" aria-label="Magneto Cinemas">
+          <HeroBackdrop hero={hero} className="movies-hero-bg" />
+          <div className="movies-hero-vignette" aria-hidden="true" />
+          <div className="movies-hero-grain" aria-hidden="true" />
+          <div className="movies-hero-inner">
+            <div className="movies-hero-top">
+              <span className="movies-hero-eyebrow">{hero.eyebrow}</span>
+              <div className="movies-hero-badges" aria-label="Screen formats">
+                {(hero.formats_list || []).map((f) => (
+                  <span key={f} className="movies-hero-badge">
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <h1 className="movies-hero-title" dangerouslySetInnerHTML={{ __html: hero.title }} />
+            <p className="movies-hero-lead">{hero.lead}</p>
+            <div className="movies-hero-actions">
+              <a
+                href={bookUrl}
+                className="movies-hero-btn primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {bookLabel}
+              </a>
+              <a href="#now-showing" className="movies-hero-btn ghost">
+                Browse movies
+              </a>
+            </div>
+            <ul className="movies-hero-stats" aria-label="Cinema highlights">
+              <li>
+                <strong>{hero.stat1_num}</strong>
+                <span>{hero.stat1_label}</span>
+              </li>
+              <li>
+                <strong>{hero.stat2_num}</strong>
+                <span>{hero.stat2_label}</span>
+              </li>
+              <li>
+                <strong>{hero.stat3_num}</strong>
+                <span>{hero.stat3_label}</span>
+              </li>
+            </ul>
+          </div>
+        </section>
       ) : null}
 
       <section className="movies-cinema-notice movies-io" aria-label="Cinema information">

@@ -1,5 +1,6 @@
 "use client";
 
+import ContentOverBanner from "@/shared/components/ContentOverBanner";
 import PageBannerSlider from "@/shared/components/PageBannerSlider";
 import {
   hasBannerImages,
@@ -30,6 +31,22 @@ export default function PageBanner({
     contentDefault,
     alwaysSlider,
   });
+
+  // CMS text-on-banner (checkbox on) — works with or without a banner image uploaded
+  if (useOverlay && contentOverBanner && (!hasBannerImages(hero, bannerSlides) || !useSlider)) {
+    return (
+      <ContentOverBanner
+        hero={hero}
+        className={contentOverBanner.className}
+        bgClassName={contentOverBanner.bgClassName}
+        scrimClassName={contentOverBanner.scrimClassName}
+        innerClassName={contentOverBanner.innerClassName}
+        ariaLabel={contentOverBanner.ariaLabel || ariaLabel}
+      >
+        {contentOverBanner.children}
+      </ContentOverBanner>
+    );
+  }
 
   if (!hasBannerImages(hero, bannerSlides)) {
     return null;

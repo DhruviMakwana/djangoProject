@@ -1,10 +1,6 @@
-import ClubroomPage from "@/features/clubroom/ui/ClubroomPage";
-import { buildPageMetadata } from "@/shared/seo/buildPageMetadata";
+import { redirect } from "next/navigation";
 
-export async function generateMetadata() {
-  return buildPageMetadata("clubroom");
-}
-
+/** Legacy route — Office & Space lives at /office */
 export default function Page() {
-  return <ClubroomPage />;
+  redirect("/office");
 }

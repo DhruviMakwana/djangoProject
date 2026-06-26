@@ -3,11 +3,11 @@
 import { useAboutData } from "../state/useAboutData";
 import BrandPageLoading, { useBrandPageLoading } from "@/shared/components/BrandPageLoading";
 import { useScrollReveal } from "@/shared/hooks/useScrollReveal";
-import PageBanner from "@/shared/components/PageBanner";
-import { hasBannerImages } from "@/shared/utils/bannerDisplay";
+import { shouldUseBannerSlider } from "@/shared/utils/bannerDisplay";
 import GalleryImage from "@/shared/components/GalleryImage";
 import { resolveImageUrl } from "@/shared/utils/resolveImageUrl";
 import AboutHighlightBlock from "./AboutHighlightBlock";
+import AboutHeroBanner from "./AboutHeroBanner";
 
 export default function AboutPage() {
   const {
@@ -40,21 +40,11 @@ export default function AboutPage() {
   }
 
   const heroData = hero || {};
-  const bannerOnly = hasBannerImages(heroData, bannerSlides);
+  const bannerOnly = shouldUseBannerSlider(heroData, bannerSlides, { contentDefault: true });
 
   return (
     <main className={`about-page${bannerOnly ? " about-page--banner-only" : ""}`}>
-      <PageBanner
-        pageId="about"
-        hero={heroData}
-        bannerSlides={bannerSlides}
-        contentDefault={false}
-        className="about-page-banner"
-        srHeading={
-          hero?.title?.replace(/<[^>]+>/g, " ") || "About Avinash Magneto The Mall"
-        }
-        alt="About Avinash Magneto The Mall, Raipur"
-      />
+      <AboutHeroBanner hero={heroData} bannerSlides={bannerSlides} />
 
       {overviewMetrics.length > 0 && (
         <section className="about-metrics about-metrics--overview about-io" aria-label="Magneto mall overview">

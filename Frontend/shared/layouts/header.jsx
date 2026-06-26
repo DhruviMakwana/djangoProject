@@ -116,7 +116,7 @@ export default function Header() {
 
         <div className="nav-right">
 
-          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")}>Office &amp; Space</a>
+          <a href="/office" className={navLinkClass(pathname, "/office")}>Office &amp; Space</a>
 
           <a href="/services" className={navLinkClass(pathname, "/services")}>Services</a>
 
@@ -160,7 +160,7 @@ export default function Header() {
 
           <a href="/events" className={navLinkClass(pathname, "/events")} onClick={toggleMenu}>Event</a>
 
-          <a href="/clubroom" className={navLinkClass(pathname, "/clubroom")} onClick={toggleMenu}>Office &amp; Space</a>
+          <a href="/office" className={navLinkClass(pathname, "/office")} onClick={toggleMenu}>Office &amp; Space</a>
 
           <a href="/services" className={navLinkClass(pathname, "/services")} onClick={toggleMenu}>Services</a>
 
